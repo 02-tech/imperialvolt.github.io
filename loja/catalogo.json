@@ -1,0 +1,216 @@
+{
+  "geradoEm": "2026-12-07T15:53:50.338Z",
+  "fonte": "catalogo-solucoes.json (status ATIVO)",
+  "itens": [
+    {
+      "id": "floco-de-neve-presente",
+      "nome": "Floco de Neve com Presente Virtual",
+      "categoria": "presentes",
+      "preco": "R$ 49,90",
+      "pix": "R$ 42,42",
+      "url": "https://imperialvolt.com/loja/produto/floco-de-neve-presente/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "atendente-24h-whatsapp",
+      "nome": "Atendente 24h no WhatsApp",
+      "categoria": "automacao-e-atendente-24h",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/atendente-24h-whatsapp/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "experiencia-aproximacao-campanha",
+      "nome": "Avaliação e campanha por aproximação",
+      "categoria": "para-o-seu-negocio",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/experiencia-aproximacao-campanha/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "etiqueta-aproximacao-balcao",
+      "nome": "Etiqueta de aproximação para empresas",
+      "categoria": "para-o-seu-negocio",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/etiqueta-aproximacao-balcao/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "site-vitrine",
+      "nome": "Site vitrine",
+      "categoria": "sites-e-lojas",
+      "preco": "R$ 650,00",
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/site-vitrine/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "janela-de-natal",
+      "nome": "Janela de Natal",
+      "categoria": "presentes",
+      "preco": "R$ 25,00",
+      "pix": "R$ 21,25",
+      "url": "https://imperialvolt.com/loja/produto/janela-de-natal/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "bolo-aniversario-presente",
+      "nome": "Bolo de Aniversário com Presente Virtual",
+      "categoria": "presentes",
+      "preco": "R$ 49,90",
+      "pix": "R$ 42,42",
+      "url": "https://imperialvolt.com/loja/produto/bolo-aniversario-presente/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "medalhao-2027-presente",
+      "nome": "Medalhão 2027 com Presente Virtual",
+      "categoria": "presentes",
+      "preco": "R$ 49,90",
+      "pix": "R$ 42,42",
+      "url": "https://imperialvolt.com/loja/produto/medalhao-2027-presente/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "peca-sob-medida",
+      "nome": "Peça personalizada sob medida",
+      "categoria": "sob-medida",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/peca-sob-medida/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "arco-de-mesa",
+      "nome": "Arco de Mesa",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/arco-de-mesa/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "automacao-processos",
+      "nome": "Automação de tarefas repetitivas",
+      "categoria": "automacao-e-atendente-24h",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/automacao-processos/",
+      "destaque": false,
+      "novidade": false
+    },
+    {
+      "id": "loja-virtual",
+      "nome": "Loja virtual / site com painel",
+      "categoria": "sites-e-lojas",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/loja-virtual/",
+      "destaque": false,
+      "novidade": false
+    },
+    {
+      "id": "nuvem-de-cabos",
+      "nome": "Nuvem de Cabos",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/nuvem-de-cabos/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "porta-copos-radial",
+      "nome": "Porta-copos Radial",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/porta-copos-radial/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "app-android",
+      "nome": "Aplicativo para o seu negócio",
+      "categoria": "automacao-e-atendente-24h",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/app-android/",
+      "destaque": false,
+      "novidade": false
+    },
+    {
+      "id": "constelacao-de-mesa",
+      "nome": "Constelação de Mesa",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/constelacao-de-mesa/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "escalador-lunar",
+      "nome": "Escalador Lunar",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/escalador-lunar/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "folha-que-marca",
+      "nome": "Folha que Marca",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/folha-que-marca/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "onda-de-fone",
+      "nome": "Onda de Fone",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/onda-de-fone/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "orbita-do-copo",
+      "nome": "Órbita do Copo",
+      "categoria": "geek-e-decoracao",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/orbita-do-copo/",
+      "destaque": false,
+      "novidade": true
+    },
+    {
+      "id": "programa-computador",
+      "nome": "Programa sob medida para computador",
+      "categoria": "automacao-e-atendente-24h",
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/programa-computador/",
+      "destaque": false,
+      "novidade": false
+    }
+  ]
+}
