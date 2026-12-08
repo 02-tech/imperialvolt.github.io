@@ -47,6 +47,9 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 /* seções */
 .lj-secao { padding: 34px 0; }
 .lj-secao--clara { background: var(--papel); border-block: 1px solid var(--linha); }
+.lj-secao--natal { background: linear-gradient(135deg, #3c1418, #162123 68%); color: var(--creme); }
+.lj-secao--natal .lj-eyebrow { color: #f0c95b; }
+.lj-secao__lead { max-width: 620px; margin: -8px 0 20px; color: inherit; opacity: .9; }
 .lj-secao--sem-fundo { padding: 40px 0 10px; }
 .lj-secao h2 { font-size: clamp(1.45rem, 4vw, 2.1rem); margin-bottom: 18px; }
 
@@ -78,6 +81,8 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-card .lj-botao { margin-top: 10px; position: relative; z-index: 1; font-size: .9rem; min-height: 42px; padding: 8px 10px; }
 .lj-botao--carrinho { background: var(--tinta); color: var(--creme); }
 .lj-botao--carrinho:hover { background: #29393b; }
+.lj-botao--pix { background: var(--verde); color: #fff; }
+.lj-botao--pix:hover { background: #18773f; }
 .lj-carrinho-link { flex: none; text-decoration: none; font-weight: 700; white-space: nowrap; }
 .lj-carrinho-link span { display: inline-grid; min-width: 1.35rem; place-items: center; padding: 1px 5px; border-radius: 99px; background: var(--lima); color: var(--tinta); }
 @media (min-width: 760px) { .lj-card__corpo { padding: 16px; } .lj-card h3 { font-size: 1.15rem; } }
@@ -125,6 +130,12 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-produto__preco .lj-preco--orcamento { font-size: 1.15rem; }
 .lj-nota { color: var(--cinza); font-size: .86rem; margin-top: 4px; }
 .lj-produto__fone { margin: 8px 0 14px; color: var(--cinza); font-size: .85rem; }
+.lj-fluxo-pix { margin: 14px 0; padding: 14px 16px; border: 1px solid #b8d8c2; border-radius: 14px; background: #f1fbf3; color: #173d27; font-size: .9rem; }
+.lj-fluxo-pix ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 9px 0; padding: 0; list-style: none; counter-reset: fluxo; }
+.lj-fluxo-pix li { counter-increment: fluxo; padding: 8px; border-radius: 9px; background: #fff; font-weight: 600; }
+.lj-fluxo-pix li::before { content: counter(fluxo) '. '; color: var(--verde); }
+.lj-fluxo-pix p { margin: 0; font-size: .82rem; }
+@media (max-width: 520px) { .lj-fluxo-pix ol { grid-template-columns: 1fr; } }
 .lj-ps { margin-top: 20px; padding: 18px; border-radius: 16px; background: var(--papel); border: 1px solid var(--linha); }
 .lj-ps h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); font-family: ui-monospace, "DM Mono", monospace; }
 .lj-ps p { margin: 4px 0 14px; font-size: 1.05rem; }
