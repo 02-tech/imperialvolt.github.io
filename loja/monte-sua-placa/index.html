@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte sua plaquinha Pix · Imperial Volt</title>
+<meta name="description" content="Monte a plaquinha Pix do seu negócio em 1 minuto: escolha QR Code ou QR Code + NFC, coloque o nome e a logo, veja a prévia e peça pelo WhatsApp.">
+<link rel="canonical" href="https://loja.imperialvolt.com/loja/monte-sua-placa/">
+<meta property="og:title" content="Monte sua plaquinha Pix">
+<meta property="og:description" content="Seu cliente aponta a câmera ou encosta o celular e paga. Com a arte do seu negócio, ímãs e base para parede.">
+<meta property="og:image" content="https://loja.imperialvolt.com/assets/loja/pix-balcao-1.webp">
+<link rel="icon" href="../../icons/imperial-volt-bolt.svg">
+<link rel="stylesheet" href="../../css/loja.css?v=20261208">
+<style>
+.mp{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+.mp h1{font-size:clamp(28px,4vw,42px);margin:0 0 6px}
+.mp .sub{color:#555;margin:0 0 24px;font-size:18px}
+.mp-grade{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.mp-grade{grid-template-columns:1fr}.mp-previa-box{order:-1}}
+.mp-form{background:#fff;border:1px solid #e6e1d8;border-radius:18px;padding:22px}
+.mp-passo{margin:0 0 20px}
+.mp-passo b{display:block;margin-bottom:8px;font-size:16px}
+.mp-op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mp-op label,.mp-seg label{border:2px solid #e6e1d8;border-radius:14px;padding:12px;cursor:pointer;display:block;line-height:1.3}
+.mp-op input,.mp-seg input{display:none}
+.mp-op label:has(input:checked),.mp-seg label:has(input:checked){border-color:#1d4ed8;background:#eef3ff}
+.mp-op small{display:block;color:#666;font-size:13px;margin-top:4px}
+.mp-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mp-seg label{text-align:center;padding:10px 6px;font-size:14px}
+.mp input[type=text],.mp textarea{width:100%;box-sizing:border-box;border:2px solid #e6e1d8;border-radius:12px;padding:12px;font:inherit}
+.mp-arquivo{border:2px dashed #c9c2b6;border-radius:12px;padding:14px;text-align:center;cursor:pointer;display:block;color:#555}
+.mp-previa-box{position:sticky;top:90px}
+.mp-cena{border-radius:22px;padding:34px 20px;display:flex;justify-content:center;align-items:center;min-height:440px;transition:background .4s;background:linear-gradient(160deg,#3b2a1a,#1a120b)}
+.mp-placa{width:300px;aspect-ratio:1;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.35);background:linear-gradient(145deg,#f6efe3,#e8dcc6);display:flex;flex-direction:column;align-items:center;padding:16px;box-sizing:border-box;transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .5s}
+.mp-placa:hover{transform:none}
+.mp-placa::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 35%);pointer-events:none}
+.mp-faixa{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(90deg,#0b3a8f,#1d4ed8,#0b3a8f)}
+.mp-logo{height:54px;max-width:200px;object-fit:contain;display:none;margin-bottom:4px}
+.mp-nome{font-weight:800;font-size:22px;color:#0b2a66;text-align:center;line-height:1.1;margin:2px 0 8px;max-width:260px;overflow-wrap:anywhere}
+.mp-qr{width:118px;height:118px;background:#fff;border-radius:10px;padding:8px;box-sizing:border-box;display:grid;grid-template-columns:repeat(21,1fr);gap:0}
+.mp-qr i{background:#111}
+.mp-qr i.b{background:#fff}
+.mp-pague{font-weight:700;color:#0b2a66;margin-top:8px;font-size:15px;z-index:1}
+.mp-nfc{position:absolute;right:14px;top:14px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px;display:none}
+.mp-rodape{position:absolute;bottom:13px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;z-index:1}
+.mp-inclui{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mp-inclui span{background:#f3efe8;border-radius:999px;padding:8px 12px;font-size:14px}
+.mp-enviar{width:100%;font-size:18px;padding:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer;margin-top:6px}
+.mp-enviar:hover{background:#15803d}
+.mp-nota{font-size:13px;color:#666;margin-top:10px}
+.mp-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+.mp-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+@media(max-width:620px){.mp-fotos{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="lj-topo">
+  <div class="lj-container lj-topo__in">
+    <a class="lj-marca" href="../../" aria-label="Imperial Volt, página inicial"><img src="../../icons/imperial-volt-bolt.svg" alt="" width="28" height="28"><span>Imperial Volt</span></a>
+    <nav class="lj-nav" aria-label="Loja">
+      <a href="../../loja/">Loja</a>
+      <a href="../../loja/presentes/">Presentes</a>
+      <a href="../../loja/para-o-seu-negocio/">Negócios</a>
+      <a href="../../presente/">Presente Virtual</a>
+    </nav>
+    <a class="lj-botao lj-botao--whats lj-topo__whats" href="https://wa.me/5524992144995" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+<main class="mp">
+  <h1>Monte sua plaquinha Pix</h1>
+  <p class="sub">Seu cliente aponta a câmera, ou só encosta o celular, e paga. Monte em 1 minuto e veja como fica.</p>
+  <div class="mp-grade">
+    <form class="mp-form" id="f" onsubmit="return enviar(event)">
+      <div class="mp-passo"><b>1. Qual modelo?</b>
+        <div class="mp-op">
+          <label><input type="radio" name="modelo" value="QR Code" checked>QR Code<small>Aponta a câmera e paga</small></label>
+          <label><input type="radio" name="modelo" value="QR Code + NFC">QR Code + NFC<small>Também é só encostar o celular</small></label>
+        </div>
+      </div>
+      <div class="mp-passo"><b>2. Onde ela vai ficar?</b>
+        <div class="mp-seg" id="seg">
+          <label><input type="radio" name="seg" value="barbearia" checked>Barbearia</label>
+          <label><input type="radio" name="seg" value="carro">Carro de app</label>
+          <label><input type="radio" name="seg" value="lanchonete">Lanchonete</label>
+          <label><input type="radio" name="seg" value="salao">Salão</label>
+          <label><input type="radio" name="seg" value="loja">Loja</label>
+          <label><input type="radio" name="seg" value="outro">Outro</label>
+        </div>
+      </div>
+      <div class="mp-passo"><b>3. Nome do seu negócio</b>
+        <input type="text" id="nome" maxlength="40" placeholder="Ex.: Barbearia do Caique" autocomplete="organization">
+      </div>
+      <div class="mp-passo"><b>4. Sua logo (opcional)</b>
+        <label class="mp-arquivo">Toque para escolher a imagem<input type="file" id="logo" accept="image/*" hidden></label>
+        <p class="mp-nota">A logo fica só no seu celular para a prévia. Depois você manda ela no WhatsApp. Não tem logo? A gente cria a arte para você.</p>
+      </div>
+      <div class="mp-passo"><b>5. Seu nome (opcional)</b>
+        <input type="text" id="cliente" maxlength="40" placeholder="Como podemos te chamar?" autocomplete="name">
+      </div>
+      <button class="mp-enviar" type="submit">Pedir minha placa pelo WhatsApp</button>
+      <p class="mp-nota">Preço camarada de lançamento, confirmado na conversa. O QR do Pix é gerado no app do seu banco, então o dinheiro cai direto na sua conta.</p>
+    </form>
+    <div class="mp-previa-box">
+      <div class="mp-cena" id="cena">
+        <div class="mp-placa" id="placa">
+          <span class="mp-nfc" id="nfc">NFC · encoste</span>
+          <img class="mp-logo" id="logoPrev" alt="">
+          <div class="mp-nome" id="nomePrev">Seu negócio</div>
+          <div class="mp-qr" id="qr" aria-label="QR Code de exemplo"></div>
+          <div class="mp-pague">Pague com Pix</div>
+          <div class="mp-faixa"></div>
+          <div class="mp-rodape" id="rodape">APONTE A CÂMERA</div>
+        </div>
+      </div>
+      <div class="mp-inclui"><span>4 super ímãs</span><span>Base para parede</span><span>Fita dupla face</span><span>Arte personalizada</span></div>
+    </div>
+  </div>
+  <div class="mp-fotos">
+    <img src="../../assets/loja/pix-balcao-1.webp" alt="Plaquinha Pix no balcão" loading="lazy">
+    <img src="../../assets/loja/pix-balcao-2.webp" alt="Plaquinha Pix de barbearia" loading="lazy">
+    <img src="../../assets/loja/pix-balcao-3.webp" alt="Verso com 4 ímãs e presilha" loading="lazy">
+    <img src="../../assets/loja/pix-balcao-4.webp" alt="Plaquinha presa na parede" loading="lazy">
+  </div>
+</main>
+<script>
+const CENAS={barbearia:'linear-gradient(160deg,#3b2a1a,#1a120b)',carro:'linear-gradient(160deg,#1f2937,#030712)',lanchonete:'linear-gradient(160deg,#7c2d12,#2a0f05)',salao:'linear-gradient(160deg,#9d174d,#3b0a1f)',loja:'linear-gradient(160deg,#134e4a,#042f2e)',outro:'linear-gradient(160deg,#1e3a8a,#0b1533)'};
+const NOMES={barbearia:'Barbearia',carro:'Carro de app',lanchonete:'Lanchonete',salao:'Salão',loja:'Loja',outro:'Outro'};
+const $=id=>document.getElementById(id);
+// QR de exemplo (desenho fixo com os 3 quadrados de posição), só ilustrativo
+(function(){const n=21,q=$('qr');let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+ const fin=(r,c)=>{for(const[a,b]of[[0,0],[0,n-7],[n-7,0]]){if(r>=a&&r<a+7&&c>=b&&c<b+7){const y=r-a,x=c-b;return(y==0||y==6||x==0||x==6||(y>=2&&y<=4&&x>=2&&x<=4))?1:0}}return null};
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){const f=fin(r,c);const i=document.createElement('i');if(!(f===1||(f===null&&rnd()>.5)))i.className='b';q.appendChild(i)}})();
+function atualizar(){const m=document.querySelector('[name=modelo]:checked').value,sg=document.querySelector('[name=seg]:checked').value;
+ $('nfc').style.display=m.includes('NFC')?'block':'none';$('rodape').textContent=m.includes('NFC')?'APONTE OU ENCOSTE':'APONTE A CÂMERA';
+ $('cena').style.background=CENAS[sg];$('nomePrev').textContent=$('nome').value.trim()||'Seu negócio'}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',atualizar));
+document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',atualizar));
+$('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('logoPrev').src=r.result;$('logoPrev').style.display='block'};r.readAsDataURL(f)});
+function enviar(e){e.preventDefault();const m=document.querySelector('[name=modelo]:checked').value,sg=NOMES[document.querySelector('[name=seg]:checked').value];
+ const nome=$('nome').value.trim(),cli=$('cliente').value.trim(),temLogo=!!$('logo').files[0];
+ const t=`Olá! Montei minha plaquinha Pix no site:\n\n• Modelo: ${m}\n• Onde vai ficar: ${sg}\n• Negócio: ${nome||'(vou informar)'}\n• Logo: ${temLogo?'tenho, vou mandar aqui':'quero que vocês criem a arte'}${cli?`\n• Meu nome: ${cli}`:''}\n\nPode me passar o valor e o prazo?`;
+ window.open('https://wa.me/5524992144995?text='+encodeURIComponent(t),'_blank','noopener');return false}
+atualizar();
+</script>
+</body>
+</html>
