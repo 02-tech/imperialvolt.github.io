@@ -64,6 +64,8 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-selo { padding: 4px 8px; border-radius: 999px; font: 700 .68rem/1 ui-monospace, "DM Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
 .lj-selo--destaque { background: var(--lima); color: var(--tinta); }
 .lj-selo--novo { background: var(--tinta); color: var(--lima); }
+.lj-selo--tipo { background: #fff; color: var(--tinta); }
+.lj-selo--pix { background: #daf5e1; color: #176b39; }
 .lj-card__corpo { display: flex; flex: 1; flex-direction: column; padding: 12px; }
 .lj-card__cat { color: var(--cinza); font: 600 .72rem/1.2 ui-monospace, "DM Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
 .lj-card h3 { font-size: 1.02rem; margin: 5px 0 6px; }
@@ -74,6 +76,10 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-preco--orcamento { font-size: .9rem; color: #7a5a12; }
 .lj-pix { display: block; color: #4d5b18; font-size: .8rem; font-weight: 700; margin-top: 2px; }
 .lj-card .lj-botao { margin-top: 10px; position: relative; z-index: 1; font-size: .9rem; min-height: 42px; padding: 8px 10px; }
+.lj-botao--carrinho { background: var(--tinta); color: var(--creme); }
+.lj-botao--carrinho:hover { background: #29393b; }
+.lj-carrinho-link { flex: none; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.lj-carrinho-link span { display: inline-grid; min-width: 1.35rem; place-items: center; padding: 1px 5px; border-radius: 99px; background: var(--lima); color: var(--tinta); }
 @media (min-width: 760px) { .lj-card__corpo { padding: 16px; } .lj-card h3 { font-size: 1.15rem; } }
 
 /* arte (itens sem foto real: nunca simula foto) */
@@ -126,6 +132,12 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-ficha { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 18px 0 0; font-size: .92rem; }
 .lj-ficha dt { color: var(--cinza); }
 .lj-ficha dd { margin: 0; }
+.lj-carrinho { padding: 24px 0 40px; }
+.lj-carrinho h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.lj-itens-carrinho { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
+.lj-itens-carrinho li { display: grid; grid-template-columns: 1fr auto; gap: 8px 18px; align-items: center; padding: 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.lj-itens-carrinho label { font-size: .86rem; }.lj-itens-carrinho input { width: 62px; margin-left: 5px; padding: 6px; }.lj-itens-carrinho button { border: 0; background: transparent; color: #8a2d24; text-decoration: underline; cursor: pointer; }
+.lj-checkout { max-width: 680px; padding: 20px; border: 1px solid var(--linha); border-radius: 16px; background: var(--papel); }.lj-checkout label { display: grid; gap: 4px; margin: 12px 0; font-weight: 600; }.lj-checkout input:not([type="checkbox"]), .lj-checkout textarea { width: 100%; min-height: 42px; padding: 9px; font: inherit; border: 1px solid var(--linha); border-radius: 8px; }.lj-pix-opcao { display: block !important; }.lj-pix-opcao input { margin-right: 7px; }.lj-checkout textarea { min-height: 84px; }
 
 /* rodapé */
 .lj-rodape { padding: 28px 0 90px; background: var(--tinta); color: var(--creme); font-size: .88rem; }

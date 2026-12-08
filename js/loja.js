@@ -1,70 +1,26 @@
-/* Loja Imperial Volt: busca, filtro por categoria, ordenação e galeria. Sem JS a página mostra tudo. */
+/* Loja Imperial Volt: vitrine, carrinho local e checkout por WhatsApp. */
 (function () {
   'use strict';
-  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
-
-  // Galeria da página de produto
-  var principal = document.querySelector('.lj-galeria__principal');
-  document.querySelectorAll('[data-foto]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      principal.src = a.getAttribute('data-foto');
-      principal.alt = a.getAttribute('data-alt');
-      document.querySelectorAll('[data-foto]').forEach(function (x) { x.removeAttribute('aria-current'); });
-      a.setAttribute('aria-current', 'true');
-    });
-  });
-
-  var lista = document.querySelector('[data-lista]');
-  if (!lista) return;
-  var cards = Array.prototype.slice.call(lista.querySelectorAll('.lj-card'));
-  var busca = document.querySelector('[data-busca]');
-  var ordem = document.querySelector('[data-ordem]');
-  var contagem = document.querySelector('[data-contagem]');
-  var vazio = document.querySelector('[data-vazio]');
-  var chips = document.querySelectorAll('[data-filtro]');
-  var naPaginaGeral = !!document.getElementById('todos');
-  var params = new URLSearchParams(location.search);
-  var cat = naPaginaGeral ? (params.get('cat') || 'todos') : null;
-
-  function aplicar() {
-    var termos = norm(busca && busca.value).split(/\s+/).filter(Boolean);
-    var n = 0;
-    cards.forEach(function (c) {
-      var okCat = !cat || cat === 'todos' || c.dataset.cat === cat;
-      var texto = c.dataset.busca;
-      var okBusca = termos.every(function (t) { return texto.indexOf(t) >= 0; });
-      c.hidden = !(okCat && okBusca);
-      if (!c.hidden) n++;
-    });
-    var tipo = ordem ? ordem.value : 'destaque';
-    var ordenados = cards.slice().sort(function (a, b) {
-      if (tipo === 'novo') return (b.dataset.novo - a.dataset.novo) || (b.dataset.prio - a.dataset.prio);
-      if (tipo === 'preco') { var pa = parseFloat(a.dataset.preco) || Infinity, pb = parseFloat(b.dataset.preco) || Infinity; return pa - pb || a.dataset.nome.localeCompare(b.dataset.nome); }
-      if (tipo === 'nome') return a.dataset.nome.localeCompare(b.dataset.nome);
-      return b.dataset.prio - a.dataset.prio;
-    });
-    ordenados.forEach(function (c) { lista.appendChild(c); });
-    if (contagem) contagem.textContent = n + (n === 1 ? ' item' : ' itens');
-    if (vazio) vazio.hidden = n > 0;
-    if (naPaginaGeral) chips.forEach(function (ch) { ch.classList.toggle('is-ativo', ch.dataset.filtro === cat); });
+  const core = window.ImperialLoja, CHAVE = 'imperialvolt-loja-carrinho-v1', WHATS = '5524992144995';
+  if (!core) return;
+  const obter = () => { try { return core.normalizar(JSON.parse(localStorage.getItem(CHAVE) || '[]')); } catch (_) { return []; } };
+  const salvar = itens => { localStorage.setItem(CHAVE, JSON.stringify(core.normalizar(itens))); atualizarContador(); };
+  const atualizarContador = () => { const n = obter().reduce((s, i) => s + i.quantidade, 0); document.querySelectorAll('[data-carrinho-contador]').forEach(e => e.textContent = n); document.querySelectorAll('.lj-carrinho-link').forEach(e => e.setAttribute('aria-label', `Carrinho, ${n} ${n === 1 ? 'item' : 'itens'}`)); };
+  document.querySelectorAll('[data-adicionar]').forEach(b => b.addEventListener('click', () => { salvar(core.adicionar(obter(), b.dataset.adicionar)); const original = b.textContent; b.textContent = 'Adicionado ao carrinho'; setTimeout(() => { b.textContent = original; }, 1400); }));
+  atualizarContador();
+  const principal = document.querySelector('.lj-galeria__principal');
+  document.querySelectorAll('[data-foto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); principal.src = a.dataset.foto; principal.alt = a.dataset.alt; document.querySelectorAll('[data-foto]').forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); }));
+  const lista = document.querySelector('[data-lista]');
+  if (lista) {
+    const cards = [...lista.querySelectorAll('.lj-card')], busca = document.querySelector('[data-busca]'), ordem = document.querySelector('[data-ordem]'), contagem = document.querySelector('[data-contagem]'), vazio = document.querySelector('[data-vazio]'); let cat = new URLSearchParams(location.search).get('cat') || 'todos', tipo = 'todos';
+    const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const aplicar = () => { const termos = norm(busca?.value).split(/\s+/).filter(Boolean); let n = 0; cards.forEach(c => { const ok = (cat === 'todos' || c.dataset.cat === cat) && (tipo === 'todos' || c.dataset.tipo === tipo) && termos.every(t => c.dataset.busca.includes(t)); c.hidden = !ok; if (ok) n++; }); const modo = ordem?.value || 'destaque'; cards.slice().sort((a,b) => modo === 'preco' ? ((Number(a.dataset.preco)||Infinity)-(Number(b.dataset.preco)||Infinity)) : modo === 'novo' ? Number(b.dataset.novo)-Number(a.dataset.novo) : modo === 'nome' ? a.dataset.nome.localeCompare(b.dataset.nome) : Number(b.dataset.prio)-Number(a.dataset.prio)).forEach(c => lista.append(c)); if (contagem) contagem.textContent = `${n} ${n === 1 ? 'item' : 'itens'}`; if (vazio) vazio.hidden = n > 0; };
+    document.querySelectorAll('[data-filtro]').forEach(x => x.addEventListener('click', e => { if (!document.getElementById('todos')) return; e.preventDefault(); cat = x.dataset.filtro; document.querySelectorAll('[data-filtro]').forEach(y => y.classList.toggle('is-ativo', y === x)); aplicar(); })); document.querySelectorAll('[data-tipo-filtro]').forEach(x => x.addEventListener('click', () => { tipo = x.dataset.tipoFiltro; document.querySelectorAll('[data-tipo-filtro]').forEach(y => y.classList.toggle('is-ativo', y === x)); aplicar(); })); busca?.addEventListener('input', aplicar); ordem?.addEventListener('change', aplicar); aplicar();
   }
-
-  // Na página geral os chips filtram sem recarregar; nas páginas de categoria são links normais.
-  if (naPaginaGeral) {
-    chips.forEach(function (ch) {
-      ch.addEventListener('click', function (e) {
-        e.preventDefault();
-        cat = ch.dataset.filtro;
-        var u = new URL(location.href);
-        if (cat === 'todos') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
-        history.replaceState(null, '', u.pathname + u.search + '#todos');
-        aplicar();
-      });
-    });
-  }
-  if (params.get('q') && busca) busca.value = params.get('q');
-  if (busca) busca.addEventListener('input', aplicar);
-  if (ordem) ordem.addEventListener('change', aplicar);
-  aplicar();
+  const alvo = document.querySelector('[data-carrinho-conteudo]'); if (!alvo) return;
+  Promise.all([fetch('../catalogo.json').then(r => r.json()), fetch('../config-pagamento.json').then(r => r.json())]).then(([catalogo, pagamento]) => {
+    const checkout = document.querySelector('[data-checkout]'), usarPix = document.querySelector('[data-usar-pix]'), resumo = document.querySelector('[data-resumo-pedido]'), pixArea = document.querySelector('[data-pix-area]');
+    const render = () => { const linhas = core.resumo(obter(), catalogo.itens, usarPix.checked); alvo.innerHTML = linhas.length ? `<ul class="lj-itens-carrinho">${linhas.map(i => `<li><strong>${i.nome}</strong><span>${i.precoAplicado || 'Orçamento'}</span><label>Quantidade <input type="number" min="1" max="99" value="${i.quantidade}" data-qtd="${i.id}"></label><button type="button" data-remover="${i.id}">Remover</button></li>`).join('')}</ul>` : '<p class="lj-vazio">Seu carrinho está vazio. <a href="../">Ver produtos</a>.</p>'; checkout.hidden = !linhas.length; const total = linhas.some(i => i.subtotal === null) ? null : linhas.reduce((s,i) => s+i.subtotal,0); resumo.innerHTML = linhas.length ? `<p><strong>${total === null ? 'Total a confirmar' : `Total: ${core.moeda(total)}`}</strong>${total === null ? ' (há item sob orçamento)' : ''}</p>` : ''; pixArea.innerHTML = pagamento.pixChave && total !== null ? `<label>Pix copia e cola<textarea readonly>${core.brCode({ chave: pagamento.pixChave, nome: pagamento.pixNome, cidade: pagamento.pixCidade, valor: total, txid: '***' })}</textarea></label>` : ''; alvo.querySelectorAll('[data-qtd]').forEach(x => x.addEventListener('change', () => { salvar(core.alterar(obter(), x.dataset.qtd, x.value)); render(); })); alvo.querySelectorAll('[data-remover]').forEach(x => x.addEventListener('click', () => { salvar(core.alterar(obter(), x.dataset.remover, 0)); render(); })); };
+    usarPix.addEventListener('change', render); document.querySelector('[data-finalizar-pedido]').addEventListener('click', () => { const nome = document.querySelector('[data-cliente-nome]').value.trim(), cidade = document.querySelector('[data-cliente-cidade]').value.trim(); if (!nome) return document.querySelector('[data-cliente-nome]').focus(); const itens = core.resumo(obter(), catalogo.itens, usarPix.checked), total = itens.some(i => i.subtotal === null) ? null : itens.reduce((s,i) => s+i.subtotal,0); location.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(core.mensagemWhatsApp({ codigo: core.codigoPedido(), nome, cidade, itens, total, usaPix: usarPix.checked }))}`; }); render();
+  }).catch(() => { alvo.textContent = 'Não foi possível carregar o carrinho. Atualize a página.'; });
 })();
