@@ -48,6 +48,7 @@
 .mp-enviar{width:100%;font-size:18px;padding:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer;margin-top:6px}
 .mp-enviar:hover{background:#15803d}
 .mp-nota{font-size:13px;color:#666;margin-top:10px}
+.mp-amb{margin-top:16px;border-radius:18px;overflow:hidden;position:relative}.mp-amb img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;transition:opacity .35s}.mp-amb span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
 .mp-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
 .mp-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
 @media(max-width:620px){.mp-fotos{grid-template-columns:repeat(2,1fr)}}
@@ -113,6 +114,7 @@
         </div>
       </div>
       <div class="mp-inclui"><span>4 super ímãs</span><span>Base para parede</span><span>Fita dupla face</span><span>Arte personalizada</span></div>
+      <div class="mp-amb"><img id="amb" src="../../assets/loja/monte-placa/barbearia.webp" alt="Plaquinha Pix no ambiente escolhido"><span id="ambTxt">Assim ela fica numa barbearia</span></div>
     </div>
   </div>
   <div class="mp-fotos">
@@ -124,6 +126,7 @@
 </main>
 <script>
 const CENAS={barbearia:'linear-gradient(160deg,#3b2a1a,#1a120b)',carro:'linear-gradient(160deg,#1f2937,#030712)',lanchonete:'linear-gradient(160deg,#7c2d12,#2a0f05)',salao:'linear-gradient(160deg,#9d174d,#3b0a1f)',loja:'linear-gradient(160deg,#134e4a,#042f2e)',outro:'linear-gradient(160deg,#1e3a8a,#0b1533)'};
+const AMB={barbearia:['barbearia','numa barbearia'],carro:['carro','no carro de aplicativo'],lanchonete:['lanchonete','numa lanchonete'],salao:['salao','num salão'],loja:['loja','no balcão da loja'],outro:['loja','no balcão']};
 const NOMES={barbearia:'Barbearia',carro:'Carro de app',lanchonete:'Lanchonete',salao:'Salão',loja:'Loja',outro:'Outro'};
 const $=id=>document.getElementById(id);
 // QR de exemplo (desenho fixo com os 3 quadrados de posição), só ilustrativo
@@ -132,7 +135,7 @@ const $=id=>document.getElementById(id);
  for(let r=0;r<n;r++)for(let c=0;c<n;c++){const f=fin(r,c);const i=document.createElement('i');if(!(f===1||(f===null&&rnd()>.5)))i.className='b';q.appendChild(i)}})();
 function atualizar(){const m=document.querySelector('[name=modelo]:checked').value,sg=document.querySelector('[name=seg]:checked').value;
  $('nfc').style.display=m.includes('NFC')?'block':'none';$('rodape').textContent=m.includes('NFC')?'APONTE OU ENCOSTE':'APONTE A CÂMERA';
- $('cena').style.background=CENAS[sg];$('nomePrev').textContent=$('nome').value.trim()||'Seu negócio'}
+ $('cena').style.background=CENAS[sg];const a=AMB[sg];if(!$('amb').src.endsWith(a[0]+'.webp'))$('amb').src='../../assets/loja/monte-placa/'+a[0]+'.webp';$('ambTxt').textContent='Assim ela fica '+a[1];$('nomePrev').textContent=$('nome').value.trim()||'Seu negócio'}
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',atualizar));
 document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',atualizar));
 $('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('logoPrev').src=r.result;$('logoPrev').style.display='block'};r.readAsDataURL(f)});
