@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-08T12:44:17.676Z",
+  "geradoEm": "2026-12-08T13:05:59.545Z",
   "fonte": "catalogo-solucoes.json (status ATIVO)",
   "itens": [
     {
@@ -120,6 +120,18 @@
       "pix": null,
       "url": "https://imperialvolt.com/loja/produto/peca-sob-medida/",
       "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "dragao-hacker-ima",
+      "nome": "Dragão Hacker magnético",
+      "categoria": "geek-e-decoracao",
+      "tipo": "fisico",
+      "periodicidade": null,
+      "preco": null,
+      "pix": null,
+      "url": "https://imperialvolt.com/loja/produto/dragao-hacker-ima/",
+      "destaque": false,
       "novidade": false
     },
     {
