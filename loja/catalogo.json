@@ -1,19 +1,7 @@
 {
-  "geradoEm": "2026-12-08T14:15:40.048Z",
+  "geradoEm": "2026-12-08T14:21:31.140Z",
   "fonte": "catalogo-solucoes.json (status ATIVO)",
   "itens": [
-    {
-      "id": "pix-balcao",
-      "nome": "Placa Pix magnética para balcão",
-      "categoria": "para-o-seu-negocio",
-      "tipo": "fisico",
-      "periodicidade": null,
-      "preco": "R$ 65,00",
-      "pix": "R$ 50,00",
-      "url": "https://loja.imperialvolt.com/loja/produto/pix-balcao/",
-      "destaque": true,
-      "novidade": false
-    },
     {
       "id": "floco-de-neve-presente",
       "nome": "Floco de Neve com Presente Virtual",
@@ -23,6 +11,18 @@
       "preco": "R$ 49,90",
       "pix": "R$ 42,42",
       "url": "https://loja.imperialvolt.com/loja/produto/floco-de-neve-presente/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "pix-balcao",
+      "nome": "Placa Pix magnética para balcão",
+      "categoria": "para-o-seu-negocio",
+      "tipo": "fisico",
+      "periodicidade": null,
+      "preco": "R$ 65,00",
+      "pix": "R$ 50,00",
+      "url": "https://loja.imperialvolt.com/loja/produto/pix-balcao/",
       "destaque": true,
       "novidade": false
     },
