@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-08T14:05:31.857Z",
+  "geradoEm": "2026-12-08T14:15:40.048Z",
   "fonte": "catalogo-solucoes.json (status ATIVO)",
   "itens": [
     {
@@ -87,18 +87,6 @@
       "novidade": false
     },
     {
-      "id": "bolo-aniversario-presente",
-      "nome": "Bolo de Aniversário com Presente Virtual",
-      "categoria": "presentes",
-      "tipo": "fisico",
-      "periodicidade": null,
-      "preco": "R$ 49,90",
-      "pix": "R$ 42,42",
-      "url": "https://loja.imperialvolt.com/loja/produto/bolo-aniversario-presente/",
-      "destaque": true,
-      "novidade": false
-    },
-    {
       "id": "medalhao-2027-presente",
       "nome": "Medalhão 2027 com Presente Virtual",
       "categoria": "presentes",
@@ -107,6 +95,18 @@
       "preco": "R$ 49,90",
       "pix": "R$ 42,42",
       "url": "https://loja.imperialvolt.com/loja/produto/medalhao-2027-presente/",
+      "destaque": true,
+      "novidade": false
+    },
+    {
+      "id": "bolo-aniversario-presente",
+      "nome": "Bolo de Aniversário com Presente Virtual",
+      "categoria": "presentes",
+      "tipo": "fisico",
+      "periodicidade": null,
+      "preco": "R$ 49,90",
+      "pix": "R$ 42,42",
+      "url": "https://loja.imperialvolt.com/loja/produto/bolo-aniversario-presente/",
       "destaque": true,
       "novidade": false
     },
