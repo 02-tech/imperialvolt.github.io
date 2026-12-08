@@ -155,3 +155,10 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-rodape p { margin: 0 0 8px; opacity: .9; }
 .lj-rodape__info { color: var(--lima); font-weight: 600; }
 .lj-flutuante { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+
+/* 08/12 CLAUDE nucleo: cartao herdava a cor clara das secoes escuras (nome e preco quase invisiveis); celular sem rolagem lateral. */
+.lj-card { color: var(--tinta); }
+.lj-card h3 a, .lj-card .lj-preco { color: var(--tinta); }
+.lj-card .lj-preco--orcamento { color: #7a5a12; }
+html, body { overflow-x: clip; }
+.lj-hero h1, .lj-hero__lead { overflow-wrap: anywhere; }
