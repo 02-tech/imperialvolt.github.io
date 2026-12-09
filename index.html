@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <script id="iv-vitrine-redirect">/* Entrada pela TAG/raiz leva à vitrine; o site antigo continua em imperialvolt.com/?site */(function(){var q=location.search;if(!/[?&]site/.test(q)&&location.pathname.replace(/index.html$/,'')==='/'){location.replace('https://portfolio.imperialvolt.com/'+(location.hash||''));}})();</script>
+  <script id="iv-vitrine-redirect">/* imperialvolt.com (TAG) abre a vitrine. Site antigo: imperialvolt.com/index.html */(function(){if(location.pathname==="/"&&location.search.indexOf("site")<0){location.replace("https://portfolio.imperialvolt.com/"+location.hash);}})();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e8">
