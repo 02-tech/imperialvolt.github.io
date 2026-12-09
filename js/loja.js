@@ -26,3 +26,9 @@
     usarPix.addEventListener('change', render); document.querySelector('[data-finalizar-pedido]').addEventListener('click', () => { const nome = document.querySelector('[data-cliente-nome]').value.trim(), cidade = document.querySelector('[data-cliente-cidade]').value.trim(); if (!nome) return document.querySelector('[data-cliente-nome]').focus(); const itens = core.resumo(obter(), catalogo.itens, usarPix.checked), total = itens.some(i => i.subtotal === null) ? null : itens.reduce((s,i) => s+i.subtotal,0); location.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(core.mensagemWhatsApp({ codigo: core.codigoPedido(), nome, cidade, itens, total, usaPix: usarPix.checked }))}`; }); render();
   }).catch(() => { alvo.textContent = 'Não foi possível carregar o carrinho. Atualize a página.'; });
 })();
+/* 08/12/2026 vitrine pro: barra de compra fixa no celular aparece quando o botão principal sai da tela. */
+(function () {
+  const barra = document.querySelector('.lj-barra-compra'), alvo = document.querySelector('.lj-produto__preco');
+  if (!barra || !alvo || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => { const ver = !e.isIntersecting && e.boundingClientRect.top < 0; barra.classList.toggle('is-visivel', ver); barra.setAttribute('aria-hidden', ver ? 'false' : 'true'); barra.querySelectorAll('a,button').forEach(x => x.tabIndex = ver ? 0 : -1); }).observe(alvo);
+})();

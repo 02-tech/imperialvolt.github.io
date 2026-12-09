@@ -162,3 +162,130 @@ h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; margin: 0; }
 .lj-card .lj-preco--orcamento { color: #7a5a12; }
 html, body { overflow-x: clip; }
 .lj-hero h1, .lj-hero__lead { overflow-wrap: anywhere; }
+
+/* ===== 08/12/2026 CLAUDE nucleo: vitrine profissional (hero com fotos, confiança, banner, serviços, passos, dúvidas, barra fixa) ===== */
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
+.lj-botao--lima { background: var(--lima); color: var(--tinta); }
+.lj-botao--lima:hover { background: #eaf77e; }
+.lj-botao--contorno { background: transparent; color: var(--creme); box-shadow: inset 0 0 0 2px rgba(245,241,232,.55); }
+.lj-botao--contorno:hover { background: rgba(255,255,255,.08); }
+.lj-botao--orcar { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.lj-botao--orcar:hover { background: var(--tinta); color: var(--creme); }
+.lj-produto__info .lj-botao--orcar { background: var(--verde); color: #fff; box-shadow: none; }
+
+.lj-hero--home { padding: 40px 0 46px; background: radial-gradient(circle at 85% 10%, rgba(223,240,79,.14), transparent 40%), var(--tinta); }
+.lj-hero__grade { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 920px) { .lj-hero__grade { grid-template-columns: 1.05fr 1fr; gap: 44px; } }
+.lj-hero--home h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); }
+.lj-hero__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.lj-hero__acoes .lj-botao { width: auto; padding-inline: 22px; }
+.lj-mosaico { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; aspect-ratio: 5 / 4; }
+.lj-mosaico__item { overflow: hidden; border-radius: 18px; background: #24302f; }
+.lj-mosaico__item--1 { grid-row: 1 / 3; }
+.lj-mosaico__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.lj-mosaico__item:hover img { transform: scale(1.04); }
+
+.lj-confianca { background: var(--papel); border-bottom: 1px solid var(--linha); }
+.lj-confianca__grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; padding: 18px 0; }
+@media (min-width: 900px) { .lj-confianca__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lj-confianca__grade > div { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+.lj-confianca svg { flex: none; width: 34px; height: 34px; color: var(--verde); }
+.lj-confianca p { margin: 0; font-size: .82rem; color: var(--cinza); line-height: 1.35; }
+.lj-confianca strong { display: block; color: var(--tinta); font-size: .92rem; }
+
+.lj-secao__topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lj-secao__topo a { font-weight: 700; text-decoration: none; white-space: nowrap; }
+.lj-secao--sem-topo { padding-top: 0; }
+.lj-secao--escura { background: var(--tinta); color: var(--creme); }
+.lj-secao--escura .lj-eyebrow { color: var(--lima); }
+@media (min-width: 760px) { .lj-grade--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .lj-grade--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; } }
+
+.lj-card { transition: transform .2s ease, box-shadow .2s ease; }
+.lj-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(20,30,31,.12); }
+@media (prefers-reduced-motion: reduce) { .lj-card, .lj-mosaico__item img { transition: none; } .lj-card:hover { transform: none; } }
+
+/* arte dos itens sem foto: cartão limpo com ícone de traço, nunca simula foto */
+.lj-arte { position: relative; justify-content: flex-end; gap: 6px; background: linear-gradient(160deg, #fbf8f1, #ece6da); color: var(--tinta); border-bottom: 1px solid var(--linha); }
+.lj-arte::before { content: ""; position: absolute; inset: auto -20% -45% auto; width: 75%; aspect-ratio: 1; border-radius: 50%; background: var(--cor); opacity: .12; }
+.lj-arte__svg { position: absolute; top: 50%; left: 50%; width: 34%; transform: translate(-50%, -62%); color: var(--cor); }
+.lj-arte__tag { position: relative; align-self: flex-start; padding: 3px 8px; border-radius: 99px; background: var(--cor); color: #fff; font: 700 .64rem/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; }
+.lj-arte__nome { position: relative; font-size: .98rem; color: var(--tinta); }
+.lj-card .lj-arte + .lj-card__selos { display: none; }
+.lj-galeria .lj-arte__svg { width: 26%; }
+
+/* banner Monte sua plaquinha */
+.lj-banner { display: grid; overflow: hidden; border-radius: 22px; background: var(--tinta); color: var(--creme); text-decoration: none; }
+@media (min-width: 820px) { .lj-banner { grid-template-columns: 1.1fr 1fr; } }
+.lj-banner img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.lj-banner > div { padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.lj-banner h2 { font-size: clamp(1.5rem, 4vw, 2.3rem); margin: 0 0 6px; }
+.lj-banner p:not(.lj-eyebrow) { margin: 0 0 14px; opacity: .9; }
+.lj-banner .lj-eyebrow { color: var(--lima); }
+.lj-banner .lj-botao { width: auto; align-self: flex-start; padding-inline: 22px; }
+
+/* categorias com foto */
+.lj-cat { position: relative; overflow: hidden; isolation: isolate; }
+.lj-cat svg { width: 40px; height: 40px; color: var(--lima); }
+.lj-cat--foto img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.lj-cat--foto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22,33,35,.15), rgba(22,33,35,.88)); }
+.lj-cat--foto { justify-content: flex-end; min-height: 190px; }
+
+/* serviços */
+.lj-servicos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.lj-servico { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); text-decoration: none; transition: background .2s; }
+.lj-servico:hover { background: rgba(255,255,255,.1); }
+.lj-servico svg { width: 34px; height: 34px; color: var(--lima); }
+.lj-servico strong { font-size: 1.05rem; }
+.lj-servico span { font-size: .86rem; opacity: .8; }
+.lj-servico em { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 700; color: var(--lima); font-size: .9rem; }
+
+/* como comprar */
+.lj-passos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.lj-passos li { counter-increment: passo; padding: 18px; border-radius: 16px; background: var(--papel); border: 1px solid var(--linha); }
+.lj-passos li::before { content: counter(passo); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border-radius: 50%; background: var(--lima); font-weight: 800; }
+.lj-passos strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.lj-passos span { font-size: .9rem; color: var(--cinza); }
+
+/* dúvidas */
+.lj-duvidas { display: grid; gap: 18px; }
+@media (min-width: 900px) { .lj-duvidas:not(.lj-duvidas--produto) { grid-template-columns: 1fr 1.6fr; gap: 40px; } }
+.lj-duvidas details { border-bottom: 1px solid var(--linha); }
+.lj-duvidas summary { cursor: pointer; padding: 14px 28px 14px 0; font-weight: 700; list-style: none; position: relative; }
+.lj-duvidas summary::-webkit-details-marker { display: none; }
+.lj-duvidas summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 1.3rem; font-weight: 400; }
+.lj-duvidas details[open] summary::after { content: "−"; }
+.lj-duvidas details p { margin: 0 0 14px; color: var(--cinza); }
+.lj-duvidas--produto { margin-top: 22px; }
+
+/* barra de compra fixa (celular) */
+.lj-barra-compra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--papel); border-top: 1px solid var(--linha); box-shadow: 0 -8px 24px rgba(0,0,0,.08); transform: translateY(110%); transition: transform .25s ease; }
+.lj-barra-compra.is-visivel { transform: none; }
+.lj-barra-compra > div { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.lj-barra-compra span { font-size: .78rem; color: #4d5b18; font-weight: 700; }
+.lj-barra-compra .lj-botao { width: auto; flex: 1; min-height: 46px; }
+@media (min-width: 900px) { .lj-barra-compra { display: none; } }
+@media (max-width: 899px) { .lj-produto ~ .lj-flutuante { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+
+/* rodapé em colunas */
+.lj-rodape__grade { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin-bottom: 20px; }
+.lj-rodape h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--lima); margin-bottom: 10px; }
+.lj-rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lj-rodape ul a { text-decoration: none; opacity: .88; }
+.lj-rodape ul a:hover { opacity: 1; text-decoration: underline; }
+.lj-rodape .lj-marca { margin-bottom: 10px; }
+.lj-rodape__info { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
+/* ícones fora do cartão de arte ficam no fluxo normal */
+.lj-confianca .lj-arte__svg, .lj-cat .lj-arte__svg, .lj-servico .lj-arte__svg { position: static; transform: none; }
+.lj-cat--foto::after { background: linear-gradient(180deg, rgba(22,33,35,.9) 0%, rgba(22,33,35,.55) 55%, rgba(22,33,35,.25) 100%); }
+.lj-banner img { max-height: 360px; }
+/* celular: vitrines curtas viram carrossel deslizante */
+@media (max-width: 759px) {
+  .lj-grade--rolagem { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .lj-grade--rolagem::-webkit-scrollbar { display: none; }
+  .lj-grade--rolagem > .lj-card { scroll-snap-align: start; }
+}
+.lj-duvidas { grid-template-columns: minmax(0, 1fr); }
+.lj-produto__grade > * { min-width: 0; }
+.lj-arte__svg { width: 28%; transform: translate(-50%, -78%); }
+.lj-galeria .lj-arte__svg { width: 22%; }
