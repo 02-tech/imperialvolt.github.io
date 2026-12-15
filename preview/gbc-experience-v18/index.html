@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<script>
+if ('IntersectionObserver' in window &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('iv-boot','iv-motion');
+    window.ivFallback = setTimeout(()=>{
+        document.documentElement.classList.remove('iv-boot','iv-motion');
+    },12000);
+}
+</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#041a2a">
+<title>Jéssica Barbosa · Global Brasil Conecta</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{background:#041a2a;color:#f6f7f3;font:16px/1.55 Arial,sans-serif}
+img{display:block;width:100%;height:auto}h1,h2{font:400 clamp(2.5rem,5.1vw,5rem)/1 Georgia,serif;letter-spacing:-.048em;text-wrap:balance}
+em{color:#8ce4f6}a{color:inherit;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:48px;gap:14px;font-size:.94rem}a:focus-visible{outline:3px solid #009bbb;outline-offset:3px}
+.hero,.portrait{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh}
+.photo{position:absolute;inset:0;height:100%;object-fit:cover;object-position:55% 18%;z-index:-2}
+.hero:after,.portrait:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#00131e55,transparent 23%,transparent 38%,#03192b88 59%,#03192bf2 91%,#03192b)}
+.kicker{font:bold .68rem/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:31px;height:1px;background:currentColor}
+.wordmark{position:absolute;top:clamp(20px,4svh,48px);left:7%;text-shadow:0 1px 5px #000}
+.intro{width:100%;padding:0 6vw max(6svh,34px) 7vw}
+.intro h1{font-size:clamp(2.38rem,10.45vw,4.6rem);text-wrap:initial;margin:18px 0 24px}
+.glass{border-left:1px solid #9deafa;padding:5px 0 5px 17px;background:linear-gradient(100deg,#76dcff14,transparent 77%);position:relative}
+.glass:before{content:"";position:absolute;left:-1px;top:0;width:1px;height:30%;background:linear-gradient(transparent,white,transparent)}
+.intro p{font-size:clamp(.95rem,3.8vw,1.12rem);line-height:1.42;max-width:31ch;color:#e0edf3}
+.down{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.5rem;position:absolute;right:5%;bottom:5svh;width:44px}
+.paper{background:#f3f4ee;color:#0a2b3d}.container{max-width:1120px;margin:auto;padding:clamp(62px,10vw,128px) 7vw}
+.paper .kicker{color:#00617a}.paper em{color:#006782}.story h2,.service h2,.portrait h2{margin:22px 0 26px}
+.story p,.service p,.portrait p{max-width:46ch;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.62}
+.story p+p{margin-top:16px}.story a,.portrait a{margin-top:14px}
+.portrait{min-height:104svh}.portrait:after{background:linear-gradient(180deg,transparent 28%,#041a2aab 56%,#041a2afc 98%)}.portrait .container{width:100%;margin:0 auto;padding-bottom:9svh}.portrait .photo{object-position:60% 12%}
+.portrait h2{font-size:clamp(2.2rem,8vw,4.3rem)}.portrait .kicker{color:#aaeaf7}
+.service{background:#e2f1f3;color:#092c3c}.service em{color:#00677d}.service .kicker{color:#00677d}
+.connect .container{padding-bottom:0}.connect h2{margin:20px 0 40px}.connect a{width:100%;border-top:1px solid #87ced34d;justify-content:space-between;font:1.5rem Georgia,serif;text-decoration:none;padding:20px 0}
+.connect a span{color:#8ce4f6}.connect a:hover{color:#8ce4f6}
+.end{height:100vh;height:100svh;display:grid;place-items:center}.end img{width:min(60vw,320px)}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+.photo{width:65%;left:auto;object-position:50% 20%}.hero:after,.portrait:after{background:linear-gradient(90deg,#041a2a 35%,#041a2ad9 42%,transparent 69%),linear-gradient(0deg,#041a2a77,transparent 35%)}
+.hero,.portrait{align-items:center}.intro{padding:9vh 0 0 7vw}.intro h1{font-size:clamp(3rem,5.4vw,6.6rem)}.intro p{max-width:38ch}.down{left:6%;right:auto}
+.container{padding-inline:6vw}.story .container,.service .container{display:grid;grid-template-columns:1fr 1fr;gap:7%}.story h2,.service h2{font-size:clamp(2.55rem,4vw,4.4rem)}
+.portrait .container{max-width:none;padding:7vw}.portrait p{max-width:36vw}.portrait h2{max-width:12ch}.portrait{min-height:96svh}.connect .container{max-width:880px}
+}
+@media(max-height:700px) and (max-width:759px){.intro h1{font-size:9.6vw;margin:12px 0 16px}.intro p{font-size:.89rem;max-width:29ch}.portrait{min-height:125svh}}
+@media(max-height:500px) and (orientation:landscape){.hero,.portrait{min-height:660px}.photo{object-position:50% 12%}}
+@media(prefers-reduced-motion:no-preference){.hero .photo{animation:arrival 6s cubic-bezier(.15,.7,.25,1) both}.intro h1{animation:rise 1.1s ease-out}.glass:before{animation:glint 2.8s ease-in-out both}@keyframes glint{to{transform:translateY(225%)}}@keyframes arrival{from{transform:scale(1.045)}to{transform:none}}@keyframes rise{from{opacity:.86;transform:translateY(10px)}}}
+</style>
+<style id="iv-motion-v10">
+.activation {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+.activation:before {
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:18%;
+    background:linear-gradient(
+        90deg,transparent,#8ce4f620,transparent
+    );
+    transform:translateX(-200%);
+    animation:activate-nfc 2.4s ease-out both;
+}
+@keyframes activate-nfc {
+    from {transform:translateX(-200%)}
+    to {transform:translateX(700%)}
+}
+.hero .intro,.hero .wordmark,.hero .down {
+    z-index:2;
+}
+.glass {
+    background:linear-gradient(
+        110deg,#8ce4f618,transparent 90%
+    );
+}
+.credit {
+    text-align:center;
+    padding:38px 20px 12px;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:#a2b9c5;
+}
+.credit a {
+    font-size:inherit;
+    min-height:44px;
+    text-decoration:none;
+}
+@media(prefers-reduced-motion:reduce) {
+    .activation {display:none}
+}
+</style>
+
+<style id="iv-cinematic">
+.activation:before {
+    width:35%;
+    background:linear-gradient(
+        90deg,transparent,#9feaff30,transparent
+    );
+    animation:activate-nfc 2.2s
+        cubic-bezier(.16,1,.3,1) both;
+}
+.activation:after {
+    content:"";
+    position:absolute;
+    inset:12% 6%;
+    border-left:1px solid #b7efff30;
+    border-right:1px solid #b7efff30;
+    animation:connection 2.4s ease-out both;
+}
+@keyframes connection {
+    0% {opacity:0;transform:scale(.97)}
+    35% {opacity:1}
+    100% {opacity:0;transform:none}
+}
+.hero .photo {
+    animation:portrait-arrival 4s
+        cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes portrait-arrival {
+    from {transform:scale(1.055)}
+    to {transform:scale(1)}
+}
+.intro h1 em {
+    display:inline-block;
+    animation:signature-arrival 1.7s
+        cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes signature-arrival {
+    from {opacity:.65;transform:translateY(8px)}
+    to {opacity:1;transform:none}
+}
+.glass {
+    border-left:2px solid #9deafa;
+    background:linear-gradient(
+        105deg,#9deafa20,transparent 85%
+    );
+    padding-block:12px;
+}
+@supports(animation-timeline:view()) {
+    .portrait .photo {
+        animation:portrait-depth linear both;
+        animation-timeline:view();
+        animation-range:entry 0% exit 100%;
+    }
+    @keyframes portrait-depth {
+        from {transform:scale(1.045)}
+        to {transform:scale(1)}
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .hero .photo,.portrait .photo,.intro h1 em {
+        animation:none!important;
+    }
+}
+</style>
+
+<style id="iv-engine-v12">
+.hero .photo {
+    animation:none!important;
+    transform:none!important;
+}
+</style>
+<script defer src="iv-performance.js"></script>
+<script defer src="iv-photo-particles.js"></script>
+
+<script defer src="iv-globe-data.js"></script>
+<script defer src="iv-global-motion.js"></script>
+
+<style id="iv-universe-v14">
+.hero.iv-opening {
+    background:#02060e;
+}
+.hero.iv-opening:after {
+    opacity:0;
+}
+.hero.iv-opening .intro,
+.hero.iv-opening .wordmark,
+.hero.iv-opening .down {
+    opacity:0;
+    pointer-events:none;
+}
+.hero .intro,
+.hero .wordmark,
+.hero .down,
+.hero:after {
+    transition:opacity .8s ease;
+}
+.iv-universe {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:-3;
+    background:#02060e url(universe.svg) center/cover;
+}
+</style>
+
+<style>
+.hero .photo {
+    object-position:50% 25%;
+}
+</style>
+
+<style id="iv-sequence-v15">
+html.iv-boot .hero {
+    background:#02060e url(universe.svg) center/cover;
+}
+html.iv-boot .hero .photo,
+html.iv-boot .hero .intro,
+html.iv-boot .hero .wordmark,
+html.iv-boot .hero .down,
+html.iv-boot .hero:after {
+    opacity:0!important;
+    pointer-events:none;
+    transition:none!important;
+}
+html.iv-motion .portrait:not(.iv-ready) .photo,
+html.iv-motion .end:not(.iv-ready) img {
+    opacity:0;
+}
+.portrait .photo {
+    animation:none!important;
+    transform:none!important;
+}
+.end {
+    position:relative;
+    isolation:isolate;
+}
+.iv-reveal {
+    opacity:1;
+    transform:none;
+}
+html.iv-motion .iv-reveal:not(.iv-in) {
+    opacity:0;
+    transform:translateY(22px);
+}
+.iv-reveal.iv-in {
+    transition:opacity .9s ease,
+               transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.iv-network {
+    position:relative;
+    width:min(75vw,320px);
+    aspect-ratio:1;
+    margin:38px auto 12px;
+}
+.iv-network i {
+    position:absolute;
+    width:15%;
+    aspect-ratio:1;
+    left:50%;
+    top:50%;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,
+        #ecffff,#53bacb 45%,#07536c);
+    box-shadow:0 8px 22px #07536c30;
+    transform:translate(-50%,-50%);
+}
+.iv-network i:first-child {
+    width:29%;
+    background:#082b3d;
+    display:grid;
+    place-items:center;
+    font:normal 28px Georgia,serif;
+    color:#bdf5ff;
+}
+.iv-network i:not(:first-child) {
+    transform:translate(-50%,-50%)
+        translate(var(--x),var(--y));
+}
+html.iv-motion .iv-network:not(.iv-in)
+i:not(:first-child) {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.2);
+}
+.iv-network.iv-in i {
+    transition:transform 1.3s cubic-bezier(.2,.7,.2,1),
+               opacity .8s;
+    transition-delay:var(--d,0ms);
+}
+@media(prefers-reduced-motion:reduce) {
+    .iv-reveal,.iv-network i {transition:none!important}
+    html.iv-motion .iv-reveal {opacity:1;transform:none}
+    html.iv-motion .portrait .photo,
+    html.iv-motion .end img {opacity:1}
+}
+</style>
+
+<style id="iv-continuity-v16">
+.iv-actions {
+    padding:0 7vw 8vh;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:18px;
+}
+.iv-action {
+    display:inline-flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    padding:14px 22px;
+    border-radius:8px;
+    background:#8ce4f6;
+    color:#041a2a;
+    font-weight:bold;
+    text-decoration:none;
+}
+.paper .iv-action,.service .iv-action {
+    background:#07536c;
+    color:white;
+}
+.event .photo {object-position:50% 30%}
+html.iv-motion .iv-reveal.iv-in {
+    opacity:var(--iv-progress,1);
+    transform:translateY(var(--iv-offset,0px));
+    transition:none!important;
+    will-change:auto;
+}
+.iv-reveal:focus-within,.iv-reveal:focus {
+    opacity:1!important;
+    transform:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+    html.iv-motion .iv-reveal {
+        opacity:1!important;
+        transform:none!important;
+    }
+}
+</style>
+
+<style id="iv-reversible-v18">
+.credential .photo {
+    object-position:50% 40%;
+}
+.iv-founder-detail {
+    width:min(55vw,230px);
+    margin:0 auto 42px;
+}
+.iv-founder-detail img {
+    border-radius:12px;
+    aspect-ratio:4/5;
+    object-fit:cover;
+}
+.iv-founder-detail figcaption {
+    text-align:center;
+    font-size:.78rem;
+    margin-top:12px;
+    color:#b1cdd7;
+}
+html.iv-motion .iv-photo-fallback .photo,
+html.iv-motion .iv-photo-fallback img {
+    opacity:var(--iv-photo-alpha,0)!important;
+}
+</style>
+</head>
+
+
+
+
+<body data-motion="off" data-motion-duration="680" data-motion-distance="16"><main>
+<section class="hero">
+<img class="photo" src="estande.webp" width="1056" height="1408" fetchpriority="high" alt="Global Brasil Conecta em evento de inovação">
+<div class="wordmark kicker">Global Brasil Conecta</div>
+<div class="intro"><div class="kicker">Jéssica Barbosa</div><h1>Você acaba de<br>se aproximar<br><em>dos seus objetivos.</em></h1>
+<p class="glass">Encontre o profissional certo para o seu serviço.</p></div>
+<a class="down" href="#origem" aria-label="Conheça a história">↓</a></section>
+<section class="service" data-motion="rise"><div class="container"><div><div class="kicker">Global Brasil Conecta</div><h2>Um pedido.<br><em>Até cinco profissionais.</em></h2></div>
+<div><div class="iv-network" aria-hidden="true"><i>1</i><i style="--x:0%;--y:-155%;--d:0ms"></i><i style="--x:147%;--y:-48%;--d:130ms"></i><i style="--x:91%;--y:125%;--d:260ms"></i><i style="--x:-91%;--y:125%;--d:390ms"></i><i style="--x:-147%;--y:-48%;--d:520ms"></i></div><p>Descreva o serviço uma vez e envie seu pedido a até cinco profissionais. Compare as propostas e escolha com quem contratar.</p><br><p>O pagamento pode ficar em custódia, conforme as regras de liberação da plataforma.</p></div></div>
+<div class="iv-actions">
+
+<a class="iv-action" href="https://globalconecta.app.br/">
+Conhecer a plataforma <span>↗</span></a>
+
+<a href="https://globalconecta.app.br/usuario/register/form?role=professional">
+Quero oferecer meus serviços ↗</a>
+</div></section>
+<section class="paper story" id="origem" data-motion="rise"><div class="container">
+<div><div class="kicker">Petrópolis · RJ</div><h2>Onde tudo <em>começou.</em></h2></div>
+<div><p>Durante o curso de Administração na UNIFASE, Jéssica Barbosa desenvolveu a Global Brasil Conecta para aproximar clientes e profissionais autônomos.</p>
+<p>O projeto foi selecionado para a terceira fase do HUB RJ STARTUP, programa da FAPERJ.</p><a href="https://diariodepetropolis.com.br/integra/alunos-de-administracao-da-unifase-tem-projetos-aprovados-em-edital-da-faperj-de-r-100-mil-27184">Ler no Diário de Petrópolis ↗</a></div></div></section>
+
+
+
+<section class="portrait event">
+<img class="photo" src="palestra.webp"
+width="675" height="1200" loading="lazy"
+alt="Jéssica Barbosa apresentando em evento">
+<div class="container">
+<div class="kicker">Inovação e empreendedorismo</div>
+<h2>Ideias que<br><em>geram conexões.</em></h2>
+<p class="glass">Conheça a Global Brasil Conecta e acompanhe sua trajetória.</p>
+<a class="iv-action"
+href="https://www.instagram.com/globalbrconect/">
+Acompanhar no Instagram ↗</a>
+</div>
+</section>
+
+
+<section class="portrait credential">
+<img class="photo" src="credencial.webp"
+width="900" height="1200" loading="lazy"
+alt="Credencial de palestrante de Jéssica Barbosa no Rio Innovation Week 2025">
+<div class="container">
+<div class="kicker">Rio Innovation Week · 2025</div>
+<h2>Inovação que<br><em>ganha espaço.</em></h2>
+<p class="glass">De 12 a 15 de agosto, no Pier Mauá,
+Jéssica participou do evento como empreendedora e palestrante.</p>
+<a class="iv-action" href="https://www.instagram.com/globalbrconect/">
+Acompanhar essa trajetória ↗</a>
+</div>
+</section>
+
+<section class="paper story education">
+<div class="container">
+<div>
+<div class="kicker">Empreendedorismo sustentável</div>
+<h2>Conhecimento que <em>transforma.</em></h2>
+</div>
+<div>
+<p>Em uma iniciativa independente da Global Brasil Conecta,
+Jéssica conquistou o Selo de Empreendimento Sustentável
+do programa Shell Iniciativa Jovem.</p>
+<a class="iv-action"
+href="https://www.unifase-rj.edu.br/aluna-da-unifase-conquista-selo-de-empreendimento-sustentavel-no-programa-shell-iniciativa-jovem">
+Conhecer o reconhecimento na UNIFASE ↗</a>
+</div></div>
+</section>
+<section class="portrait" data-motion="rise">
+<img class="photo" src="jardim.webp" loading="lazy" alt="Retrato profissional de Jéssica Barbosa no jardim">
+<div class="container"><div class="kicker">Conheça a fundadora</div><h2>Jéssica <em>Barbosa.</em></h2>
+<p class="glass">Empreendedorismo, inovação e o propósito
+    de aproximar pessoas e oportunidades.</p>
+    <a class="iv-action"
+    href="https://br.linkedin.com/in/jessicabarboosa">
+    Conhecer sua trajetória ↗</a></div></section>
+<section class="connect" data-motion="rise"><div class="container"><div class="kicker">Global Brasil Conecta</div><h2>Vamos <em>conectar?</em></h2>
+<figure class="iv-founder-detail iv-reveal">
+    <img src="pedra-600.webp" loading="lazy"
+    alt="Retrato de Jéssica Barbosa">
+    <figcaption>Jéssica Barbosa · Fundadora</figcaption>
+    </figure>
+    <nav aria-label="Plataforma e redes"><a href="https://globalconecta.app.br/">Acessar a plataforma <span>↗</span></a><a href="https://www.instagram.com/globalbrconect/">Instagram <span>↗</span></a><a href="https://br.linkedin.com/in/jessicabarboosa">LinkedIn de Jéssica <span>↗</span></a></nav></div></section>
+<div class="credit">Produzido pela <a href="https://imperialvolt.com/">Imperial Volt</a></div><div class="end"><img src="marca.webp" width="650" height="650" loading="lazy" alt="Global Brasil Conecta"></div>
+</main><script>history.scrollRestoration='manual';
+
+(() => {
+  const body = document.body;
+  if (body.dataset.motion !== 'on' || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Math.min(1000, Math.max(150, Number(body.dataset.motionDuration) || 420));
+  const distance = Math.min(40, Math.max(4, Number(body.dataset.motionDistance) || 18));
+  const animations = new Set();
+  const seen = new WeakSet();
+  let observer;
+  function reset() {
+    observer?.disconnect();
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+    if (preference.matches) return;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || seen.has(entry.target)) continue;
+        const section = entry.target;
+        observer.unobserve(section);
+        seen.add(section);
+        const target = section.querySelector('.hero-copy') || section.querySelector(':scope > .container');
+        if (!target || preference.matches) continue;
+        const transform = section.dataset.motion === 'rise' ? 'translateY(' + distance + 'px)' : section.dataset.motion === 'zoom' ? 'scale(.97)' : 'none';
+        try {
+          const animation = target.animate([{opacity:.52,transform},{opacity:1,transform:'none'}], {duration,easing:'cubic-bezier(.2,.7,.2,1)',fill:'none'});
+          animations.add(animation);
+          animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
+        } catch { /* Unsupported animation must not affect site navigation or commerce. */ }
+      }
+    }, {threshold:0,rootMargin:'0px 0px -24px 0px'});
+    document.querySelectorAll('section[data-motion]:not([data-motion="none"])').forEach(section => {
+      if (!seen.has(section)) observer.observe(section);
+    });
+  }
+  preference.addEventListener('change', reset);
+  reset();
+})();
+
+</script>
+
+</body>
+</html>
