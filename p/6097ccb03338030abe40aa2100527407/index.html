@@ -530,9 +530,9 @@ html.iv-motion .iv-photo-fallback img {
     white-space:nowrap;
     text-shadow:0 1px 6px #000;
 }
-.iv-platform-status {cursor:default;pointer-events:none;min-width:0;}
-.iv-destination.iv-platform-status > span:last-child {min-width:0;overflow-wrap:anywhere;}
-.iv-orbit-link.iv-platform-status small {text-align:center;white-space:normal;}
+.iv-orbit-press.diario .iv-icon {background:#204e79;}
+.iv-orbit-press.faperj .iv-icon {background:#14685e;}
+.iv-orbit-press small {max-width:90px;white-space:normal;text-align:center;line-height:1.15;}
 .iv-orbit-link:focus-visible .iv-icon,
 .iv-orbit-link:hover .iv-icon {
     outline:2px solid white;
@@ -1245,7 +1245,7 @@ font-family="Arial">1</text>
 <p>Descreva o serviço uma vez e envie seu pedido a até cinco profissionais. Compare as propostas e escolha com quem contratar.</p><br><p>O pagamento pode ficar em custódia, conforme as regras de liberação da plataforma.</p></div></div>
 <div class="iv-actions">
 
-<span class="iv-destination web iv-platform-status"><span class="iv-icon">
+<a class="iv-destination web" href="https://globalconecta.app.br/"><span class="iv-icon">
 <svg viewBox="0 0 32 32" aria-hidden="true"
 fill="none" stroke="currentColor"
 stroke-width="1.5" stroke-linejoin="round">
@@ -1257,7 +1257,10 @@ stroke-width="1.5" stroke-linejoin="round">
 <rect x="18" y="14" width="7" height="4" rx="1.2"/>
 <rect x="18" y="20" width="7" height="4" rx="1.2"/>
 </svg>
-</span><span>Plataforma em desenvolvimento</span></span>
+</span><span>Acessar a plataforma</span></a>
+
+<a href="https://globalconecta.app.br/usuario/register/form?role=professional">
+Quero oferecer meus serviços ↗</a>
 
 
 </div></section>
@@ -1353,7 +1356,7 @@ Ler publicação oficial ↗</span>
 <circle cx="12" cy="12" r="4"/>
 <circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
 </svg></span><span>Instagram</span></a>
-<span class="iv-destination web iv-platform-status"><span class="iv-icon">
+<a class="iv-destination web" href="https://globalconecta.app.br/"><span class="iv-icon">
 <svg viewBox="0 0 32 32" aria-hidden="true"
 fill="none" stroke="currentColor"
 stroke-width="1.5" stroke-linejoin="round">
@@ -1365,7 +1368,7 @@ stroke-width="1.5" stroke-linejoin="round">
 <rect x="18" y="14" width="7" height="4" rx="1.2"/>
 <rect x="18" y="20" width="7" height="4" rx="1.2"/>
 </svg>
-</span><span>Plataforma em desenvolvimento</span></span>
+</span><span>Plataforma</span></a>
 
 <a class="iv-destination linkedin" href="https://www.linkedin.com/in/jessicabarboosa"><span class="iv-icon"><strong class="iv-in">in</strong></span><span>LinkedIn</span></a>
 <a class="iv-destination" href="https://diariodepetropolis.com.br/integra/alunos-de-administracao-da-unifase-tem-projetos-aprovados-em-edital-da-faperj-de-r-100-mil-27184"><span class="iv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h10M7 11h10M7 15h7"/></svg></span><span>Diário de Petrópolis</span></a>
@@ -1412,8 +1415,9 @@ da Global Brasil Conecta.</p>
         </span>
     </a>
     </div>
-    <div class="iv-orbit-node" style="--angle:30deg">
-    <span class="iv-orbit-link web iv-platform-status" aria-label="Plataforma em desenvolvimento">
+    <div class="iv-orbit-node" style="--angle:-18deg">
+    <a class="iv-orbit-link web" href="https://globalconecta.app.br/"
+       aria-label="Plataforma">
         <span class="iv-orbit-face">
             <span class="iv-icon">
 <svg viewBox="0 0 32 32" aria-hidden="true"
@@ -1428,16 +1432,32 @@ stroke-width="1.5" stroke-linejoin="round">
 <rect x="18" y="20" width="7" height="4" rx="1.2"/>
 </svg>
 </span>
-            <small>Plataforma em<br>desenvolvimento</small>
+            <small>Plataforma</small>
         </span>
-    </span>
+    </a>
     </div>
-    <div class="iv-orbit-node" style="--angle:150deg">
+    <div class="iv-orbit-node" style="--angle:54deg">
     <a class="iv-orbit-link linkedin" href="https://www.linkedin.com/in/jessicabarboosa"
        aria-label="LinkedIn">
         <span class="iv-orbit-face">
             <span class="iv-icon"><strong class="iv-in">in</strong></span>
             <small>LinkedIn</small>
+        </span>
+    </a>
+    </div>
+    <div class="iv-orbit-node" style="--angle:126deg">
+    <a class="iv-orbit-link iv-orbit-press diario" href="https://diariodepetropolis.com.br/integra/alunos-de-administracao-da-unifase-tem-projetos-aprovados-em-edital-da-faperj-de-r-100-mil-27184" aria-label="Diário de Petrópolis">
+        <span class="iv-orbit-face">
+            <span class="iv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h10M7 11h10M7 15h7"/></svg></span>
+            <small>Diário de Petrópolis</small>
+        </span>
+    </a>
+    </div>
+    <div class="iv-orbit-node" style="--angle:198deg">
+    <a class="iv-orbit-link iv-orbit-press faperj" href="https://www.faperj.br/?id=1027.7.1" aria-label="HUB RJ Startup — FAPERJ">
+        <span class="iv-orbit-face">
+            <span class="iv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h10M7 11h10M7 15h7"/></svg></span>
+            <small>FAPERJ</small>
         </span>
     </a>
     </div>
