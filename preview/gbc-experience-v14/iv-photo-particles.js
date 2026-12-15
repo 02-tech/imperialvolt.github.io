@@ -1,0 +1,233 @@
+/*
+ Imperial Volt Motion Engine
+ Photo Reassembly v0.1
+ WebGL nativo | sem dependencias externas
+*/
+window.IVMotion = {
+  async reassemble(img, options = {}) {
+    if (!img || document.hidden ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    try { await img.decode(); } catch { return; }
+
+    const host = img.parentElement;
+    const box = img.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) return;
+
+    const mobile = matchMedia('(pointer:coarse)').matches;
+    const budget = mobile ? 7000 : 12000;
+    const duration = options.duration || 2000;
+    const w = img.clientWidth;
+    const h = img.clientHeight;
+    if (!w || !h) return;
+
+    const nx = Math.max(16, Math.round(Math.sqrt(budget*w/h)));
+    const ny = Math.max(16, Math.round(budget/nx));
+
+    const sample = document.createElement('canvas');
+    sample.width = nx;
+    sample.height = ny;
+
+    const ctx = sample.getContext('2d');
+    if (!ctx) return;
+
+    const scale = Math.max(w/img.naturalWidth,h/img.naturalHeight);
+    const iw = img.naturalWidth*scale;
+    const ih = img.naturalHeight*scale;
+    const pos = getComputedStyle(img).objectPosition.split(' ');
+    const px = parseFloat(pos[0])/100 || .5;
+    const py = parseFloat(pos[1])/100 || .5;
+
+    ctx.drawImage(img,(w-iw)*px*nx/w,(h-ih)*py*ny/h,
+      iw*nx/w,ih*ny/h);
+
+    const pixels = ctx.getImageData(0,0,nx,ny).data;
+    const data = new Float32Array(nx*ny*5);
+
+    for(let y=0;y<ny;y++){
+      for(let x=0;x<nx;x++){
+        const i=y*nx+x;
+        data.set([
+          (x+.5)/nx*2-1,
+          1-(y+.5)/ny*2,
+          pixels[i*4]/255,
+          pixels[i*4+1]/255,
+          pixels[i*4+2]/255
+        ],i*5);
+      }
+    }
+
+    const cv=document.createElement('canvas');
+    const dpr=Math.min(devicePixelRatio,mobile?1.25:1.75);
+
+    cv.width=Math.round(w*dpr);
+    cv.height=Math.round(h*dpr);
+
+    Object.assign(cv.style,{
+      position:'absolute',
+      left:img.offsetLeft+'px',
+      top:img.offsetTop+'px',
+      width:w+'px',
+      height:h+'px',
+      zIndex:'-2',
+      pointerEvents:'none',
+      opacity:'0'
+    });
+
+    cv.setAttribute('aria-hidden','true');
+
+    const gl=cv.getContext('webgl',{
+      alpha:true,
+      antialias:false,
+      powerPreference:'low-power'
+    });
+
+    if(!gl)return;
+
+    const vertex=`
+      attribute vec2 aPos;
+      attribute vec3 aColor;
+      uniform float uSpread;
+      uniform float uSize;
+      varying vec3 vColor;
+
+      float hash(vec2 p){
+        return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
+      }
+
+      void main(){
+        float r=hash(aPos);
+        float angle=r*6.283185;
+        vec2 drift=vec2(cos(angle),sin(angle));
+        vec2 p=aPos+drift*uSpread*(.08+r*.45);
+
+        gl_Position=vec4(p,0.,1.);
+        gl_PointSize=uSize*(1.-uSpread*.45);
+        vColor=mix(aColor,vec3(.50,.87,1.),uSpread*.22);
+      }
+    `;
+
+    const fragment=`
+      precision mediump float;
+      varying vec3 vColor;
+
+      void main(){
+        float d=length(gl_PointCoord-.5);
+        float a=1.-smoothstep(.34,.5,d);
+        gl_FragColor=vec4(vColor,a);
+      }
+    `;
+
+    function compile(type,source){
+      const s=gl.createShader(type);
+      gl.shaderSource(s,source);
+      gl.compileShader(s);
+      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){
+        gl.deleteShader(s);
+        throw new Error('Shader indisponivel');
+      }
+      return s;
+    }
+
+    let vs,fs,program,buffer;
+
+    try{
+      vs=compile(gl.VERTEX_SHADER,vertex);
+      fs=compile(gl.FRAGMENT_SHADER,fragment);
+
+      program=gl.createProgram();
+      gl.attachShader(program,vs);
+      gl.attachShader(program,fs);
+      gl.linkProgram(program);
+
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))
+        throw new Error('WebGL indisponivel');
+
+      gl.useProgram(program);
+      buffer=gl.createBuffer();
+
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+
+      const a=gl.getAttribLocation(program,'aPos');
+      const b=gl.getAttribLocation(program,'aColor');
+
+      gl.enableVertexAttribArray(a);
+      gl.vertexAttribPointer(a,2,gl.FLOAT,false,20,0);
+
+      gl.enableVertexAttribArray(b);
+      gl.vertexAttribPointer(b,3,gl.FLOAT,false,20,8);
+
+      const spread=gl.getUniformLocation(program,'uSpread');
+      const size=gl.getUniformLocation(program,'uSize');
+
+      gl.viewport(0,0,cv.width,cv.height);
+      gl.clearColor(0,0,0,0);
+
+      img.after(cv);
+
+      let raf=0,last=0,finished=false;
+      const start=performance.now();
+      const original=img.style.opacity;
+
+      function finish(){
+        if(finished)return;
+        finished=true;
+        cancelAnimationFrame(raf);
+        img.style.opacity=original;
+        cv.remove();
+        observer.disconnect();
+        window.removeEventListener('resize',finish);
+        document.removeEventListener('visibilitychange',finish);
+        gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      }
+
+      const observer=new IntersectionObserver(entries=>{
+        if(!entries[0].isIntersecting)finish();
+      });
+
+      observer.observe(host);
+
+      window.addEventListener('resize',finish);
+      document.addEventListener('visibilitychange',finish);
+      cv.addEventListener('webglcontextlost',finish);
+
+      function frame(now){
+        const t=Math.min(1,(now-start)/duration);
+
+        if(t>=1){finish();return;}
+
+        if(now-last>=(mobile?30:12)){
+          last=now;
+
+          const wave=Math.pow(Math.sin(Math.PI*t),1.25);
+
+          img.style.opacity=String(1-wave*.94);
+          cv.style.opacity=String(Math.min(1,wave*4));
+
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          gl.uniform1f(spread,wave);
+          gl.uniform1f(size,cv.width/nx*1.32);
+
+          gl.drawArrays(gl.POINTS,0,nx*ny);
+        }
+
+        raf=requestAnimationFrame(frame);
+      }
+
+      raf=requestAnimationFrame(frame);
+
+    }catch(e){
+      cv.remove();
+      if(buffer)gl.deleteBuffer(buffer);
+      if(program)gl.deleteProgram(program);
+      if(vs)gl.deleteShader(vs);
+      if(fs)gl.deleteShader(fs);
+      console.warn('IVMotion: fotografia original preservada',e);
+    }
+  }
+};
