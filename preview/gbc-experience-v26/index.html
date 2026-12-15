@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<script>
+if ('IntersectionObserver' in window &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('iv-boot','iv-motion');
+    window.ivFallback = setTimeout(()=>{
+        document.documentElement.classList.remove('iv-boot','iv-motion');
+    },12000);
+}
+</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#041a2a">
+<title>Jéssica Barbosa · Global Brasil Conecta</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{background:#041a2a;color:#f6f7f3;font:16px/1.55 Arial,sans-serif}
+img{display:block;width:100%;height:auto}h1,h2{font:400 clamp(2.5rem,5.1vw,5rem)/1 Georgia,serif;letter-spacing:-.048em;text-wrap:balance}
+em{color:#8ce4f6}a{color:inherit;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:48px;gap:14px;font-size:.94rem}a:focus-visible{outline:3px solid #009bbb;outline-offset:3px}
+.hero,.portrait{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:100vh;min-height:100svh}
+.photo{position:absolute;inset:0;height:100%;object-fit:cover;object-position:55% 18%;z-index:-2}
+.hero:after,.portrait:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#00131e55,transparent 23%,transparent 38%,#03192b88 59%,#03192bf2 91%,#03192b)}
+.kicker{font:bold .68rem/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:31px;height:1px;background:currentColor}
+.wordmark{position:absolute;top:clamp(20px,4svh,48px);left:7%;text-shadow:0 1px 5px #000}
+.intro{width:100%;padding:0 6vw max(6svh,34px) 7vw}
+.intro h1{font-size:clamp(2.38rem,10.45vw,4.6rem);text-wrap:initial;margin:18px 0 24px}
+.glass{border-left:1px solid #9deafa;padding:5px 0 5px 17px;background:linear-gradient(100deg,#76dcff14,transparent 77%);position:relative}
+.glass:before{content:"";position:absolute;left:-1px;top:0;width:1px;height:30%;background:linear-gradient(transparent,white,transparent)}
+.intro p{font-size:clamp(.95rem,3.8vw,1.12rem);line-height:1.42;max-width:31ch;color:#e0edf3}
+.down{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.5rem;position:absolute;right:5%;bottom:5svh;width:44px}
+.paper{background:#f3f4ee;color:#0a2b3d}.container{max-width:1120px;margin:auto;padding:clamp(62px,10vw,128px) 7vw}
+.paper .kicker{color:#00617a}.paper em{color:#006782}.story h2,.service h2,.portrait h2{margin:22px 0 26px}
+.story p,.service p,.portrait p{max-width:46ch;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.62}
+.story p+p{margin-top:16px}.story a,.portrait a{margin-top:14px}
+.portrait{min-height:104svh}.portrait:after{background:linear-gradient(180deg,transparent 28%,#041a2aab 56%,#041a2afc 98%)}.portrait .container{width:100%;margin:0 auto;padding-bottom:9svh}.portrait .photo{object-position:60% 12%}
+.portrait h2{font-size:clamp(2.2rem,8vw,4.3rem)}.portrait .kicker{color:#aaeaf7}
+.service{background:#e2f1f3;color:#092c3c}.service em{color:#00677d}.service .kicker{color:#00677d}
+.connect .container{padding-bottom:0}.connect h2{margin:20px 0 40px}.connect a{width:100%;border-top:1px solid #87ced34d;justify-content:space-between;font:1.5rem Georgia,serif;text-decoration:none;padding:20px 0}
+.connect a span{color:#8ce4f6}.connect a:hover{color:#8ce4f6}
+.end{height:100vh;height:100svh;display:grid;place-items:center}.end img{width:min(60vw,320px)}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+.photo{width:65%;left:auto;object-position:50% 20%}.hero:after,.portrait:after{background:linear-gradient(90deg,#041a2a 35%,#041a2ad9 42%,transparent 69%),linear-gradient(0deg,#041a2a77,transparent 35%)}
+.hero,.portrait{align-items:center}.intro{padding:9vh 0 0 7vw}.intro h1{font-size:clamp(3rem,5.4vw,6.6rem)}.intro p{max-width:38ch}.down{left:6%;right:auto}
+.container{padding-inline:6vw}.story .container,.service .container{display:grid;grid-template-columns:1fr 1fr;gap:7%}.story h2,.service h2{font-size:clamp(2.55rem,4vw,4.4rem)}
+.portrait .container{max-width:none;padding:7vw}.portrait p{max-width:36vw}.portrait h2{max-width:12ch}.portrait{min-height:96svh}.connect .container{max-width:880px}
+}
+@media(max-height:700px) and (max-width:759px){.intro h1{font-size:9.6vw;margin:12px 0 16px}.intro p{font-size:.89rem;max-width:29ch}.portrait{min-height:125svh}}
+@media(max-height:500px) and (orientation:landscape){.hero,.portrait{min-height:660px}.photo{object-position:50% 12%}}
+@media(prefers-reduced-motion:no-preference){.hero .photo{animation:arrival 6s cubic-bezier(.15,.7,.25,1) both}.intro h1{animation:rise 1.1s ease-out}.glass:before{animation:glint 2.8s ease-in-out both}@keyframes glint{to{transform:translateY(225%)}}@keyframes arrival{from{transform:scale(1.045)}to{transform:none}}@keyframes rise{from{opacity:.86;transform:translateY(10px)}}}
+</style>
+<style id="iv-motion-v10">
+.activation {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+.activation:before {
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:18%;
+    background:linear-gradient(
+        90deg,transparent,#8ce4f620,transparent
+    );
+    transform:translateX(-200%);
+    animation:activate-nfc 2.4s ease-out both;
+}
+@keyframes activate-nfc {
+    from {transform:translateX(-200%)}
+    to {transform:translateX(700%)}
+}
+.hero .intro,.hero .wordmark,.hero .down {
+    z-index:2;
+}
+.glass {
+    background:linear-gradient(
+        110deg,#8ce4f618,transparent 90%
+    );
+}
+.credit {
+    text-align:center;
+    padding:38px 20px 12px;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:#a2b9c5;
+}
+.credit a {
+    font-size:inherit;
+    min-height:44px;
+    text-decoration:none;
+}
+@media(prefers-reduced-motion:reduce) {
+    .activation {display:none}
+}
+</style>
+
+<style id="iv-cinematic">
+.activation:before {
+    width:35%;
+    background:linear-gradient(
+        90deg,transparent,#9feaff30,transparent
+    );
+    animation:activate-nfc 2.2s
+        cubic-bezier(.16,1,.3,1) both;
+}
+.activation:after {
+    content:"";
+    position:absolute;
+    inset:12% 6%;
+    border-left:1px solid #b7efff30;
+    border-right:1px solid #b7efff30;
+    animation:connection 2.4s ease-out both;
+}
+@keyframes connection {
+    0% {opacity:0;transform:scale(.97)}
+    35% {opacity:1}
+    100% {opacity:0;transform:none}
+}
+.hero .photo {
+    animation:portrait-arrival 4s
+        cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes portrait-arrival {
+    from {transform:scale(1.055)}
+    to {transform:scale(1)}
+}
+.intro h1 em {
+    display:inline-block;
+    animation:signature-arrival 1.7s
+        cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes signature-arrival {
+    from {opacity:.65;transform:translateY(8px)}
+    to {opacity:1;transform:none}
+}
+.glass {
+    border-left:2px solid #9deafa;
+    background:linear-gradient(
+        105deg,#9deafa20,transparent 85%
+    );
+    padding-block:12px;
+}
+@supports(animation-timeline:view()) {
+    .portrait .photo {
+        animation:portrait-depth linear both;
+        animation-timeline:view();
+        animation-range:entry 0% exit 100%;
+    }
+    @keyframes portrait-depth {
+        from {transform:scale(1.045)}
+        to {transform:scale(1)}
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .hero .photo,.portrait .photo,.intro h1 em {
+        animation:none!important;
+    }
+}
+</style>
+
+<style id="iv-engine-v12">
+.hero .photo {
+    animation:none!important;
+    transform:none!important;
+}
+</style>
+<script defer src="iv-performance.js"></script>
+<script defer src="iv-photo-particles.js"></script>
+
+<script defer src="iv-globe-data.js"></script>
+<script defer src="iv-audio.js"></script>
+<script defer src="iv-global-motion.js"></script>
+
+<style id="iv-universe-v14">
+.hero.iv-opening {
+    background:#02060e;
+}
+.hero.iv-opening:after {
+    opacity:0;
+}
+.hero.iv-opening .intro,
+.hero.iv-opening .wordmark,
+.hero.iv-opening .down {
+    opacity:0;
+    pointer-events:none;
+}
+.hero .intro,
+.hero .wordmark,
+.hero .down,
+.hero:after {
+    transition:opacity .8s ease;
+}
+.iv-universe {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:-3;
+    background:#02060e url(universe.svg) center/cover;
+}
+</style>
+
+<style>
+.hero .photo {
+    object-position:50% 25%;
+}
+</style>
+
+<style id="iv-sequence-v15">
+html.iv-boot .hero {
+    background:#02060e url(universe.svg) center/cover;
+}
+html.iv-boot .hero .photo,
+html.iv-boot .hero .intro,
+html.iv-boot .hero .wordmark,
+html.iv-boot .hero .down,
+html.iv-boot .hero:after {
+    opacity:0!important;
+    pointer-events:none;
+    transition:none!important;
+}
+html.iv-motion .portrait:not(.iv-ready) .photo,
+html.iv-motion .end:not(.iv-ready) img {
+    opacity:0;
+}
+.portrait .photo {
+    animation:none!important;
+    transform:none!important;
+}
+.end {
+    position:relative;
+    isolation:isolate;
+}
+.iv-reveal {
+    opacity:1;
+    transform:none;
+}
+html.iv-motion .iv-reveal:not(.iv-in) {
+    opacity:0;
+    transform:translateY(22px);
+}
+.iv-reveal.iv-in {
+    transition:opacity .9s ease,
+               transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.iv-network {
+    position:relative;
+    width:min(75vw,320px);
+    aspect-ratio:1;
+    margin:38px auto 12px;
+}
+.iv-network i {
+    position:absolute;
+    width:15%;
+    aspect-ratio:1;
+    left:50%;
+    top:50%;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,
+        #ecffff,#53bacb 45%,#07536c);
+    box-shadow:0 8px 22px #07536c30;
+    transform:translate(-50%,-50%);
+}
+.iv-network i:first-child {
+    width:29%;
+    background:#082b3d;
+    display:grid;
+    place-items:center;
+    font:normal 28px Georgia,serif;
+    color:#bdf5ff;
+}
+.iv-network i:not(:first-child) {
+    transform:translate(-50%,-50%)
+        translate(var(--x),var(--y));
+}
+html.iv-motion .iv-network:not(.iv-in)
+i:not(:first-child) {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.2);
+}
+.iv-network.iv-in i {
+    transition:transform 1.3s cubic-bezier(.2,.7,.2,1),
+               opacity .8s;
+    transition-delay:var(--d,0ms);
+}
+@media(prefers-reduced-motion:reduce) {
+    .iv-reveal,.iv-network i {transition:none!important}
+    html.iv-motion .iv-reveal {opacity:1;transform:none}
+    html.iv-motion .portrait .photo,
+    html.iv-motion .end img {opacity:1}
+}
+</style>
+
+<style id="iv-continuity-v16">
+.iv-actions {
+    padding:0 7vw 8vh;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:18px;
+}
+.iv-action {
+    display:inline-flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    padding:14px 22px;
+    border-radius:8px;
+    background:#8ce4f6;
+    color:#041a2a;
+    font-weight:bold;
+    text-decoration:none;
+}
+.paper .iv-action,.service .iv-action {
+    background:#07536c;
+    color:white;
+}
+.event .photo {object-position:50% 30%}
+html.iv-motion .iv-reveal.iv-in {
+    opacity:var(--iv-progress,1);
+    transform:translateY(var(--iv-offset,0px));
+    transition:none!important;
+    will-change:auto;
+}
+.iv-reveal:focus-within,.iv-reveal:focus {
+    opacity:1!important;
+    transform:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+    html.iv-motion .iv-reveal {
+        opacity:1!important;
+        transform:none!important;
+    }
+}
+</style>
+
+<style id="iv-reversible-v18">
+.credential .photo {
+    object-position:50% 40%;
+}
+.iv-founder-detail {
+    width:min(55vw,230px);
+    margin:0 auto 42px;
+}
+.iv-founder-detail img {
+    border-radius:12px;
+    aspect-ratio:4/5;
+    object-fit:cover;
+}
+.iv-founder-detail figcaption {
+    text-align:center;
+    font-size:.78rem;
+    margin-top:12px;
+    color:#b1cdd7;
+}
+html.iv-motion .iv-photo-fallback .photo,
+html.iv-motion .iv-photo-fallback img {
+    opacity:var(--iv-photo-alpha,0)!important;
+}
+</style>
+
+<style id="iv-galaxy-v19">
+
+.iv-icon {
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    color:white;
+    border-radius:50%;
+    flex:none;
+}
+.iv-icon svg {
+    width:23px;
+    height:23px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.iv-icon .iv-in {
+    font:bold 25px Arial,sans-serif;
+}
+.instagram .iv-icon {
+    background:radial-gradient(circle at 20% 100%,
+      #ffcf65 0%,#f77737 25%,#e1306c 48%,#833ab4 78%,#405de6);
+}
+.web .iv-icon {background:#087a9c}
+.linkedin .iv-icon {background:#0a66c2}
+.unifase .iv-icon {background:#204e79}
+
+.iv-destination {
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 17px;
+    border-radius:12px;
+    background:#102f42;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border:1px solid #8ce4f640;
+}
+.iv-destination.instagram {
+    background:linear-gradient(110deg,#5b287a,#a22c64);
+}
+.iv-destinations {
+    display:grid;
+    gap:12px;
+}
+.connect .iv-destinations .iv-destination {
+    font:bold 1rem Arial,sans-serif;
+    justify-content:flex-start;
+    padding:12px 17px;
+}
+.connect .iv-destination span {color:white}
+
+.iv-publication {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    padding:25px;
+    margin-top:28px;
+    border:1px solid #b0c9d2;
+    border-radius:12px;
+    background:#fff;
+    color:#173a55;
+    text-decoration:none;
+}
+.iv-publication-brand {
+    font:bold 1.8rem Arial,sans-serif;
+    letter-spacing:.02em;
+}
+.iv-publication strong {
+    font-size:1.22rem;
+    line-height:1.4;
+}
+.iv-publication-read {
+    color:#00617a;
+    font-weight:bold;
+}
+
+.iv-legal {
+    padding:30px 7vw;
+    max-width:850px;
+    margin:auto;
+    font-size:.82rem;
+    color:#bfd0da;
+}
+.iv-legal summary {
+    cursor:pointer;
+    padding:12px 0;
+}
+.iv-legal p {margin:10px 0}
+
+.iv-cosmos {
+    isolation:isolate;
+    position:relative;
+    overflow:hidden;
+    min-height:560px;
+    background:
+      radial-gradient(ellipse at 50% 50%,
+        #143e5b88,transparent 53%),
+      #02060e url(universe.svg) center/cover;
+}
+.iv-cosmos > img {
+    position:relative;
+    width:min(34vw,200px);
+    z-index:0;
+}
+.iv-galaxy {
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    pointer-events:none;
+    z-index:3;
+}
+.iv-galaxy-orbits {
+    --radius:clamp(104px,34vw,215px);
+    position:relative;
+    width:calc(var(--radius)*2);
+    aspect-ratio:1;
+    border-radius:50%;
+    border:1px solid #8ce4f61a;
+    animation:iv-orbit 48s linear infinite;
+}
+.iv-galaxy-orbits:before,
+.iv-galaxy-orbits:after {
+    content:"";
+    position:absolute;
+    border:1px solid #8ce4f610;
+    border-radius:50%;
+    inset:12%;
+}
+.iv-galaxy-orbits:after {inset:-11%}
+.iv-orbit-node {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%)
+      rotate(var(--angle))
+      translateX(var(--radius))
+      rotate(calc(-1 * var(--angle)));
+}
+.iv-orbit-link {
+    pointer-events:auto;
+    text-decoration:none;
+    color:#fff;
+    display:block;
+}
+.iv-orbit-face {
+    display:grid;
+    justify-items:center;
+    gap:5px;
+    animation:iv-counter-orbit 48s linear infinite;
+}
+.iv-orbit-face .iv-icon {
+    width:54px;
+    height:54px;
+    box-shadow:0 0 22px #85c9fa30;
+}
+.iv-orbit-face small {
+    font-size:10px;
+    white-space:nowrap;
+    text-shadow:0 1px 6px #000;
+}
+.iv-orbit-link:focus-visible .iv-icon,
+.iv-orbit-link:hover .iv-icon {
+    outline:2px solid white;
+    outline-offset:4px;
+}
+.iv-pause {
+    position:absolute;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 20px;
+    color:#b9d9e8;
+    background:#10283b;
+    border:1px solid #759bb644;
+    border-radius:30px;
+    z-index:4;
+    cursor:pointer;
+}
+@keyframes iv-orbit {
+    to {transform:rotate(360deg)}
+}
+@keyframes iv-counter-orbit {
+    to {transform:rotate(-360deg)}
+}
+.iv-cosmos.iv-paused .iv-galaxy-orbits,
+.iv-cosmos.iv-paused .iv-orbit-face,
+.iv-cosmos:focus-within .iv-galaxy-orbits,
+.iv-cosmos:focus-within .iv-orbit-face {
+    animation-play-state:paused;
+}
+@media(hover:hover) {
+    .iv-galaxy-orbits:hover,
+    .iv-galaxy-orbits:hover .iv-orbit-face {
+        animation-play-state:paused;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .iv-galaxy-orbits,.iv-orbit-face {
+        animation:none!important;
+    }
+    .iv-pause {display:none}
+}
+</style>
+
+<style>
+.iv-atom {
+    aspect-ratio:auto;
+    width:min(82vw,350px);
+}
+.iv-atom svg {
+    display:block;
+    width:100%;
+    height:auto;
+}
+.iv-atom-caption {
+    text-align:center;
+    font-size:.78rem;
+    font-weight:bold;
+    letter-spacing:.04em;
+    color:#07536c;
+}
+</style>
+
+<style id="iv-v21-refino-final">
+.hero .wordmark{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    padding:10px 18px;
+    border:1px solid #ffffff30;
+    border-radius:12px;
+    background:linear-gradient(90deg,#091525c9,#0d2741b3);
+    backdrop-filter:blur(8px);
+    box-shadow:0 10px 24px #00000024;
+    font:800 clamp(1rem,3.8vw,1.35rem)/1 Arial,sans-serif;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:#f7fbff;
+}
+.hero .wordmark::before{
+    content:"";
+    width:20px;
+    height:2px;
+    background:linear-gradient(90deg,#8ce4f6,#ffffff);
+    box-shadow:0 0 16px #8ce4f680;
+    border-radius:99px;
+}
+.hero .wordmark::after{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#8ce4f6;
+    box-shadow:0 0 18px #8ce4f6;
+}
+
+.iv-destination.web .iv-icon,
+.iv-orbit-link.web .iv-icon{
+    position:relative;
+    background:linear-gradient(145deg,#0d3751,#0b6f90 58%,#75e1ff);
+    overflow:hidden;
+    box-shadow:
+        inset 0 0 0 1px #ffffff25,
+        0 10px 22px #0b6f9033;
+}
+.iv-destination.web .iv-icon svg,
+.iv-orbit-link.web .iv-icon svg{
+    opacity:0;
+}
+.iv-destination.web .iv-icon::before,
+.iv-orbit-link.web .iv-icon::before{
+    content:"";
+    position:absolute;
+    inset:9px;
+    border:1.8px solid #fff;
+    border-radius:9px;
+    box-shadow:inset 0 0 0 1px #8ce4f640;
+}
+.iv-destination.web .iv-icon::after,
+.iv-orbit-link.web .iv-icon::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:
+      radial-gradient(circle at 50% 50%,#ffffff 0 1.6px,transparent 2px),
+      radial-gradient(circle at 15% 25%,#ffffff 0 1.5px,transparent 2px),
+      radial-gradient(circle at 82% 26%,#ffffff 0 1.5px,transparent 2px),
+      radial-gradient(circle at 25% 82%,#ffffff 0 1.5px,transparent 2px),
+      radial-gradient(circle at 77% 78%,#ffffff 0 1.5px,transparent 2px);
+    filter:drop-shadow(0 0 6px #8ce4f6aa);
+}
+
+.iv-atom{
+    position:relative;
+    width:min(84vw,370px);
+    padding:14px 10px 8px;
+    margin:18px auto 10px;
+    border-radius:28px;
+    background:radial-gradient(
+        circle at 50% 48%,
+        #ffffff70 0,
+        #dff5fb 18%,
+        #dceef3 54%,
+        transparent 72%
+    );
+}
+.iv-atom::before{
+    content:"";
+    position:absolute;
+    inset:8% 10%;
+    border-radius:50%;
+    background:radial-gradient(circle,#8ce4f61f,transparent 68%);
+    filter:blur(10px);
+    z-index:0;
+}
+.iv-atom svg{
+    position:relative;
+    z-index:1;
+    filter:drop-shadow(0 16px 26px #0c35521f);
+}
+.iv-atom ellipse{
+    stroke:#4fb2ca !important;
+    stroke-opacity:.28 !important;
+}
+.iv-atom path{
+    stroke:#2a95ae !important;
+    stroke-opacity:.42 !important;
+}
+.iv-atom circle[fill="url(#atom-core)"]{
+    filter:drop-shadow(0 0 10px #6ddfff80);
+}
+.iv-atom text{
+    font-family:Arial,sans-serif;
+    font-weight:800;
+}
+.iv-network.iv-atom + p{
+    margin-top:18px;
+}
+</style>
+
+
+<style id="iv-acrylic-v23">
+.hero .wordmark.iv-acrylic {
+    display:block;
+    width:min(86%,620px);
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:none;
+    backdrop-filter:none;
+    box-shadow:none;
+    position:absolute;
+}
+.hero .iv-acrylic img {
+    width:100%;
+    height:auto;
+    filter:drop-shadow(0 3px 4px #000b);
+}
+.hero .iv-acrylic::before {
+    content:none;
+}
+.hero .iv-acrylic::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border-radius:0;
+    box-shadow:none;
+    background:linear-gradient(
+        110deg,transparent 30%,
+        #86dfff 48%,transparent 65%
+    );
+    background-size:300% 100%;
+    mask:url(letreiro.webp) center/100% 100% no-repeat;
+    opacity:0;
+    pointer-events:none;
+}
+html:not(.iv-boot) .hero:not(.iv-opening)
+.iv-acrylic::after {
+    animation:iv-acrylic-light 4s ease-in-out 2;
+}
+@keyframes iv-acrylic-light {
+    0% {background-position:100% 0;opacity:0}
+    35% {opacity:.36}
+    80%,100% {background-position:0 0;opacity:0}
+}
+
+.iv-destination.web .iv-icon,
+.iv-orbit-link.web .iv-icon {
+    background:transparent;
+    border:1px solid #b6f5ff80;
+    box-shadow:inset 0 0 12px #8ce4f625;
+}
+.iv-destination.web .iv-icon::before,
+.iv-destination.web .iv-icon::after,
+.iv-orbit-link.web .iv-icon::before,
+.iv-orbit-link.web .iv-icon::after {
+    content:none;
+}
+.iv-destination.web .iv-icon svg,
+.iv-orbit-link.web .iv-icon svg {
+    opacity:1;
+    width:29px;
+    height:29px;
+    filter:drop-shadow(0 0 3px #8ce4f680);
+}
+@media(prefers-reduced-motion:reduce) {
+    .hero .iv-acrylic::after {
+        animation:none!important;
+    }
+}
+</style>
+
+<style id="iv-replay-v24">
+
+.iv-destination.web .iv-icon,
+.iv-orbit-link.web .iv-icon {
+    background:linear-gradient(
+        145deg,#ffffff14,#8ce4f625
+    );
+    border:1px solid #b6f5ff60;
+    box-shadow:inset 0 0 8px #ffffff10;
+}
+.web .iv-icon svg {
+    width:29px;
+    height:29px;
+    color:#e5faff;
+    filter:drop-shadow(0 1px 2px #0004);
+}
+
+.iv-replay {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:min(34vw,200px);
+    aspect-ratio:1;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    cursor:pointer;
+    z-index:2;
+    -webkit-tap-highlight-color:transparent;
+}
+.iv-replay:focus-visible {
+    outline:2px solid #8ce4f6;
+    outline-offset:6px;
+}
+.iv-replay:active {
+    box-shadow:0 0 30px #8ce4f655;
+}
+
+</style>
+<script>
+if('scrollRestoration' in history)
+    history.scrollRestoration='manual';
+</script>
+
+<style id="iv-elegance-v25">
+
+.hero.iv-brand-reveal .iv-acrylic img {
+    animation:iv-brand-arrival 1.25s
+        cubic-bezier(.2,.75,.25,1) both;
+}
+
+html:not(.iv-boot) .hero:not(.iv-opening)
+.iv-acrylic::after {
+    animation:none;
+}
+
+html:not(.iv-boot) .hero.iv-brand-reveal:not(.iv-opening)
+.iv-acrylic::after {
+    animation:iv-acrylic-light 2.8s ease-in-out .3s 1 both;
+}
+
+@keyframes iv-brand-arrival {
+    from {
+        opacity:0;
+        transform:translateY(-7px) scale(.97);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero.iv-brand-reveal .iv-acrylic img {
+        animation:none!important;
+    }
+}
+
+</style>
+
+<style id="iv-audio-v26">
+
+html.iv-await-start {
+    overflow:hidden;
+}
+
+#iv-audio-gate {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    max-width:none;
+    max-height:none;
+    margin:0;
+    border:0;
+    background:radial-gradient(
+        ellipse at center,#092a3b,#020d17 72%
+    );
+    color:#e4f9ff;
+}
+
+#iv-audio-gate[open] {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:30px;
+}
+
+#iv-audio-gate::backdrop {
+    background:#020d17;
+}
+
+.iv-start-point {
+    position:relative;
+    border:0;
+    background:none;
+    color:inherit;
+    cursor:pointer;
+    padding:44px 26px 20px;
+    display:grid;
+    justify-items:center;
+    gap:35px;
+    font:inherit;
+}
+
+.iv-start-point span {
+    width:12px;
+    height:12px;
+    background:#e5fcff;
+    border-radius:50%;
+    box-shadow:0 0 15px #8ce4f6;
+    animation:iv-signal 2.8s ease-in-out infinite;
+}
+
+@keyframes iv-signal {
+    0%,100% {
+        box-shadow:0 0 12px #8ce4f6,
+                   0 0 0 5px #8ce4f615;
+        transform:scale(.85);
+    }
+    50% {
+        box-shadow:0 0 28px #8ce4f6,
+                   0 0 0 22px #8ce4f609;
+        transform:scale(1.15);
+    }
+}
+
+.iv-start-point small {
+    font-size:.75rem;
+    letter-spacing:.13em;
+}
+
+.iv-silent {
+    color:#b8ced7;
+    background:none;
+    border:0;
+    padding:14px;
+    cursor:pointer;
+    font-size:.75rem;
+}
+
+#iv-audio-toggle {
+    position:fixed;
+    right:14px;
+    bottom:max(14px,env(safe-area-inset-bottom));
+    z-index:20;
+    color:#e0f7ff;
+    background:#041a2ae8;
+    border:1px solid #8ce4f655;
+    border-radius:24px;
+    min-height:44px;
+    padding:0 13px;
+    font-size:11px;
+    cursor:pointer;
+}
+
+#iv-audio-toggle[hidden] {
+    display:none;
+}
+
+@media(prefers-reduced-motion:reduce){
+    .iv-start-point span{
+        animation:none;
+    }
+}
+
+</style>
+</head>
+
+
+
+
+
+
+
+
+
+
+<body data-motion="off" data-motion-duration="680" data-motion-distance="16">
+<dialog id="iv-audio-gate" aria-label="Iniciar experiência">
+    <button type="button" class="iv-start-point"
+        data-sound aria-label="Iniciar com som">
+        <span></span>
+        <small>Toque para conectar</small>
+    </button>
+    <button type="button" class="iv-silent" data-silent>
+        Continuar sem som
+    </button>
+</dialog>
+
+<button type="button" id="iv-audio-toggle"
+    aria-pressed="false" hidden>Sem som</button>
+
+<main>
+
+<section class="hero">
+<img class="photo" src="estande.webp" width="1056" height="1408" fetchpriority="high" alt="Global Brasil Conecta em evento de inovação">
+<div class="wordmark iv-acrylic">
+    <img src="letreiro.webp" width="1400" height="158"
+    alt="Global Brasil Conecta" fetchpriority="high">
+    </div>
+<div class="intro"><div class="kicker">Jéssica Barbosa</div><h1>Você acaba de<br>se aproximar<br><em>dos seus objetivos.</em></h1>
+<p class="glass">Encontre o profissional certo para o seu serviço.</p></div>
+<a class="down" href="#origem" aria-label="Conheça a história">↓</a></section>
+<section class="service" data-motion="rise"><div class="container"><div><div class="kicker">Global Brasil Conecta</div><h2>Um pedido.<br><em>Até cinco profissionais.</em></h2></div>
+<div>
+<div class="iv-network iv-atom" aria-hidden="true">
+<svg viewBox="0 0 320 320">
+<defs>
+<radialGradient id="atom-core">
+<stop stop-color="#b6faff"/>
+<stop offset=".45" stop-color="#279fb7"/>
+<stop offset="1" stop-color="#092e47"/>
+</radialGradient>
+</defs>
+<g fill="none" stroke="#278ba4" stroke-opacity=".26">
+<ellipse cx="160" cy="160" rx="140" ry="65"/>
+<ellipse cx="160" cy="160" rx="140" ry="65"
+transform="rotate(60 160 160)"/>
+<ellipse cx="160" cy="160" rx="140" ry="65"
+transform="rotate(120 160 160)"/>
+</g>
+
+    <g>
+    <path d="M160 160 L160.00 40.00"
+    stroke="#299ab0" stroke-opacity=".35"/>
+    <circle cx="160.00" cy="40.00" r="19"
+    fill="url(#atom-core)"/>
+    <circle r="4" fill="#159bb5">
+    <animateMotion dur="2.6s" begin="0.0s"
+    repeatCount="indefinite"
+    path="M160 160 L160.00 40.00"/>
+    </circle>
+    </g>
+    
+    <g>
+    <path d="M160 160 L274.13 122.92"
+    stroke="#299ab0" stroke-opacity=".35"/>
+    <circle cx="274.13" cy="122.92" r="19"
+    fill="url(#atom-core)"/>
+    <circle r="4" fill="#159bb5">
+    <animateMotion dur="2.6s" begin="0.45s"
+    repeatCount="indefinite"
+    path="M160 160 L274.13 122.92"/>
+    </circle>
+    </g>
+    
+    <g>
+    <path d="M160 160 L230.53 257.08"
+    stroke="#299ab0" stroke-opacity=".35"/>
+    <circle cx="230.53" cy="257.08" r="19"
+    fill="url(#atom-core)"/>
+    <circle r="4" fill="#159bb5">
+    <animateMotion dur="2.6s" begin="0.9s"
+    repeatCount="indefinite"
+    path="M160 160 L230.53 257.08"/>
+    </circle>
+    </g>
+    
+    <g>
+    <path d="M160 160 L89.47 257.08"
+    stroke="#299ab0" stroke-opacity=".35"/>
+    <circle cx="89.47" cy="257.08" r="19"
+    fill="url(#atom-core)"/>
+    <circle r="4" fill="#159bb5">
+    <animateMotion dur="2.6s" begin="1.35s"
+    repeatCount="indefinite"
+    path="M160 160 L89.47 257.08"/>
+    </circle>
+    </g>
+    
+    <g>
+    <path d="M160 160 L45.87 122.92"
+    stroke="#299ab0" stroke-opacity=".35"/>
+    <circle cx="45.87" cy="122.92" r="19"
+    fill="url(#atom-core)"/>
+    <circle r="4" fill="#159bb5">
+    <animateMotion dur="2.6s" begin="1.8s"
+    repeatCount="indefinite"
+    path="M160 160 L45.87 122.92"/>
+    </circle>
+    </g>
+    
+<circle cx="160" cy="160" r="36"
+fill="url(#atom-core)"/>
+<text x="160" y="170" text-anchor="middle"
+fill="white" font-size="28"
+font-family="Arial">1</text>
+</svg>
+</div>
+<p>Descreva o serviço uma vez e envie seu pedido a até cinco profissionais. Compare as propostas e escolha com quem contratar.</p><br><p>O pagamento pode ficar em custódia, conforme as regras de liberação da plataforma.</p></div></div>
+<div class="iv-actions">
+
+<a class="iv-destination web" href="https://globalconecta.app.br/"><span class="iv-icon">
+<svg viewBox="0 0 32 32" aria-hidden="true"
+fill="none" stroke="currentColor"
+stroke-width="1.5" stroke-linejoin="round">
+<rect x="3" y="4" width="26" height="24" rx="4"/>
+<path d="M3 10h26"/>
+<circle cx="7" cy="7" r=".7" fill="currentColor"/>
+<circle cx="10" cy="7" r=".7" fill="currentColor"/>
+<rect x="7" y="14" width="7" height="10" rx="1.5"/>
+<rect x="18" y="14" width="7" height="4" rx="1.2"/>
+<rect x="18" y="20" width="7" height="4" rx="1.2"/>
+</svg>
+</span><span>Acessar a plataforma</span></a>
+
+<a href="https://globalconecta.app.br/usuario/register/form?role=professional">
+Quero oferecer meus serviços ↗</a>
+</div></section>
+<section class="paper story" id="origem" data-motion="rise"><div class="container">
+<div><div class="kicker">Petrópolis · RJ</div><h2>Onde tudo <em>começou.</em></h2></div>
+<div><p>Durante o curso de Administração na UNIFASE, Jéssica Barbosa desenvolveu a Global Brasil Conecta para aproximar clientes e profissionais autônomos.</p>
+<p>O projeto foi selecionado para a terceira fase do HUB RJ STARTUP, programa da FAPERJ.</p><a href="https://diariodepetropolis.com.br/integra/alunos-de-administracao-da-unifase-tem-projetos-aprovados-em-edital-da-faperj-de-r-100-mil-27184">Ler no Diário de Petrópolis ↗</a></div></div></section>
+
+
+
+<section class="portrait event">
+<img class="photo" src="palestra.webp"
+width="675" height="1200" loading="lazy"
+alt="Jéssica Barbosa apresentando em evento">
+<div class="container">
+<div class="kicker">Inovação e empreendedorismo</div>
+<h2>Ideias que<br><em>geram conexões.</em></h2>
+<p class="glass">Conheça a Global Brasil Conecta e acompanhe sua trajetória.</p>
+<a class="iv-destination instagram" href="https://www.instagram.com/globalbrconect/"><span class="iv-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+</svg></span><span>Acompanhar no Instagram</span></a>
+</div>
+</section>
+
+
+<section class="portrait credential">
+<img class="photo" src="credencial.webp"
+width="900" height="1200" loading="lazy"
+alt="Credencial de palestrante de Jéssica Barbosa no Rio Innovation Week 2025">
+<div class="container">
+<div class="kicker">Rio Innovation Week · 2025</div>
+<h2>Inovação que<br><em>ganha espaço.</em></h2>
+<p class="glass">De 12 a 15 de agosto, no Pier Mauá,
+Jéssica participou do evento como empreendedora e palestrante.</p>
+
+</div>
+</section>
+
+<section class="paper story education">
+<div class="container">
+<div>
+<div class="kicker">Empreendedorismo sustentável</div>
+<h2>Conhecimento que <em>transforma.</em></h2>
+</div>
+<div>
+<p>Em uma startup de educação financeira, independente da Global Brasil Conecta,
+Jéssica conquistou o Selo de Empreendimento Sustentável
+do programa Shell Iniciativa Jovem.</p>
+
+<a class="iv-publication" href="https://www.unifase-rj.edu.br/aluna-da-unifase-conquista-selo-de-empreendimento-sustentavel-no-programa-shell-iniciativa-jovem">
+<span class="iv-publication-brand">UNIFASE</span>
+<small>Publicação institucional · 11/12/2026</small>
+<strong>Jéssica Barbosa conquista o Selo de
+Empreendimento Sustentável</strong>
+<span class="iv-publication-read">
+Ler publicação oficial ↗</span>
+</a>
+
+</div></div>
+</section>
+<section class="portrait" data-motion="rise">
+<img class="photo" src="jardim.webp" loading="lazy" alt="Retrato profissional de Jéssica Barbosa no jardim">
+<div class="container"><div class="kicker">Conheça a fundadora</div><h2>Jéssica <em>Barbosa.</em></h2>
+<p class="glass">Empreendedorismo, inovação e o propósito
+    de aproximar pessoas e oportunidades.</p>
+    <a class="iv-destination linkedin" href="https://br.linkedin.com/in/jessicabarboosa"><span class="iv-icon"><strong class="iv-in">in</strong></span><span>Conhecer no LinkedIn</span></a></div></section>
+<section class="connect" data-motion="rise"><div class="container"><div class="kicker">Global Brasil Conecta</div><h2>Vamos <em>conectar?</em></h2>
+<figure class="iv-founder-detail iv-reveal">
+    <img src="pedra-600.webp" loading="lazy"
+    alt="Retrato de Jéssica Barbosa">
+    <figcaption>Jéssica Barbosa · Fundadora</figcaption>
+    </figure>
+    
+<nav class="iv-destinations" aria-label="Canais oficiais">
+<a class="iv-destination instagram" href="https://www.instagram.com/globalbrconect/"><span class="iv-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+</svg></span><span>Instagram</span></a>
+<a class="iv-destination web" href="https://globalconecta.app.br/"><span class="iv-icon">
+<svg viewBox="0 0 32 32" aria-hidden="true"
+fill="none" stroke="currentColor"
+stroke-width="1.5" stroke-linejoin="round">
+<rect x="3" y="4" width="26" height="24" rx="4"/>
+<path d="M3 10h26"/>
+<circle cx="7" cy="7" r=".7" fill="currentColor"/>
+<circle cx="10" cy="7" r=".7" fill="currentColor"/>
+<rect x="7" y="14" width="7" height="10" rx="1.5"/>
+<rect x="18" y="14" width="7" height="4" rx="1.2"/>
+<rect x="18" y="20" width="7" height="4" rx="1.2"/>
+</svg>
+</span><span>Plataforma</span></a>
+<a class="iv-destination unifase" href="https://www.unifase-rj.edu.br/aluna-da-unifase-conquista-selo-de-empreendimento-sustentavel-no-programa-shell-iniciativa-jovem"><span class="iv-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m2 9 10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 9v8"/>
+</svg></span><span>Publicação UNIFASE</span></a>
+<a class="iv-destination linkedin" href="https://br.linkedin.com/in/jessicabarboosa"><span class="iv-icon"><strong class="iv-in">in</strong></span><span>LinkedIn</span></a>
+</nav>
+</div></section>
+
+<aside class="iv-legal">
+<details>
+<summary>Privacidade e proteção de dados · LGPD</summary>
+<p>Este portfólio apresenta informações institucionais,
+fotografias e canais de acesso à Global Brasil Conecta.</p>
+
+<p>Esta página não contém formulário de cadastro,
+sistema de pagamento ou rastreamento publicitário próprio.</p>
+
+<p>O serviço de hospedagem pode processar informações
+técnicas de acesso para disponibilização e segurança do site.</p>
+
+<p>Ao acessar links externos, você passa a navegar em
+serviços sujeitos às respectivas políticas de privacidade.</p>
+
+<p>Para solicitar informações sobre o uso de dados pessoais
+ou exercer seus direitos, utilize os canais de contato
+da Global Brasil Conecta.</p>
+
+<a href="https://www.instagram.com/globalbrconect/">Canal de contato ↗</a>
+</details>
+</aside>
+<div class="credit">Produzido pela <a href="https://imperialvolt.com/">Imperial Volt</a></div><div class="end iv-cosmos">
+<div class="iv-galaxy">
+    <div class="iv-galaxy-orbits">
+    
+    <div class="iv-orbit-node" style="--angle:-90deg">
+    <a class="iv-orbit-link instagram" href="https://www.instagram.com/globalbrconect/"
+       aria-label="Instagram">
+        <span class="iv-orbit-face">
+            <span class="iv-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>
+</svg></span>
+            <small>Instagram</small>
+        </span>
+    </a>
+    </div>
+    <div class="iv-orbit-node" style="--angle:0deg">
+    <a class="iv-orbit-link web" href="https://globalconecta.app.br/"
+       aria-label="Plataforma">
+        <span class="iv-orbit-face">
+            <span class="iv-icon">
+<svg viewBox="0 0 32 32" aria-hidden="true"
+fill="none" stroke="currentColor"
+stroke-width="1.5" stroke-linejoin="round">
+<rect x="3" y="4" width="26" height="24" rx="4"/>
+<path d="M3 10h26"/>
+<circle cx="7" cy="7" r=".7" fill="currentColor"/>
+<circle cx="10" cy="7" r=".7" fill="currentColor"/>
+<rect x="7" y="14" width="7" height="10" rx="1.5"/>
+<rect x="18" y="14" width="7" height="4" rx="1.2"/>
+<rect x="18" y="20" width="7" height="4" rx="1.2"/>
+</svg>
+</span>
+            <small>Plataforma</small>
+        </span>
+    </a>
+    </div>
+    <div class="iv-orbit-node" style="--angle:90deg">
+    <a class="iv-orbit-link linkedin" href="https://br.linkedin.com/in/jessicabarboosa"
+       aria-label="LinkedIn">
+        <span class="iv-orbit-face">
+            <span class="iv-icon"><strong class="iv-in">in</strong></span>
+            <small>LinkedIn</small>
+        </span>
+    </a>
+    </div>
+    <div class="iv-orbit-node" style="--angle:180deg">
+    <a class="iv-orbit-link unifase" href="https://www.unifase-rj.edu.br/aluna-da-unifase-conquista-selo-de-empreendimento-sustentavel-no-programa-shell-iniciativa-jovem"
+       aria-label="UNIFASE">
+        <span class="iv-orbit-face">
+            <span class="iv-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m2 9 10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 9v8"/>
+</svg></span>
+            <small>UNIFASE</small>
+        </span>
+    </a>
+    </div>
+    </div>
+</div>
+<button class="iv-pause" type="button"
+aria-pressed="false">Pausar órbitas</button>
+<img src="marca.webp" width="650" height="650" loading="lazy" alt="Global Brasil Conecta">
+<button type="button" class="iv-replay"
+aria-label="Rever a abertura da Global Brasil Conecta">
+</button>
+</div>
+</main><script>history.scrollRestoration='manual';
+
+(() => {
+  const body = document.body;
+  if (body.dataset.motion !== 'on' || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Math.min(1000, Math.max(150, Number(body.dataset.motionDuration) || 420));
+  const distance = Math.min(40, Math.max(4, Number(body.dataset.motionDistance) || 18));
+  const animations = new Set();
+  const seen = new WeakSet();
+  let observer;
+  function reset() {
+    observer?.disconnect();
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+    if (preference.matches) return;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || seen.has(entry.target)) continue;
+        const section = entry.target;
+        observer.unobserve(section);
+        seen.add(section);
+        const target = section.querySelector('.hero-copy') || section.querySelector(':scope > .container');
+        if (!target || preference.matches) continue;
+        const transform = section.dataset.motion === 'rise' ? 'translateY(' + distance + 'px)' : section.dataset.motion === 'zoom' ? 'scale(.97)' : 'none';
+        try {
+          const animation = target.animate([{opacity:.52,transform},{opacity:1,transform:'none'}], {duration,easing:'cubic-bezier(.2,.7,.2,1)',fill:'none'});
+          animations.add(animation);
+          animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
+        } catch { /* Unsupported animation must not affect site navigation or commerce. */ }
+      }
+    }, {threshold:0,rootMargin:'0px 0px -24px 0px'});
+    document.querySelectorAll('section[data-motion]:not([data-motion="none"])').forEach(section => {
+      if (!seen.has(section)) observer.observe(section);
+    });
+  }
+  preference.addEventListener('change', reset);
+  reset();
+})();
+
+</script>
+
+
+<script>
+(()=>{
+    const cosmos=document.querySelector('.iv-cosmos');
+    const button=cosmos.querySelector('.iv-pause');
+    button.addEventListener('click',()=>{
+        const paused=cosmos.classList.toggle('iv-paused');
+        button.setAttribute('aria-pressed',String(paused));
+        button.textContent=paused
+            ?'Retomar órbitas':'Pausar órbitas';
+        button.blur();
+    });
+
+    const observer=new IntersectionObserver(entries=>{
+        cosmos.classList.toggle(
+            'iv-outside',!entries[0].isIntersecting
+        );
+    });
+    observer.observe(cosmos);
+})();
+</script>
+<style>
+.iv-cosmos.iv-outside .iv-galaxy-orbits,
+.iv-cosmos.iv-outside .iv-orbit-face {
+    animation-play-state:paused;
+}
+</style>
+
+<script>
+(()=>{
+    const atom=document.querySelector('.iv-atom svg');
+    if(!atom || !atom.pauseAnimations)return;
+
+    atom.pauseAnimations();
+
+    const reduced=matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    let visible=false;
+
+    function sync(){
+        if(visible && !document.hidden && !reduced.matches)
+            atom.unpauseAnimations();
+        else
+            atom.pauseAnimations();
+    }
+
+    if('IntersectionObserver' in window){
+        new IntersectionObserver(entries=>{
+            visible=entries[0].isIntersecting;
+            sync();
+        }).observe(atom);
+    }
+
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',sync);
+})();
+</script>
+
+<script>
+(()=>{
+    const replay=document.querySelector('.iv-replay');
+    if(!replay)return;
+
+    replay.addEventListener('click',()=>{
+        if('scrollRestoration' in history)
+            history.scrollRestoration='manual';
+
+        window.IVReplay();
+    });
+})();
+</script>
+</body>
+
+
+</html>
