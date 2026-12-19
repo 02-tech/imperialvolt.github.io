@@ -61,6 +61,7 @@
     {
       "nome": "Sites",
       "perguntas": [
+        { "pergunta": "Em qual endereço fica o presente ou a página?", "resposta": "Presentes virtuais e páginas hospedadas por nós ficam em um endereço da Imperial Volt. Tanto um caminho (imperialvolt.com/exemplo) quanto um subdomínio (exemplo.imperialvolt.com) mostram o nome Imperial Volt na barra do navegador. Para usar um endereço só seu, é preciso um domínio próprio: domínio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta." },
         {
           "pergunta": "O domínio está incluído?",
           "resposta": "Não por padrão. Se você já possui domínio, podemos configurá-lo quando isso estiver previsto no plano. Se ainda não possui, verificamos a disponibilidade e orientamos a contratação."
