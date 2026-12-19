@@ -1,7 +1,7 @@
 /* Inicializacao da experiencia comercial publica da Imperial Volt. */
 import { carregarDados, categoriasDeServicos, unificarCategorias } from "./data.js";
 import { linkWhatsApp, montarMensagem } from "./whatsapp.js";
-import { iniciarPedido, abrirAba, abrirPainel, adicionar, resumoParaChat } from "./pedido.js?v=20261101-mascote-danca";
+import { iniciarPedido, abrirAba, abrirPainel, adicionar, resumoParaChat } from "./pedido.js?v=20261219-dominio";
 import { iniciarNavegacao } from "./navegacao.js?v=20261101-navegacao-agradavel";
 import { iniciarMascoteDanca } from "./mascoteDanca.js?v=20261101-mascote-danca";
 
