@@ -1,0 +1,174 @@
+diff -ru original/loja/carrinho/index.html previa/loja/carrinho/index.html
+--- original/loja/carrinho/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/carrinho/index.html	2026-12-19 20:46:06.419526370 -0300
+@@ -40,6 +40,7 @@
+  <label>Seu nome <input data-cliente-nome autocomplete="name" required></label><label>Sua cidade <input data-cliente-cidade autocomplete="address-level2"></label>
+  <label class="lj-pix-opcao"><input type="checkbox" data-usar-pix> Usar preços Pix quando disponíveis</label>
+  <div data-resumo-pedido></div><div data-pix-area></div>
++ <div data-aviso-dominio-carrinho hidden><p class="lj-aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45" hidden><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><p class="lj-aviso-dominio" data-aviso-dominio="site" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45" hidden><strong>Domínio e hospedagem:</strong> Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p></div>
+  <button class="lj-botao lj-botao--whats" type="button" data-finalizar-pedido>Enviar pedido pelo WhatsApp</button></section>
+  </div>
+ </main><footer class="lj-rodape">
+@@ -56,8 +57,45 @@
+   </div>
+ </footer>
+ <a class="lj-flutuante" href="https://wa.me/5524992144995?text=Ol%C3%A1!%20Vim%20pela%20loja%20da%20Imperial%20Volt." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><img src="../../icons/whatsapp-voltz.svg" alt="" width="30" height="30"></a>
++<script>
++/* só na prévia: ?previa=presente|site|ambos preenche um carrinho fictício para mostrar o aviso */
++(function () {
++  var q = new URLSearchParams(location.search).get("previa");
++  if (!q) return;
++  var itens = [];
++  if (q === "presente" || q === "ambos") itens.push({ id: "floco-de-neve-presente", quantidade: 1 });
++  if (q === "site" || q === "ambos") itens.push({ id: "site-vitrine", quantidade: 1 });
++  try { localStorage.setItem("imperialvolt-loja-carrinho-v1", JSON.stringify(itens)); } catch (e) {}
++})();
++</script>
+ <script src="../../js/loja-core.js?v=20261209" defer></script>
+ <script src="../../js/loja.js?v=20261209" defer></script>
+ 
++<script>
++(function () {
++  var presentes = ["floco-de-neve-presente", "bolo-aniversario-presente", "medalhao-2027-presente"];
++  var sites = ["site-vitrine", "loja-virtual"];
++  function ids() {
++    try {
++      var d = JSON.parse(localStorage.getItem("imperialvolt-loja-carrinho-v1") || "[]");
++      return Array.isArray(d) ? d.map(function (it) { return it && it.id; }).filter(Boolean) : [];
++    } catch (e) { return []; }
++  }
++  function render() {
++    var box = document.querySelector("[data-aviso-dominio-carrinho]");
++    if (!box) return;
++    var list = ids();
++    var g = list.some(function (x) { return presentes.indexOf(x) >= 0; });
++    var s = list.some(function (x) { return sites.indexOf(x) >= 0; });
++    box.hidden = !(g || s);
++    box.querySelector('[data-aviso-dominio="presente"]').hidden = !g;
++    box.querySelector('[data-aviso-dominio="site"]').hidden = !s;
++  }
++  document.addEventListener("DOMContentLoaded", render);
++  window.addEventListener("storage", render);
++  document.addEventListener("click", function () { setTimeout(render, 50); });
++  setInterval(render, 1000);
++})();
++</script>
+ </body>
+ </html>
+diff -ru original/loja/index.html previa/loja/index.html
+--- original/loja/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/index.html	2026-12-19 20:45:51.143378601 -0300
+@@ -403,7 +403,7 @@
+   <section class="lj-secao lj-secao--clara" id="duvidas" aria-labelledby="tDuv">
+     <div class="lj-container lj-duvidas">
+       <div><h2 id="tDuv">Dúvidas frequentes</h2><p>Não achou a resposta? <a href="https://wa.me/5524992144995?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20loja%20da%20Imperial%20Volt." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p></div>
+-      <div><details><summary>Como faço o pedido?</summary><p>Escolha o produto e toque em &quot;Adicionar ao carrinho&quot; ou em &quot;Comprar agora com Pix&quot;. No carrinho, revise e envie o pedido pelo WhatsApp (24) 99214-4995. Não precisa criar conta.</p></details><details><summary>Como funciona a entrega?</summary><p>Entrega grátis em Itaipava em até 3 dias úteis (normalmente no dia seguinte). Para outros lugares, combinamos pelo WhatsApp.</p></details><details><summary>Quais as formas de pagamento?</summary><p>15% de desconto no Pix ou dinheiro em todos os itens. Também aceitamos cartão de crédito, com parcelamento conforme o valor e as condições da operadora.</p></details><details><summary>O Pix é seguro?</summary><p>Sim. O Pix copia e cola sai no nome da Imperial Volt, CNPJ 60.179.279/0001-44. Depois de pagar, mande o comprovante no WhatsApp e a gente confirma o pedido.</p></details><details><summary>Posso personalizar a peça?</summary><p>Sim. Nas peças personalizadas, você aprova a arte antes da produção definitiva.</p></details><details><summary>E os itens sem preço na loja?</summary><p>São feitos sob medida. Toque em &quot;Pedir orçamento&quot; e conte o que precisa; o orçamento vale por 7 dias.</p></details><details><summary>Como pago sites, lojas e automações?</summary><p>50% para começar e 50% na entrega.</p></details><details><summary>O que é o Presente Virtual?</summary><p>É a surpresa guardada dentro da peça: quem recebe encosta o celular (aproximação) e abre a mensagem ou o vídeo de quem presenteou.</p></details></div>
++      <div><details><summary>Como faço o pedido?</summary><p>Escolha o produto e toque em &quot;Adicionar ao carrinho&quot; ou em &quot;Comprar agora com Pix&quot;. No carrinho, revise e envie o pedido pelo WhatsApp (24) 99214-4995. Não precisa criar conta.</p></details><details><summary>Como funciona a entrega?</summary><p>Entrega grátis em Itaipava em até 3 dias úteis (normalmente no dia seguinte). Para outros lugares, combinamos pelo WhatsApp.</p></details><details><summary>Quais as formas de pagamento?</summary><p>15% de desconto no Pix ou dinheiro em todos os itens. Também aceitamos cartão de crédito, com parcelamento conforme o valor e as condições da operadora.</p></details><details><summary>O Pix é seguro?</summary><p>Sim. O Pix copia e cola sai no nome da Imperial Volt, CNPJ 60.179.279/0001-44. Depois de pagar, mande o comprovante no WhatsApp e a gente confirma o pedido.</p></details><details><summary>Posso personalizar a peça?</summary><p>Sim. Nas peças personalizadas, você aprova a arte antes da produção definitiva.</p></details><details><summary>E os itens sem preço na loja?</summary><p>São feitos sob medida. Toque em &quot;Pedir orçamento&quot; e conte o que precisa; o orçamento vale por 7 dias.</p></details><details><summary>Como pago sites, lojas e automações?</summary><p>50% para começar e 50% na entrega.</p></details><details><summary>O que é o Presente Virtual?</summary><p>É a surpresa guardada dentro da peça: quem recebe encosta o celular (aproximação) e abre a mensagem ou o vídeo de quem presenteou.</p></details><details data-aviso-dominio="faq"><summary>O domínio está incluído?</summary><p><strong>Presentes com Presente Virtual:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><p><strong>Sites e lojas virtuais:</strong> Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p></details></div>
+     </div>
+   </section>
+ </main>
+diff -ru original/loja/produto/bolo-aniversario-presente/index.html previa/loja/produto/bolo-aniversario-presente/index.html
+--- original/loja/produto/bolo-aniversario-presente/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/produto/bolo-aniversario-presente/index.html	2026-12-19 20:45:39.091587659 -0300
+@@ -46,6 +46,7 @@
+         <div class="lj-produto__preco"><strong class="lj-preco">R$ 49,90</strong><span class="lj-pix">No Pix ou dinheiro: R$ 42,42</span></div>
+         <button class="lj-botao lj-botao--pix lj-botao--grande" type="button" data-comprar-pix="bolo-aniversario-presente">Comprar agora com Pix</button>
+         <button class="lj-botao lj-botao--carrinho lj-botao--grande" type="button" data-adicionar="bolo-aniversario-presente">Adicionar ao carrinho</button>
++        <p class="lj-aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p>
+         <p class="lj-produto__fone">Revise o pedido no carrinho e envie pelo WhatsApp (24) 99214-4995.</p>
+         <aside class="lj-fluxo-pix" aria-label="Como funciona o pagamento Pix"><strong>Compra segura, direto com a Imperial Volt</strong><ol><li>Pix copia e cola</li><li>Comprovante no WhatsApp</li><li>Confirmação e entrega</li></ol><p>Recebedor: Imperial Volt · CNPJ 60.179.279/0001-44</p></aside>
+         <ul class="lj-faixa lj-faixa--produto"><li>Entrega grátis em Itaipava em até 3 dias úteis (normalmente no dia seguinte).</li><li>15% de desconto no Pix ou dinheiro em todos os itens.</li></ul>
+diff -ru original/loja/produto/floco-de-neve-presente/index.html previa/loja/produto/floco-de-neve-presente/index.html
+--- original/loja/produto/floco-de-neve-presente/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/produto/floco-de-neve-presente/index.html	2026-12-19 20:45:39.087587804 -0300
+@@ -46,6 +46,7 @@
+         <div class="lj-produto__preco"><strong class="lj-preco">R$ 49,90</strong><span class="lj-pix">No Pix ou dinheiro: R$ 42,42</span></div>
+         <button class="lj-botao lj-botao--pix lj-botao--grande" type="button" data-comprar-pix="floco-de-neve-presente">Comprar agora com Pix</button>
+         <button class="lj-botao lj-botao--carrinho lj-botao--grande" type="button" data-adicionar="floco-de-neve-presente">Adicionar ao carrinho</button>
++        <p class="lj-aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p>
+         <p class="lj-produto__fone">Revise o pedido no carrinho e envie pelo WhatsApp (24) 99214-4995.</p>
+         <aside class="lj-fluxo-pix" aria-label="Como funciona o pagamento Pix"><strong>Compra segura, direto com a Imperial Volt</strong><ol><li>Pix copia e cola</li><li>Comprovante no WhatsApp</li><li>Confirmação e entrega</li></ol><p>Recebedor: Imperial Volt · CNPJ 60.179.279/0001-44</p></aside>
+         <ul class="lj-faixa lj-faixa--produto"><li>Entrega grátis em Itaipava em até 3 dias úteis (normalmente no dia seguinte).</li><li>15% de desconto no Pix ou dinheiro em todos os itens.</li></ul>
+diff -ru original/loja/produto/loja-virtual/index.html previa/loja/produto/loja-virtual/index.html
+--- original/loja/produto/loja-virtual/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/produto/loja-virtual/index.html	2026-12-19 20:45:39.091587659 -0300
+@@ -46,6 +46,7 @@
+         <div class="lj-produto__preco"><strong class="lj-preco lj-preco--orcamento">Peça orçamento no WhatsApp</strong></div>
+ 
+         <a class="lj-botao lj-botao--orcar lj-botao--grande" href="https://wa.me/5524992144995?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%3A%20Loja%20virtual%20%2F%20site%20com%20painel.%20Vi%20na%20loja%20da%20Imperial%20Volt%3A%20https%3A%2F%2Floja.imperialvolt.com%2Floja%2Fproduto%2Floja-virtual%2F" target="_blank" rel="noopener">Pedir orçamento</a>
++        <p class="lj-aviso-dominio" data-aviso-dominio="site" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45"><strong>Domínio e hospedagem:</strong> Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p>
+         <p class="lj-produto__fone">Conte o que precisa e receba o orçamento pelo WhatsApp (24) 99214-4995.</p>
+ 
+         <ul class="lj-faixa lj-faixa--produto"><li>15% de desconto no Pix ou dinheiro em todos os itens.</li></ul>
+diff -ru original/loja/produto/medalhao-2027-presente/index.html previa/loja/produto/medalhao-2027-presente/index.html
+--- original/loja/produto/medalhao-2027-presente/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/produto/medalhao-2027-presente/index.html	2026-12-19 20:45:39.091587659 -0300
+@@ -46,6 +46,7 @@
+         <div class="lj-produto__preco"><strong class="lj-preco">R$ 49,90</strong><span class="lj-pix">No Pix ou dinheiro: R$ 42,42</span></div>
+         <button class="lj-botao lj-botao--pix lj-botao--grande" type="button" data-comprar-pix="medalhao-2027-presente">Comprar agora com Pix</button>
+         <button class="lj-botao lj-botao--carrinho lj-botao--grande" type="button" data-adicionar="medalhao-2027-presente">Adicionar ao carrinho</button>
++        <p class="lj-aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p>
+         <p class="lj-produto__fone">Revise o pedido no carrinho e envie pelo WhatsApp (24) 99214-4995.</p>
+         <aside class="lj-fluxo-pix" aria-label="Como funciona o pagamento Pix"><strong>Compra segura, direto com a Imperial Volt</strong><ol><li>Pix copia e cola</li><li>Comprovante no WhatsApp</li><li>Confirmação e entrega</li></ol><p>Recebedor: Imperial Volt · CNPJ 60.179.279/0001-44</p></aside>
+         <ul class="lj-faixa lj-faixa--produto"><li>Entrega grátis em Itaipava em até 3 dias úteis (normalmente no dia seguinte).</li><li>15% de desconto no Pix ou dinheiro em todos os itens.</li></ul>
+diff -ru original/loja/produto/site-vitrine/index.html previa/loja/produto/site-vitrine/index.html
+--- original/loja/produto/site-vitrine/index.html	2026-12-19 20:45:39.019590260 -0300
++++ previa/loja/produto/site-vitrine/index.html	2026-12-19 20:45:39.091587659 -0300
+@@ -46,6 +46,7 @@
+         <div class="lj-produto__preco"><strong class="lj-preco">R$ 650,00</strong><span class="lj-nota">Pagamento: 50% para começar e 50% na entrega.</span></div>
+ 
+         <button class="lj-botao lj-botao--carrinho lj-botao--grande" type="button" data-adicionar="site-vitrine">Adicionar ao carrinho</button>
++        <p class="lj-aviso-dominio" data-aviso-dominio="site" style="margin:10px 0 14px;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45"><strong>Domínio e hospedagem:</strong> Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p>
+         <p class="lj-produto__fone">Revise o pedido no carrinho e envie pelo WhatsApp (24) 99214-4995.</p>
+ 
+         <ul class="lj-faixa lj-faixa--produto"><li>15% de desconto no Pix ou dinheiro em todos os itens.</li></ul>
+diff -ru original/presente/index.html previa/presente/index.html
+--- original/presente/index.html	2026-12-19 20:45:39.023590116 -0300
++++ previa/presente/index.html	2026-12-19 20:47:18.119939388 -0300
+@@ -323,7 +323,7 @@
+           <p>Um toque no presente abre o que você escolher: um perfil, um vídeo, uma playlist.</p>
+           <div class="preco" data-preco="aproximacao">R$ 49,90</div>
+           <ul><li>Elemento discreto no presente ou na embalagem</li><li>Configurado com o seu conteúdo</li><li>Testado antes da entrega</li></ul>
+-          <a class="btn btn--escuro" data-whats="Olá! Quero a Experiência por aproximação do Presente Virtual." href="https://wa.me/5524992144995">Quero esta</a>
++          <p class="aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45;text-align:left"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><a class="btn btn--escuro" data-whats="Olá! Quero a Experiência por aproximação do Presente Virtual." href="https://wa.me/5524992144995">Quero esta</a>
+         </article>
+         <article class="cartao cartao--forte surge">
+           <h3>Homenagem digital</h3>
+@@ -331,14 +331,14 @@
+           <div class="preco" id="precoHomenagem">R$ 119,90</div>
+           <div class="prazos" id="prazos" role="group" aria-label="Tempo disponível"></div>
+           <ul><li>Fotos e mensagem de quem presenteia</li><li>Música e abertura especial</li><li>Interações do tema da ocasião</li><li>Um ajuste depois de pronta</li></ul>
+-          <a class="btn btn--lima" id="pedirHomenagem" href="https://wa.me/5524992144995">Quero esta</a>
++          <p class="aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45;text-align:left"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><a class="btn btn--lima" id="pedirHomenagem" href="https://wa.me/5524992144995">Quero esta</a>
+         </article>
+         <article class="cartao surge">
+           <h3>Aproximação + homenagem</h3>
+           <p>O presente completo: ela aproxima o celular e a homenagem de 30 dias se abre.</p>
+           <div class="preco" data-preco="completo">R$ 149,80</div>
+           <ul><li>Tudo da experiência por aproximação</li><li>Homenagem com preço de combo: <span data-preco="combo">R$ 99,90</span></li></ul>
+-          <a class="btn btn--escuro" data-whats="Olá! Quero o Presente Virtual completo: aproximação e homenagem de 30 dias." href="https://wa.me/5524992144995">Quero esta</a>
++          <p class="aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45;text-align:left"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><a class="btn btn--escuro" data-whats="Olá! Quero o Presente Virtual completo: aproximação e homenagem de 30 dias." href="https://wa.me/5524992144995">Quero esta</a>
+         </article>
+       </div>
+       <p class="nota surge"><strong data-pix>15% de desconto no Pix</strong> ou condição promocional vigente, conforme a oferta. A aproximação funciona em celulares com NFC ativado e a experiência pode variar conforme o aparelho. A homenagem fica disponível pelo período escolhido.</p>
+@@ -350,7 +350,7 @@
+       <h2 class="titulo surge">Em quem você pensou agora?</h2>
+       <p class="sub surge">É essa pessoa. Conta pra gente a ocasião e a gente começa.</p>
+       <div class="acoes surge">
+-        <a class="btn btn--lima" data-whats="Olá! Quero criar um Presente Virtual para uma pessoa especial." href="https://wa.me/5524992144995">Criar o presente pelo WhatsApp</a>
++        <p class="aviso-dominio" data-aviso-dominio="presente" style="margin:10px 0;padding:10px 12px;border:1px solid #c9d6ea;border-left:4px solid #1f4fa3;border-radius:10px;background:#f4f7fc;color:#14213d;font-size:.9rem;line-height:1.45;text-align:left"><strong>Domínio e hospedagem:</strong> A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se incluídos na proposta.</p><a class="btn btn--lima" data-whats="Olá! Quero criar um Presente Virtual para uma pessoa especial." href="https://wa.me/5524992144995">Criar o presente pelo WhatsApp</a>
+         <a class="btn btn--linha" href="../">Conhecer a Imperial Volt</a>
+       </div>
+     </div>
+@@ -715,5 +715,11 @@
+   }).catch(function(){});
+ })();
+ </script>
++<script>
++/* só na prévia: ?previa=pular esconde a animação de abertura para ver os avisos */
++if (new URLSearchParams(location.search).get("previa") === "pular") {
++  document.addEventListener("DOMContentLoaded", function () { var f = document.getElementById("filme"); if (f) f.style.display = "none"; document.documentElement.classList.remove("filmando"); var m = document.getElementById("principal"); if (m) m.classList.add("aberto"); document.documentElement.style.scrollBehavior = "auto"; var st = document.createElement("style"); st.textContent = ".js .revelado,.js .surge{opacity:1!important;visibility:visible!important;height:auto!important;transform:none!important;transition:none!important}"; document.head.appendChild(st); });
++}
++</script>
+ </body>
+ </html>
