@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0d0b">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Demonstração fictícia do check-in por aproximação da Imperial Volt, na Pousada Serra Alta, em Itaipava. Tudo acontece neste navegador.">
+  <title>Check-in por aproximação · Imperial Volt</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0d0b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e0c48a' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23e0c48a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* A rota entra no HTML antes da pintura, para #painel não piscar a tela do hóspede. */
+    (function () {
+      var h = location.hash;
+      var rota = h === "#painel" || h === "#como-funciona" ? h.slice(1) : "hospede";
+      document.documentElement.setAttribute("data-rota", rota);
+    })();
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir ao conteúdo</a>
+
+  <header class="topo">
+    <div class="marca">
+      <svg class="monograma" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+        <circle cx="16" cy="16" r="2.4" fill="currentColor"></circle>
+        <path d="M16 5.5v2.2M16 24.3v2.2M5.5 16h2.2M24.3 16h2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <p class="marca-empresa">Imperial Volt</p>
+        <h1>Check-in por aproximação</h1>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Seções da demonstração">
+      <a href="#hospede" data-rota="hospede">Hóspede</a>
+      <a href="#painel" data-rota="painel">Painel</a>
+      <a href="#como-funciona" data-rota="como-funciona">Como funciona</a>
+    </nav>
+  </header>
+
+  <div id="ao-vivo" class="somente-leitura" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ícones do diagrama. Ficam no próprio documento, sem arquivo externo. -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="ico-nfc" viewBox="0 0 32 32">
+      <path d="M8 20c2.2-2.2 5-2.2 7.2 0" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+      <path d="M5.5 16.5c3.4-3.6 8.2-3.6 11.6 0" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+      <path d="M3.2 13c4.6-5 12-5 16.6 0" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+      <circle cx="8" cy="23" r="1.3" fill="#e0c48a"></circle>
+    </symbol>
+    <symbol id="ico-pagina" viewBox="0 0 32 32">
+      <rect x="9" y="4" width="14" height="24" rx="2.2" fill="none" stroke="#e0c48a" stroke-width="1.6"></rect>
+      <path d="M12 11h8M12 15h8M12 19h5" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-servidor" viewBox="0 0 32 32">
+      <rect x="6" y="5" width="20" height="6" rx="1.5" fill="none" stroke="#e0c48a" stroke-width="1.6"></rect>
+      <rect x="6" y="13" width="20" height="6" rx="1.5" fill="none" stroke="#e0c48a" stroke-width="1.6"></rect>
+      <rect x="6" y="21" width="20" height="6" rx="1.5" fill="none" stroke="#e0c48a" stroke-width="1.6"></rect>
+      <circle cx="10" cy="8" r="1" fill="#e0c48a"></circle>
+      <circle cx="10" cy="16" r="1" fill="#e0c48a"></circle>
+      <circle cx="10" cy="24" r="1" fill="#e0c48a"></circle>
+    </symbol>
+    <symbol id="ico-painel" viewBox="0 0 32 32">
+      <rect x="4" y="6" width="24" height="18" rx="2" fill="none" stroke="#e0c48a" stroke-width="1.6"></rect>
+      <path d="M4 11h24M8 16h7M8 20h11" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-aviso" viewBox="0 0 32 32">
+      <path d="M6 7h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H13l-5 4.5V20H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linejoin="round"></path>
+      <path d="M9 13h12M9 17h8" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="ico-sistema" viewBox="0 0 32 32">
+      <circle cx="9" cy="16" r="4" fill="none" stroke="#e0c48a" stroke-width="1.6"></circle>
+      <circle cx="23" cy="16" r="4" fill="none" stroke="#e0c48a" stroke-width="1.6"></circle>
+      <path d="M13 16h6" fill="none" stroke="#e0c48a" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+  </svg>
+
+  <main id="conteudo" class="miolo">
+    <noscript>
+      <p class="aviso-js">Esta demonstração precisa de JavaScript para simular o check-in neste navegador. Não há servidor externo.</p>
+    </noscript>
+
+    <section id="vista-hospede" class="vista" data-vista="hospede">
+      <p class="sobretitulo">Celular do hóspede</p>
+      <h2>Pousada Serra Alta</h2>
+      <p class="lede">Itaipava. O celular encosta na tag da recepção, a reserva abre preenchida e, depois da assinatura, o quarto e a senha do Wi-Fi aparecem na tela.</p>
+      <label class="seletor" for="selecao-hospede">
+        <span>Simular o celular de</span>
+        <select id="selecao-hospede" aria-describedby="ajuda-simulacao"></select>
+      </label>
+      <p id="ajuda-simulacao" class="nota">Cada nome é um hóspede fictício. A tag abre a reserva dessa pessoa. O painel, em outra janela, atualiza quando o check-in termina.</p>
+      <div id="palco-hospede" class="palco" aria-live="off"></div>
+    </section>
+
+    <section id="vista-painel" class="vista" data-vista="painel">
+      <p class="sobretitulo">Recepção</p>
+      <h2>Chegadas do dia</h2>
+      <p id="subtitulo-dia" class="lede"></p>
+      <div id="kpis" class="kpis"></div>
+      <div class="barra-painel">
+        <div class="filtros" role="toolbar" aria-label="Filtrar chegadas">
+          <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-filtro="aguardando">Aguardando</button>
+          <button type="button" class="chip" data-filtro="checkin">Check-in feito</button>
+          <button type="button" class="chip" data-filtro="checkout">Check-out</button>
+        </div>
+        <div class="acoes-painel">
+          <button type="button" class="botao botao-primario" data-acao="exportar" aria-describedby="dica-csv">Exportar CSV</button>
+          <button type="button" class="botao" id="botao-restaurar" data-acao="restaurar">Restaurar demonstração</button>
+          <button type="button" class="botao" id="cancelar-restaurar" data-acao="cancelar-restaurar" hidden>Cancelar</button>
+        </div>
+      </div>
+      <p id="dica-csv" class="nota">Planilha com ponto e vírgula e UTF-8, para abrir em português. Sai o movimento do dia, sem senha de Wi-Fi e sem documento.</p>
+      <p id="atualizado" class="nota"></p>
+      <div class="painel-grade">
+        <div>
+          <h3 id="titulo-lista" class="titulo-bloco">Lista</h3>
+          <div id="lista-chegadas" tabindex="-1"></div>
+        </div>
+        <div class="coluna-card">
+          <h3 id="titulo-tempo" class="titulo-bloco">Linha do tempo</h3>
+          <ol id="linha-tempo" class="linha-tempo" aria-labelledby="titulo-tempo"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="vista-fluxo" class="vista" data-vista="como-funciona">
+      <p class="sobretitulo">Arquitetura da demonstração</p>
+      <h2>Como funciona</h2>
+      <p class="lede">A tag abre a página segura. A confirmação segue ao servidor, ao painel, ao aviso automático de boas-vindas e ao sistema da pousada.</p>
+
+      <figure class="diagrama">
+        <svg class="fluxo-h" viewBox="0 0 1080 170" role="img" aria-labelledby="fluxo-legenda" focusable="false">
+          <title>Fluxo do check-in por aproximação</title>
+          <line x1="90" y1="58" x2="990" y2="58" stroke="#e0c48a" stroke-opacity="0.35" stroke-width="1.2"></line>
+          <polyline points="170,53 180,58 170,63" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="350,53 360,58 350,63" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="530,53 540,58 530,63" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="710,53 720,58 710,63" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="890,53 900,58 890,63" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+          <g class="nodos" fill="#17160f" stroke="#e0c48a" stroke-width="1.2">
+            <circle cx="90" cy="58" r="26"></circle>
+            <circle cx="270" cy="58" r="26"></circle>
+            <circle cx="450" cy="58" r="26"></circle>
+            <circle cx="630" cy="58" r="26"></circle>
+            <circle cx="810" cy="58" r="26"></circle>
+            <circle cx="990" cy="58" r="26"></circle>
+          </g>
+          <use href="#ico-nfc" x="75" y="43" width="30" height="30"></use>
+          <use href="#ico-pagina" x="255" y="43" width="30" height="30"></use>
+          <use href="#ico-servidor" x="435" y="43" width="30" height="30"></use>
+          <use href="#ico-painel" x="615" y="43" width="30" height="30"></use>
+          <use href="#ico-aviso" x="795" y="43" width="30" height="30"></use>
+          <use href="#ico-sistema" x="975" y="43" width="30" height="30"></use>
+
+          <g fill="#e0c48a" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+            <text x="90" y="16">01</text>
+            <text x="270" y="16">02</text>
+            <text x="450" y="16">03</text>
+            <text x="630" y="16">04</text>
+            <text x="810" y="16">05</text>
+            <text x="990" y="16">06</text>
+          </g>
+          <g fill="#f6f1e7" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+            <text x="90" y="114">Tag NFC</text>
+            <text x="270" y="114">Página segura</text>
+            <text x="450" y="114">Servidor</text>
+            <text x="630" y="114">Painel</text>
+            <text x="810" y="114">Boas-vindas</text>
+            <text x="990" y="114">Integração</text>
+          </g>
+          <g fill="#c8bfb2" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">
+            <text x="90" y="134">na recepção</text>
+            <text x="270" y="134">ficha da reserva</text>
+            <text x="450" y="134">registro da estadia</text>
+            <text x="630" y="134">recepção ao vivo</text>
+            <text x="810" y="134">aviso automático</text>
+            <text x="990" y="134">sistema da pousada</text>
+          </g>
+        </svg>
+
+        <svg class="fluxo-v" viewBox="0 0 360 710" aria-hidden="true" focusable="false">
+          <line x1="56" y1="56" x2="56" y2="656" stroke="#e0c48a" stroke-opacity="0.35" stroke-width="1.2"></line>
+          <polyline points="51,108 56,116 61,108" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="51,228 56,236 61,228" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="51,348 56,356 61,348" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="51,468 56,476 61,468" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <polyline points="51,588 56,596 61,588" fill="none" stroke="#e0c48a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <g fill="#17160f" stroke="#e0c48a" stroke-width="1.2">
+            <circle cx="56" cy="56" r="26"></circle>
+            <circle cx="56" cy="176" r="26"></circle>
+            <circle cx="56" cy="296" r="26"></circle>
+            <circle cx="56" cy="416" r="26"></circle>
+            <circle cx="56" cy="536" r="26"></circle>
+            <circle cx="56" cy="656" r="26"></circle>
+          </g>
+          <use href="#ico-nfc" x="41" y="41" width="30" height="30"></use>
+          <use href="#ico-pagina" x="41" y="161" width="30" height="30"></use>
+          <use href="#ico-servidor" x="41" y="281" width="30" height="30"></use>
+          <use href="#ico-painel" x="41" y="401" width="30" height="30"></use>
+          <use href="#ico-aviso" x="41" y="521" width="30" height="30"></use>
+          <use href="#ico-sistema" x="41" y="641" width="30" height="30"></use>
+          <g fill="#f6f1e7" font-family="system-ui, sans-serif" font-size="16">
+            <text x="100" y="50">01 · Tag NFC</text>
+            <text x="100" y="170">02 · Página segura</text>
+            <text x="100" y="290">03 · Servidor</text>
+            <text x="100" y="410">04 · Painel</text>
+            <text x="100" y="530">05 · Boas-vindas</text>
+            <text x="100" y="650">06 · Integração</text>
+          </g>
+          <g fill="#c8bfb2" font-family="system-ui, sans-serif" font-size="13">
+            <text x="100" y="72">na recepção</text>
+            <text x="100" y="192">ficha da reserva</text>
+            <text x="100" y="312">registro da estadia</text>
+            <text x="100" y="432">recepção ao vivo</text>
+            <text x="100" y="552">aviso automático</text>
+            <text x="100" y="672">sistema da pousada</text>
+          </g>
+        </svg>
+        <figcaption id="fluxo-legenda">Da tag NFC à página segura, ao servidor, ao painel, ao aviso automático de boas-vindas e à integração com o sistema da pousada.</figcaption>
+      </figure>
+
+      <ol class="somente-leitura">
+        <li>Tag NFC na recepção: o hóspede encosta o celular.</li>
+        <li>Página segura: a ficha da reserva abre preenchida.</li>
+        <li>Servidor: termos e assinatura ficam registrados.</li>
+        <li>Painel: a recepção vê o status na hora.</li>
+        <li>Boas-vindas: um aviso automático segue para o celular do hóspede.</li>
+        <li>Integração: o sistema da pousada recebe o quarto e o status.</li>
+      </ol>
+
+      <div class="notas-fluxo">
+        <p>Nesta página o servidor é simulado. O estado fica no armazenamento local deste navegador e nada é enviado à rede. Por isso a demonstração abre direto do arquivo, sem instalação e sem serviço externo.</p>
+        <p>O aviso de boas-vindas entra na arquitetura como mensagem automática ao hóspede. Aqui ele aparece na linha do tempo, no mesmo instante do check-in, no lugar de uma integração real com um aplicativo de conversa.</p>
+        <p>Para ver as duas pontas juntas, abra o arquivo de novo, deixe o painel numa janela e o celular simulado na outra.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Demonstração fictícia da Imperial Volt. A Pousada Serra Alta, em Itaipava, não é um estabelecimento real. Nomes, documentos, telefones e senhas foram inventados. Rotas: #hospede, #painel, #como-funciona.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

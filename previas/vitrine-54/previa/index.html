@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<title>Imperial Volt, sistemas que trabalham enquanto você atende</title>
+<meta name="description" content="Agenda com sinal no Pix, atendente 24 horas no WhatsApp, check-in por aproximação, sites de assinatura e produtos personalizados. Feito em Petrópolis, funcionando ao vivo.">
+<meta property="og:title" content="Imperial Volt"><meta property="og:description" content="Sistemas que trabalham enquanto você atende. Teste ao vivo e contrate pelo Pix.">
+<meta property="og:image" content="https://portfolio.imperialvolt.com/img/agenda.webp"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111a14'/%3E%3Cpath d='M18 4L8 18h7l-2 10 10-14h-7z' fill='%23dff04f'/%3E%3C/svg%3E">
+<link rel="preload" href="/fontes/InstrumentSerif-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url("/fontes/InstrumentSerif-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("/fontes/InstrumentSerif-Italic.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("/fontes/InterTight.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+:root { --creme: #f4f0e6; --papel: #fbf9f3; --tinta: #111a14; --verde: #1c3326; --musgo: #5d6b5f; --linha: #ddd6c6; --latao: #a87b32; --lima: #dff04f; --serif: "Instrument Serif", Georgia, serif; --sans: "Inter Tight", system-ui, sans-serif; --topo-alto: 132px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--tinta); font: 400 17px/1.6 var(--sans); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--latao); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+.serif { font-family: var(--serif); }
+.c { width: min(1220px, 100% - 40px); margin-inline: auto; }
+.olho { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--latao); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 26px; border-radius: 999px; font: 600 1rem/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.btn:active { transform: scale(.98); }
+.btn--tinta { background: var(--tinta); color: var(--creme); }
+.btn--tinta:hover { background: var(--verde); }
+.btn--claro { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+.btn--claro:hover { background: var(--tinta); color: var(--creme); }
+.btn--lima { background: var(--lima); color: var(--tinta); }
+.btn--peq { min-height: 42px; padding: 10px 18px; font-size: .92rem; }
+.seta::after { content: "→"; transition: transform .2s; }
+.btn:hover .seta::after, a:hover > .seta::after { transform: translateX(3px); }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 30; background: rgba(244,240,230,.9); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.topo.rolou { border-color: var(--linha); }
+.topo .c { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.06rem; letter-spacing: -.01em; }
+.marca i { width: 30px; height: 30px; border-radius: 8px; background: var(--tinta); display: grid; place-items: center; }
+.marca svg { width: 16px; height: 16px; }
+.menu { display: flex; gap: 22px; margin-left: auto; }
+.menu a { text-decoration: none; font-size: .95rem; color: #3b463e; }
+.menu a:hover, .menu a.ativa { color: var(--tinta); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+@media (max-width: 900px) { .menu { display: none; } .topo .btn { margin-left: auto; } }
+.cats { display: flex; gap: 8px; width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 2px 20px 12px; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--linha); }
+.cats::-webkit-scrollbar { display: none; }
+.cats::after { content: ""; flex: none; width: 8px; }
+.chip { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 48px; padding: 6px 14px; border-radius: 16px; border: 1.5px solid var(--linha); background: var(--papel); color: var(--tinta); text-decoration: none; line-height: 1.15; }
+.chip-nome { font-size: .92rem; font-weight: 650; white-space: nowrap; }
+.chip small { color: var(--musgo); font-size: .74rem; font-weight: 500; white-space: nowrap; }
+.chip:hover { border-color: var(--tinta); }
+.chip.ativa { background: var(--lima); border-color: #d4e85a; }
+.chip.ativa small { color: var(--verde); }
+#ao-vivo, #loja, #servicos, #projetos, #produtos, #perguntas, .brindes { scroll-margin-top: var(--topo-alto); }
+
+/* herói */
+.heroi { padding: 64px 0 90px; }
+.heroi .c { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 1000px) { .heroi .c { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
+.heroi h1 { font-family: var(--serif); font-size: clamp(3.1rem, 8.4vw, 7.2rem); line-height: .94; letter-spacing: -.02em; margin: 18px 0 26px; }
+.heroi h1 em { color: var(--verde); }
+.heroi .sub { font-size: clamp(1.08rem, 1.8vw, 1.28rem); color: #3b463e; max-width: 600px; margin: 0; }
+.heroi .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.heroi .entrada { display: flex; flex-wrap: wrap; align-items: center; margin: 14px 0 0; font-size: .95rem; }
+.heroi .entrada a { color: var(--tinta); font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 40px; display: inline-flex; align-items: center; }
+.heroi .entrada a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.heroi .entrada a:not(:last-child)::after { content: "·"; margin: 0 .55em; color: var(--musgo); font-weight: 500; text-decoration: none; }
+.heroi .nota { display: flex; align-items: center; gap: 14px; margin-top: 40px; color: var(--musgo); font-size: .93rem; }
+.heroi .nota img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 30% 20%; }
+.heroi .nota b { color: var(--tinta); font-weight: 600; }
+.vitrine-fone { position: relative; justify-self: center; }
+.vitrine-fone .selo-vivo { position: absolute; z-index: 3; left: -18px; top: 60px; background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: 10px 14px; font-size: .84rem; box-shadow: 0 12px 30px rgba(17,26,20,.1); }
+.vitrine-fone .selo-vivo b { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
+.vitrine-fone .selo-vivo b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2fa35a; animation: piscar 1.6s infinite; }
+@keyframes piscar { 50% { opacity: .3; } }
+
+/* molduras */
+.fone { width: 300px; max-width: 100%; background: var(--tinta); border-radius: 46px; padding: 11px; box-shadow: 0 50px 90px rgba(17,26,20,.28), inset 0 0 0 1px #2b3a30; }
+.fone .tela { aspect-ratio: 390 / 800; border-radius: 36px; }
+.note { background: #0c120e; border-radius: 16px 16px 4px 4px; padding: 10px 10px 0; box-shadow: 0 40px 80px rgba(0,0,0,.35); }
+.note .tela { aspect-ratio: 16 / 10; border-radius: 6px 6px 0 0; }
+.note::after { content: ""; display: block; height: 14px; margin: 0 -14px; background: linear-gradient(#3a443d, #1b231e); border-radius: 0 0 16px 16px; }
+.tela { position: relative; overflow: hidden; background: #0d0f10; }
+.tela iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.tela .capa { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center; padding: 18px; background: #101712; color: var(--creme); transition: opacity .5s; }
+.tela .capa.sai { opacity: 0; pointer-events: none; }
+.tela .capa small { display: block; margin-top: 10px; opacity: .7; font-size: .82rem; }
+
+/* faixa escura ao vivo */
+.escuro { background: var(--tinta); color: var(--creme); }
+.sec { padding: 110px 0; }
+.sec-titulo { display: grid; gap: 22px; margin-bottom: 56px; }
+@media (min-width: 900px) { .sec-titulo { grid-template-columns: 1fr 1fr; align-items: end; } }
+.sec-titulo h2 { font-family: var(--serif); font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: .98; letter-spacing: -.015em; }
+.sec-titulo h2 em { color: var(--verde); }
+.escuro .sec-titulo h2 em { color: var(--lima); font-style: italic; }
+.sec-titulo p { margin: 0; color: #4a564d; font-size: 1.08rem; max-width: 520px; }
+.escuro .sec-titulo p { color: #b9c2b8; }
+.escuro .olho { color: var(--lima); }
+.palco { display: grid; gap: 34px; align-items: end; }
+@media (min-width: 1000px) { .palco { grid-template-columns: minmax(0, 1fr) 300px; } }
+.legenda { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: .88rem; color: #aab3a9; }
+.legenda a { color: var(--creme); }
+.roteiro { display: grid; gap: 1px; margin-top: 46px; background: #2b3a30; border: 1px solid #2b3a30; border-radius: 18px; overflow: hidden; }
+@media (min-width: 800px) { .roteiro { grid-template-columns: repeat(3, 1fr); } }
+.roteiro div { background: var(--tinta); padding: 22px 24px; }
+.roteiro b { font-family: var(--serif); font-size: 1.9rem; font-weight: 400; color: var(--lima); display: block; line-height: 1; margin-bottom: 8px; }
+.roteiro span { color: #c9d0c7; font-size: .95rem; }
+
+.atend { display: grid; gap: 40px; align-items: center; margin-top: 90px; padding-top: 80px; border-top: 1px solid #2b3a30; }
+@media (min-width: 900px) { .atend { grid-template-columns: 1fr 300px; } }
+.atend h2 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1; margin: 14px 0 18px; }
+.atend h2 em { color: var(--lima); }
+.atend p:not(.olho) { color: #b9c2b8; font-size: 1.08rem; max-width: 560px; margin: 0 0 28px; }
+.atend .fone { justify-self: center; }
+/* loja de pacotes */
+.abas-loja { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+.abas-loja button { font: 500 .98rem var(--sans); padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--linha); background: transparent; color: var(--tinta); cursor: pointer; }
+.abas-loja button[aria-selected="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--creme); }
+.painel-loja { display: grid; gap: 18px; }
+@media (min-width: 900px) { .painel-loja { grid-template-columns: 1.1fr 1fr 1fr; } }
+.painel-loja[hidden] { display: none; }
+.vende { padding: 30px; border-radius: 22px; background: var(--verde); color: var(--creme); display: flex; flex-direction: column; gap: 14px; }
+.vende h3 { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+.vende p { margin: 0; color: #c8d2c6; }
+.vende a { color: var(--lima); font-weight: 600; text-decoration: none; margin-top: auto; }
+.pacote { padding: 30px; border-radius: 22px; background: var(--papel); border: 1px solid var(--linha); display: flex; flex-direction: column; gap: 14px; position: relative; }
+.pacote.forte { border: 1.5px solid var(--tinta); }
+.pacote .fita { position: absolute; top: -12px; left: 26px; background: var(--latao); color: #fff; font-size: .74rem; font-weight: 700; padding: 5px 11px; border-radius: 99px; letter-spacing: .04em; }
+.pacote h3 { font-size: 1.18rem; font-weight: 600; letter-spacing: -.01em; }
+.preco { display: flex; flex-direction: column; gap: 2px; }
+.preco small { color: var(--musgo); font-size: .82rem; }
+.preco strong { font-family: var(--serif); font-weight: 400; font-size: 2.7rem; line-height: 1; letter-spacing: -.01em; }
+.preco span { color: var(--musgo); font-size: .9rem; }
+.pacote ul { list-style: none; padding: 0; margin: 4px 0 6px; display: grid; gap: 9px; font-size: .95rem; }
+.pacote li { display: flex; gap: 10px; }
+.pacote li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-5' fill='none' stroke='%23f4f0e6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pacote .btn { margin-top: auto; }
+.garantias { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; color: var(--musgo); font-size: .93rem; }
+.garantias span::before { content: "✓ "; color: var(--verde); font-weight: 700; }
+
+/* lista editorial de serviços */
+.servicos { border-top: 1px solid var(--linha); }
+.servico { display: grid; gap: 10px 30px; padding: 30px 0; border-bottom: 1px solid var(--linha); align-items: baseline; }
+@media (min-width: 900px) { .servico { grid-template-columns: 70px 1.1fr 1.4fr auto; } }
+.servico .n { font-family: var(--serif); font-size: 1.6rem; color: var(--latao); }
+.servico h3 { font-family: var(--serif); font-size: 2rem; line-height: 1.05; }
+.servico p { margin: 0; color: #4a564d; }
+.servico a { white-space: nowrap; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; justify-self: start; }
+
+/* projetos */
+.projetos { display: grid; gap: 22px; }
+@media (min-width: 900px) { .projetos { grid-template-columns: 1.35fr 1fr; } .projetos .grande { grid-row: span 2; } }
+.proj { display: flex; flex-direction: column; text-decoration: none; border-radius: 22px; overflow: hidden; background: var(--papel); border: 1px solid var(--linha); transition: transform .3s, box-shadow .3s; }
+.proj:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(17,26,20,.12); }
+.proj img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--linha); }
+.proj.grande img { aspect-ratio: 4 / 3; }
+.proj .corpo { padding: 24px 26px 26px; display: grid; gap: 8px; }
+.proj .tipo { font-size: .8rem; color: var(--latao); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.proj h3 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.05; }
+.proj p { margin: 0; color: #4a564d; font-size: .97rem; }
+.proj .ir { font-weight: 600; margin-top: 4px; }
+.mini-proj { display: grid; gap: 22px; margin-top: 22px; }
+@media (min-width: 700px) { .mini-proj { grid-template-columns: 1fr 1fr; } }
+
+.proj picture { display: block; flex: none; }
+.proj img { flex: none; height: auto; }
+@media (max-width: 700px) { .proj img, .proj.grande img { aspect-ratio: 4 / 5; object-position: top center; } }
+/* produtos */
+.produtos { display: grid; gap: 18px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .produtos { grid-template-columns: repeat(3, 1fr); } }
+.prod { text-decoration: none; }
+.prod img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: #e8e2d4; transition: transform .4s; }
+.prod:hover img { transform: scale(1.02); }
+.prod b { display: block; margin-top: 12px; font-weight: 600; font-size: .98rem; line-height: 1.3; }
+.prod span { color: var(--musgo); font-size: .93rem; }
+.brindes { display: grid; gap: 24px; align-items: center; margin-top: 50px; padding: 36px; border-radius: 24px; background: var(--papel); border: 1px solid var(--linha); }
+@media (min-width: 900px) { .brindes { grid-template-columns: 1fr auto; } }
+.brindes h3 { font-family: var(--serif); font-size: 2.2rem; line-height: 1.05; }
+.brindes p { margin: 8px 0 0; color: #4a564d; max-width: 640px; }
+
+/* quem faz */
+.quem { display: grid; gap: 50px; align-items: center; }
+@media (min-width: 900px) { .quem { grid-template-columns: 1fr 1fr; } }
+.quem img { border-radius: 24px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 30%; }
+.quem blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.12; }
+.quem cite { display: block; margin-top: 22px; font: 500 1rem var(--sans); font-style: normal; color: #b9c2b8; }
+.quem cite b { color: var(--creme); }
+.fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; padding-top: 30px; border-top: 1px solid #2b3a30; }
+.fatos b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1; color: var(--lima); }
+.fatos span { color: #b9c2b8; font-size: .9rem; }
+
+/* perguntas */
+.perguntas { max-width: 860px; }
+.perguntas details { border-bottom: 1px solid var(--linha); }
+.perguntas summary { list-style: none; cursor: pointer; padding: 24px 40px 24px 0; font-family: var(--serif); font-size: 1.6rem; line-height: 1.15; position: relative; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary::after { content: "+"; position: absolute; right: 4px; top: 20px; font-family: var(--sans); font-size: 1.6rem; color: var(--latao); transition: transform .3s; }
+.perguntas details[open] summary::after { transform: rotate(45deg); }
+.perguntas p { margin: 0 0 24px; color: #4a564d; max-width: 720px; }
+
+.final { text-align: center; padding: 130px 0; }
+.final h2 { font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 6rem); line-height: .96; max-width: 900px; margin: 0 auto 28px; }
+.final h2 em { color: var(--lima); }
+.final p { color: #b9c2b8; max-width: 560px; margin: 0 auto 34px; font-size: 1.08rem; }
+footer { background: var(--tinta); color: #8f9a90; font-size: .9rem; padding: 0 0 46px; }
+footer .c { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; border-top: 1px solid #2b3a30; padding-top: 30px; }
+footer a { color: #c9d0c7; }
+
+/* gaveta de pedido */
+.gaveta { position: fixed; inset: 0; z-index: 60; display: grid; justify-items: end; background: rgba(17,26,20,.45); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.gaveta.aberta { opacity: 1; pointer-events: auto; }
+.gaveta .folha { width: min(480px, 100%); height: 100%; overflow-y: auto; background: var(--creme); padding: 30px clamp(20px, 4vw, 36px) 40px; transform: translateX(30px); transition: transform .35s; }
+.gaveta.aberta .folha { transform: none; }
+.gaveta .fechar { float: right; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--linha); background: var(--papel); font-size: 1.3rem; cursor: pointer; }
+.gaveta h2 { clear: both; font-family: var(--serif); font-size: 2.3rem; line-height: 1.05; margin: 30px 0 6px; }
+.gaveta .resumo { color: var(--musgo); margin: 0 0 22px; }
+.gaveta label { display: block; font-size: .88rem; font-weight: 600; margin: 16px 0 6px; }
+.gaveta input, .gaveta textarea { width: 100%; font: 400 1rem var(--sans); padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--linha); background: var(--papel); color: var(--tinta); }
+.gaveta input:focus, .gaveta textarea:focus { outline: none; border-color: var(--tinta); }
+.gaveta textarea { min-height: 90px; resize: vertical; }
+.gaveta .opcao { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 16px; border-radius: 14px; background: var(--papel); border: 1px solid var(--linha); font-size: .93rem; cursor: pointer; }
+.gaveta .opcao input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--verde); }
+.gaveta .btn { width: 100%; margin-top: 22px; }
+.gaveta .erro { color: #a3361f; font-size: .92rem; min-height: 1.3em; margin: 10px 0 0; }
+.pix { text-align: center; }
+.pix .qr { width: 220px; margin: 18px auto; padding: 14px; background: #fff; border-radius: 18px; border: 1px solid var(--linha); }
+.pix .qr svg { width: 100%; height: auto; display: block; }
+.pix textarea { font: 400 .78rem ui-monospace, monospace; min-height: 84px; }
+.pix .cod { font-size: .9rem; color: var(--musgo); }
+.revela { opacity: 0; transform: translateY(22px); transition: opacity .8s, transform .8s; }
+.revela.ok { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .revela { opacity: 1; transform: none; } }
+</style>
+<style id="iv54-aviso-css">
+.iv54-aviso { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font-size: .92rem; line-height: 1.45; }
+.iv54-aviso b { display: block; margin-bottom: 2px; }
+.iv54-aviso--secao { margin-top: 18px; }
+</style>
+</head>
+<body>
+<header class="topo" id="topo">
+<div class="c">
+  <a class="marca" href="#"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 13.5h6.5L9 22.5l10-13h-6.5z" fill="#dff04f"/></svg></i>Imperial Volt</a>
+  <nav class="menu" aria-label="Seções"><a href="#ao-vivo">Ao vivo</a><a href="#loja">Contratar</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#produtos">Produtos</a><a href="#perguntas">Dúvidas</a></nav>
+  <a class="btn btn--tinta btn--peq" href="#loja">Contratar</a>
+</div>
+<nav class="cats" aria-label="Categorias">
+  <a class="chip" href="#presentes" data-cat="presentes"><span class="chip-nome">Presentes</span><small>a partir de R$ 25</small></a>
+  <a class="chip" href="https://loja.imperialvolt.com/loja/produto/pix-balcao/" data-cat="placa" target="_blank" rel="noopener"><span class="chip-nome">Placa Pix</span><small>R$ 65</small></a>
+  <a class="chip" href="#sites" data-cat="sites"><span class="chip-nome">Sites</span><small data-chip-preco="sites" data-prefix="a partir de ">a partir de R$ 6.900</small></a>
+  <a class="chip" href="#atendente" data-cat="atendente"><span class="chip-nome">Atendente 24h</span><small data-chip-preco="atendente" data-prefix="a partir de ">a partir de R$ 2.900</small></a>
+  <a class="chip" href="#agenda" data-cat="agenda"><span class="chip-nome">Agenda com Pix</span><small data-chip-preco="agenda" data-prefix="a partir de ">a partir de R$ 4.900</small></a>
+  <a class="chip" href="#checkin" data-cat="checkin"><span class="chip-nome">Check-in</span><small data-chip-preco="checkin" data-prefix="">R$ 12.900</small></a>
+  <a class="chip" href="#brindes" data-cat="brindes"><span class="chip-nome">Brindes</span></a>
+  <a class="chip" href="#automacoes" data-cat="automacoes"><span class="chip-nome">Automações</span></a>
+</nav>
+</header>
+
+<main>
+<section class="heroi"><div class="c">
+  <div>
+    <p class="olho">Feito em Petrópolis, RJ</p>
+    <h1>Sistemas que trabalham <em>enquanto você atende.</em></h1>
+    <p class="sub">Agenda que cobra o sinal no Pix, atendente que responde no WhatsApp de madrugada, check-in por aproximação e sites que fazem o cliente confiar antes de ligar. Teste aqui mesmo e contrate na hora.</p>
+    <div class="acoes"><a class="btn btn--tinta" href="#ao-vivo"><span class="seta">Ver funcionando </span></a><a class="btn btn--claro" href="#loja">Ver pacotes e preços</a></div>
+    <p class="entrada"><a href="#presentes">Presentes a partir de R$ 25</a><a href="https://loja.imperialvolt.com/loja/produto/pix-balcao/" target="_blank" rel="noopener">Placa Pix R$ 65</a><a href="#sites">Sites&nbsp;<span data-chip-preco="sites" data-prefix="a partir de ">a partir de R$ 6.900</span></a><a href="#atendente">Atendente&nbsp;<span data-chip-preco="atendente" data-prefix="a partir de ">a partir de R$ 2.900</span></a></p>
+    <div class="nota"><img src="/img/guilherme-quadrada.webp" alt="Guilherme Carvalho, fundador da Imperial Volt" width="46" height="46"><span>Você fala direto com quem constrói. <b>Guilherme Carvalho</b>, fundador.</span></div>
+  </div>
+  <div class="vitrine-fone">
+    <div class="selo-vivo"><b>No ar agora</b>Toque e reserve um horário</div>
+    <div class="fone"><div class="tela" data-src="https://agenda.imperialvolt.com/" data-w="390"><div class="capa"><div><button class="btn btn--lima btn--peq" type="button">Abrir a demonstração</button><small>Barbearia fictícia, sistema real</small></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="escuro sec" id="ao-vivo"><div class="c">
+  <div class="sec-titulo">
+    <div><p class="olho">Ao vivo</p><h2>Reserve no celular. <em>O dono vê na mesma hora.</em></h2></div>
+    <p>Do lado esquerdo, o painel do dono. Do lado direito, o celular do cliente. Faça uma reserva e acompanhe: o horário some para todo mundo, o Pix do sinal é gerado e a confirmação chega sozinha.</p>
+  </div>
+  <div class="palco">
+    <div>
+      <div class="note"><div class="tela" data-src="https://agenda.imperialvolt.com/painel.html" data-w="1440"><div class="capa"><div><button class="btn btn--lima btn--peq" type="button">Ligar o painel</button><small>Agenda por profissional, faturamento e avisos</small></div></div></div></div>
+      <div class="legenda"><span>Painel do dono, no computador</span><a href="https://agenda.imperialvolt.com/painel.html" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>
+    </div>
+    <div>
+      <div class="fone"><div class="tela" data-src="https://agenda.imperialvolt.com/" data-w="390"><div class="capa"><div><button class="btn btn--lima btn--peq" type="button">Ligar o celular</button><small>Site do cliente</small></div></div></div></div>
+      <div class="legenda"><span>Celular do cliente</span><a href="https://agenda.imperialvolt.com/" target="_blank" rel="noopener">Abrir ↗</a></div>
+    </div>
+  </div>
+  <div class="roteiro">
+    <div><b>1</b><span>O cliente escolhe serviço, profissional e horário, sem baixar aplicativo.</span></div>
+    <div><b>2</b><span>O horário fica segurado por 5 minutos enquanto ele paga o sinal no Pix.</span></div>
+    <div><b>3</b><span>Pagou, confirmou: lembrete no WhatsApp, agenda do celular e painel atualizado.</span></div>
+  </div>
+  <div class="atend">
+    <div><p class="olho">Ao vivo, no WhatsApp</p><h2 class="serif">Pergunte o preço. <em>Marque um horário.</em></h2><p>Este é o atendente da mesma barbearia. Escreva do seu jeito, com erro de digitação e tudo: ele entende, mostra os horários livres de verdade, cobra o sinal no Pix e a reserva aparece no painel do dono acima.</p><a class="btn btn--lima" href="https://agenda.imperialvolt.com/whatsapp" target="_blank" rel="noopener"><span class="seta">Abrir o atendente em tela cheia </span></a></div>
+    <div class="fone"><div class="tela" data-src="https://agenda.imperialvolt.com/whatsapp?embed=1" data-w="390"><div class="capa"><div><button class="btn btn--lima btn--peq" type="button">Abrir a conversa</button><small>Atendente 24h, demonstração</small></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="loja"><div class="c">
+  <div class="sec-titulo">
+    <div><p class="olho">Contratar</p><h2>Escolha o pacote. <em>A gente começa esta semana.</em></h2></div>
+    <p>Preços de implantação a partir do valor indicado, conforme o tamanho do negócio. A reserva de R$ 490 no Pix garante a sua vaga na agenda de implantação e é descontada do projeto.</p>
+  </div>
+  <div class="abas-loja" role="tablist" aria-label="Soluções">
+    <button role="tab" aria-selected="true" aria-controls="p-agenda" id="t-agenda">Agenda com Pix</button>
+    <button role="tab" aria-selected="false" aria-controls="p-atendente" id="t-atendente">Atendente 24h</button>
+    <button role="tab" aria-selected="false" aria-controls="p-site" id="t-site">Site de assinatura</button>
+    <button role="tab" aria-selected="false" aria-controls="p-checkin" id="t-checkin">Check-in por aproximação</button>
+  </div>
+
+  <div class="painel-loja" role="tabpanel" id="p-agenda" aria-labelledby="t-agenda">
+    <div class="vende"><h3>Agenda cheia, falta paga.</h3><p>Para barbearia, salão, clínica, estúdio e quadra. O cliente marca sozinho a qualquer hora e paga um sinal. Quem paga, aparece.</p><a href="#ao-vivo">Ver a agenda funcionando →</a></div>
+    <div class="pacote"><h3>Essencial</h3><div class="preco"><small>a partir de</small><strong>R$ 4.900</strong><span>+ R$ 290 por mês</span></div><ul><li>Página de reservas com a sua marca</li><li>Sinal no Pix e confirmação automática</li><li>Painel com a agenda de cada profissional</li><li>Até 3 profissionais</li></ul><button class="btn btn--claro" data-pacote="agenda-essencial">Contratar Essencial</button></div>
+    <div class="pacote forte"><span class="fita">Mais escolhido</span><h3>Profissional</h3><div class="preco"><small>a partir de</small><strong>R$ 9.800</strong><span>+ R$ 490 por mês</span></div><ul><li>Tudo do Essencial, sem limite de profissionais</li><li>Lembretes e confirmação no WhatsApp</li><li>Relatórios, faltas e bloqueios</li><li>Site completo da empresa junto</li></ul><button class="btn btn--tinta" data-pacote="agenda-profissional">Contratar Profissional</button></div>
+  </div>
+  <div class="painel-loja" role="tabpanel" id="p-atendente" aria-labelledby="t-atendente" hidden>
+    <div class="vende"><h3>Ninguém fica sem resposta.</h3><p>O atendente conhece seus preços, horários e regras. Responde na hora, agenda, manda o Pix e só chama você quando precisa.</p><a href="#ao-vivo">Ver o atendimento funcionando →</a></div>
+    <div class="pacote"><h3>Essencial</h3><div class="preco"><small>a partir de</small><strong>R$ 2.900</strong><span>+ R$ 490 por mês</span></div><ul><li>Respostas com as informações do seu negócio</li><li>Horário, endereço, preços e dúvidas frequentes</li><li>Passa para a equipe com o histórico</li><li>Relatório mensal das perguntas</li></ul><button class="btn btn--claro" data-pacote="atendente-essencial">Contratar Essencial</button></div>
+    <div class="pacote forte"><span class="fita">Mais escolhido</span><h3>Profissional</h3><div class="preco"><small>a partir de</small><strong>R$ 5.900</strong><span>+ R$ 990 por mês</span></div><ul><li>Tudo do Essencial</li><li>Agenda e cobra o sinal dentro da conversa</li><li>Recupera cliente que parou de responder</li><li>Integração com a sua agenda ou sistema</li></ul><button class="btn btn--tinta" data-pacote="atendente-profissional">Contratar Profissional</button></div>
+  </div>
+  <div class="painel-loja" role="tabpanel" id="p-site" aria-labelledby="t-site" hidden>
+    <div class="vende"><h3>O cliente decide antes de ligar.</h3><p>Site desenhado do zero para a sua marca, rápido no celular e encontrado no Google. Nada de modelo pronto.</p><a href="#projetos">Ver projetos →</a></div>
+    <div class="pacote"><h3>Uma página</h3><div class="preco"><small>a partir de</small><strong>R$ 6.900</strong><span>+ R$ 190 por mês</span></div><ul><li>Direção de arte e textos que vendem</li><li>Botão de WhatsApp e mapa</li><li>Google e redes sociais configurados</li><li>Hospedagem e domínio cuidados por nós</li></ul><button class="btn btn--claro" data-pacote="site-assinatura">Contratar Uma página</button></div>
+    <div class="pacote forte"><span class="fita">Mais completo</span><h3>Institucional</h3><div class="preco"><small>a partir de</small><strong>R$ 14.900</strong><span>+ R$ 290 por mês</span></div><ul><li>Várias páginas, galeria e blog</li><li>Reserva, orçamento ou loja integrados</li><li>Painel para você atualizar sozinho</li><li>Relatório mensal de visitas e contatos</li></ul><button class="btn btn--tinta" data-pacote="site-institucional">Contratar Institucional</button></div>
+  </div>
+  <div class="painel-loja" role="tabpanel" id="p-checkin" aria-labelledby="t-checkin" hidden>
+    <div class="vende"><h3>Encostou, entrou.</h3><p>Para pousada, academia, clínica e evento. O cliente aproxima o celular da etiqueta, preenche a ficha e recebe o acesso. A recepção acompanha tudo na tela.</p><a href="/checkin/" target="_blank" rel="noopener">Testar o check-in ↗</a></div>
+    <div class="pacote forte"><h3>Implantação completa</h3><div class="preco"><small>a partir de</small><strong>R$ 12.900</strong><span>+ R$ 590 por mês</span></div><ul><li>Etiquetas NFC e QR Code produzidas por nós</li><li>Ficha, termo e documento antes da chegada</li><li>Painel da recepção em tempo real</li><li>Boas-vindas automáticas no celular</li></ul><button class="btn btn--tinta" data-pacote="checkin-nfc">Contratar check-in</button></div>
+    <div class="pacote"><h3>Sob medida</h3><div class="preco"><small>projeto</small><strong>Conversa</strong><span>integração com o seu sistema</span></div><ul><li>Integração com o sistema da pousada ou academia</li><li>Controle de acesso e catraca</li><li>Aplicativo próprio da sua marca</li></ul><button class="btn btn--claro" data-pacote="sob-medida">Falar sobre o projeto</button></div>
+  </div>
+  <div class="garantias"><span>Contrato por escrito</span><span>Domínio e dados no nome da sua empresa</span><span>Você aprova antes de ir ao ar</span><span>Suporte direto, sem central de atendimento</span></div>
+</div></section>
+
+<section class="sec" id="servicos" style="padding-top:20px"><div class="c">
+  <div class="sec-titulo"><div><p class="olho">Também fazemos</p><h2>O que mais dá para <em>tirar da sua mão.</em></h2></div><p>Projetos sob medida, orçados depois de uma conversa de meia hora.</p></div>
+  <div class="servicos">
+    <div class="servico revela"><span class="n">01</span><h3>Aplicativos para a equipe</h3><p>App de celular que funciona sem internet, tira foto, colhe assinatura e conversa com o computador do escritório.</p><a href="https://wa.me/5524992144995?text=Quero%20falar%20sobre%20um%20aplicativo" target="_blank" rel="noopener">Conversar</a></div>
+    <div class="servico revela"><span class="n">02</span><h3>Publicações no automático</h3><p>Posts e stories com a cara da sua marca, preparados e agendados todos os dias. Você só aprova.</p><a href="https://wa.me/5524992144995?text=Quero%20automatizar%20minhas%20publica%C3%A7%C3%B5es" target="_blank" rel="noopener">Conversar</a></div>
+    <div class="servico revela"><span class="n">03</span><h3>Rotinas do escritório</h3><p>Relatórios, conciliações, cadastros e notas que hoje alguém faz à mão, rodando sozinhos todo dia.</p><a href="https://wa.me/5524992144995?text=Quero%20automatizar%20rotinas%20do%20escrit%C3%B3rio" target="_blank" rel="noopener">Conversar</a></div>
+    <div class="servico revela"><span class="n">04</span><h3>Loja virtual própria</h3><p>Venda sem pagar comissão a marketplace: catálogo, carrinho e Pix direto na sua conta.</p><a href="https://loja.imperialvolt.com/loja/" target="_blank" rel="noopener">Ver a nossa</a></div>
+    <div class="servico revela"><span class="n">05</span><h3>Pagamentos ligados ao sistema</h3><p>Pix com baixa automática, link de pagamento e cobrança recorrente conectados ao que você já usa.</p><a href="https://wa.me/5524992144995?text=Quero%20integrar%20pagamentos" target="_blank" rel="noopener">Conversar</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="projetos" style="background:var(--papel);border-block:1px solid var(--linha)"><div class="c">
+  <div class="sec-titulo"><div><p class="olho">Projetos</p><h2>Feitos para <em>quem exige.</em></h2></div><p>Alguns trabalhos e demonstrações no ar. Abra no celular: é onde o seu cliente vai ver.</p></div>
+  <div class="projetos">
+    <a class="proj grande revela" href="/checkin/" target="_blank" rel="noopener"><picture><source media="(max-width: 700px)" srcset="/img/checkin-cel.webp" width="640" height="1280"><img src="/img/checkin.webp" alt="Painel da recepção com as chegadas do dia" width="960" height="600" loading="lazy"></picture><div class="corpo"><span class="tipo">Hotelaria, demonstração</span><h3>Check-in por aproximação</h3><p>O hóspede encosta o celular na etiqueta da recepção, assina a ficha e recebe quarto e senha do Wi-Fi. A recepção acompanha cada chegada.</p><span class="ir seta">Testar agora </span></div></a>
+    <a class="proj revela" href="https://tramonto.imperialvolt.com/" target="_blank" rel="noopener"><picture><source media="(max-width: 700px)" srcset="/img/tramonto-cel.webp" width="640" height="1280"><img src="/img/tramonto.webp" alt="Site de pousada na serra de Itaipava" width="960" height="600" loading="lazy"></picture><div class="corpo"><span class="tipo">Hotelaria, proposta</span><h3>Pousada na serra</h3><p>Site editorial com busca de disponibilidade, suítes e eventos.</p></div></a>
+    <a class="proj revela" href="https://itaipava.transferexecutivo.workers.dev/" target="_blank" rel="noopener"><picture><source media="(max-width: 700px)" srcset="/img/transfer-cel.webp" width="640" height="1280"><img src="/img/transfer.webp" alt="Site do Transfer Executivo Itaipava" width="960" height="600" loading="lazy"></picture><div class="corpo"><span class="tipo">Cliente em Itaipava</span><h3>Transfer Executivo</h3><p>Institucional premium com pedido de viagem direto no WhatsApp.</p></div></a>
+  </div>
+  <div class="mini-proj">
+    <a class="proj revela" href="https://loja.imperialvolt.com/loja/" target="_blank" rel="noopener"><picture><source media="(max-width: 700px)" srcset="/img/loja-cel.webp" width="640" height="1280"><img src="/img/loja.webp" alt="Loja Imperial Volt" width="960" height="600" loading="lazy"></picture><div class="corpo"><span class="tipo">E-commerce</span><h3>Loja com Pix direto</h3><p>Carrinho, Pix gerado no servidor e pedido completo no WhatsApp.</p></div></a>
+    <a class="proj revela" href="https://loja.imperialvolt.com/loja/monte-sua-placa/" target="_blank" rel="noopener"><picture><source media="(max-width: 700px)" srcset="/img/placa-cel.webp" width="640" height="1280"><img src="/img/placa.webp" alt="Configurador de plaquinha Pix" width="960" height="600" loading="lazy"></picture><div class="corpo"><span class="tipo">Configurador</span><h3>Monte sua plaquinha</h3><p>O cliente monta a peça vendo a prévia e o pedido chega pronto para produzir.</p></div></a>
+  </div>
+</div></section>
+
+<section class="sec" id="produtos"><div class="c">
+  <div class="sec-titulo"><div><p class="olho">Produtos</p><h2>Também fazemos <em>o que se pega na mão.</em></h2></div><p>Peças impressas em 3D aqui em Petrópolis, com QR Code e NFC: presentes que abrem uma mensagem no celular e placas de Pix para o balcão.</p></div>
+  <div class="produtos">
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/janela-de-natal/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/janela-de-natal-1-mini.webp" alt="Janela de Natal vermelha" loading="lazy"><b>Janela de Natal</b><span>R$ 25,00</span></a>
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/floco-de-neve-presente/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/floco-de-neve-presente-1-mini.webp" alt="Floco de neve com presente virtual" loading="lazy"><b>Floco de Neve com Presente Virtual</b><span>R$ 49,90</span></a>
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/medalhao-2027-presente/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/medalhao-2027-presente-1-mini.webp" alt="Medalhão 2027 perolado" loading="lazy"><b>Medalhão 2027 com Presente Virtual</b><span>R$ 49,90</span></a>
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/bolo-aniversario-presente/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/bolo-aniversario-presente-1-mini.webp" alt="Bolo de aniversário com presente virtual" loading="lazy"><b>Bolo de Aniversário com Presente Virtual</b><span>R$ 49,90</span></a>
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/pix-balcao/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/pix-balcao-1-mini.webp" alt="Placa Pix magnética no balcão" loading="lazy"><b>Placa Pix magnética para balcão</b><span>R$ 65,00</span></a>
+    <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/dragao-hacker-ima/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/dragao-hacker-ima-1-mini.webp" alt="Dragão Hacker magnético" loading="lazy"><b>Dragão Hacker magnético</b><span>Ver na loja</span></a>
+  </div>
+  <p class="iv54-aviso iv54-aviso--secao" id="iv54AvisoPresentes"><b>Presentes com presente virtual</b>A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.</p>
+  <div class="brindes revela"><div><h3>Brindes com a sua marca.</h3><p>Chaveiros com NFC que abrem o seu Instagram, plaquinhas de mesa para restaurante, placas de Pix e peças em lote. Mandamos a primeira peça para você aprovar antes de produzir.</p></div><a class="btn btn--tinta" href="https://wa.me/5524992144995?text=Quero%20brindes%20personalizados%20com%20a%20minha%20marca" target="_blank" rel="noopener">Pedir orçamento de lote</a></div>
+</div></section>
+
+<section class="escuro sec"><div class="c quem">
+  <img src="/img/guilherme.webp" alt="Guilherme Carvalho, fundador da Imperial Volt" width="1280" height="720" loading="lazy">
+  <div>
+    <p class="olho">Quem está por trás</p>
+    <blockquote>“A gente não entrega slide. Mostra o sistema rodando com a cara do seu negócio e só depois fala de contrato.”</blockquote>
+    <cite><b>Guilherme Carvalho</b>, fundador da Imperial Volt</cite>
+    <div class="fatos"><div><b>24 h</b><span>para responder um pedido</span></div><div><b>100%</b><span>do código e dos dados no seu nome</span></div><div><b>RJ</b><span>Petrópolis e Itaipava, atendimento no Brasil todo</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="perguntas"><div class="c">
+  <div class="sec-titulo"><div><p class="olho">Dúvidas</p><h2>Antes de <em>contratar.</em></h2></div></div>
+  <div class="perguntas">
+    <details><summary>Para que serve a reserva de R$ 490?</summary><p>Ela garante a sua vaga na agenda de implantação. O valor é descontado integralmente do projeto. Se depois da primeira conversa a gente concluir que não é o caso, devolvemos.</p></details>
+    <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Agenda e atendente ficam no ar entre 7 e 15 dias. Sites de uma página, cerca de 10 dias. Projetos sob medida têm cronograma por escrito.</p></details>
+    <details><summary>Preciso trocar o sistema que já uso?</summary><p>Na maioria dos casos, não. Ligamos o que fazemos ao que você já usa: WhatsApp, planilha, sistema de gestão ou banco.</p></details>
+    <details><summary>O que a mensalidade cobre?</summary><p>Hospedagem, manutenção, ajustes do dia a dia, segurança e suporte direto pelo WhatsApp. Sem fidelidade longa.</p></details>
+    <details><summary>Atendem fora de Petrópolis?</summary><p>Sim. A implantação é feita a distância, com reuniões por vídeo. Na região serrana, atendemos também presencialmente.</p></details>
+  </div>
+</div></section>
+
+<section class="escuro final"><div class="c">
+  <h2>Qual parte do seu negócio <em>deveria andar sozinha?</em></h2>
+  <p>Conte em duas linhas. Em até 24 horas você recebe uma proposta e, quando faz sentido, um protótipo para testar.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a class="btn btn--lima" href="#loja">Ver pacotes</a><a class="btn btn--claro" style="color:var(--creme);box-shadow:inset 0 0 0 1.5px #5c6b60" href="https://wa.me/5524992144995?text=Ol%C3%A1%2C%20vim%20pela%20vitrine%20da%20Imperial%20Volt" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="c"><span>Imperial Volt, CNPJ 60.179.279/0001-44, Petrópolis, RJ</span><span><a href="https://imperialvolt.com/index.html">imperialvolt.com</a>, contato.imperialvolt@gmail.com</span></div></footer>
+
+<div class="gaveta" id="gaveta" aria-hidden="true">
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="gTitulo">
+    <button class="fechar" type="button" aria-label="Fechar">×</button>
+    <div id="gForm">
+      <h2 id="gTitulo">Contratar</h2>
+      <p class="resumo" id="gResumo"></p>
+      <form id="pedido" novalidate>
+        <label for="fNome">Seu nome</label><input id="fNome" name="nome" autocomplete="name" required>
+        <label for="fEmpresa">Empresa</label><input id="fEmpresa" name="empresa" autocomplete="organization">
+        <label for="fFone">WhatsApp com DDD</label><input id="fFone" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(24) 99999-9999" required>
+        <label for="fCidade">Cidade</label><input id="fCidade" name="cidade" autocomplete="address-level2">
+        <label for="fObs">Conte rapidamente o que precisa</label><textarea id="fObs" name="obs" placeholder="Ex.: barbearia com 4 profissionais, quero acabar com as faltas"></textarea>
+        <label class="opcao" id="gOpSinal"><input type="checkbox" id="fSinal" checked><span><b>Reservar a implantação agora com R$ 490 no Pix.</b> Valor descontado do projeto. Sem a reserva, a gente só conversa primeiro.</span></label>
+        <p class="iv54-aviso" id="gAvisoDominio" role="note"></p>
+        <p class="erro" id="gErro" role="alert"></p>
+        <button class="btn btn--tinta" type="submit" id="gEnviar">Continuar</button>
+      </form>
+    </div>
+    <div id="gPix" class="pix" hidden></div>
+  </div>
+</div>
+
+<script src="/qrcode.js" defer></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  addEventListener('scroll', () => $('#topo').classList.toggle('rolou', scrollY > 10), { passive: true });
+
+  // telas ao vivo
+  const ajustar = t => { const f = $('iframe', t); if (!f || !t.clientWidth) return; const k = t.clientWidth / +t.dataset.w; f.style.width = t.dataset.w + 'px'; f.style.height = Math.ceil(t.clientHeight / k) + 'px'; f.style.transform = `scale(${k})`; };
+  const ligar = t => { if ($('iframe', t)) return; const f = document.createElement('iframe'); f.src = t.dataset.src; f.title = t.closest('.note') ? 'Painel do dono ao vivo' : 'Site do cliente ao vivo'; t.appendChild(f); ajustar(t); f.addEventListener('load', () => $('.capa', t).classList.add('sai')); };
+  $$('.tela[data-src]').forEach(t => { $('.capa button', t).addEventListener('click', () => ligar(t)); new ResizeObserver(() => ajustar(t)).observe(t); });
+  const heroTela = $('.heroi .tela'); setTimeout(() => ligar(heroTela), 900);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('#ao-vivo .tela').forEach(ligar); io.disconnect(); } }), { rootMargin: '300px' });
+  io.observe($('#ao-vivo'));
+
+  // abas da loja e barra de categorias
+  const abas = $$('.abas-loja [role=tab]');
+  const CATS = {
+    presentes: { sel: '#produtos' },
+    sites: { sel: '#loja', aba: 't-site' },
+    atendente: { sel: '#loja', aba: 't-atendente' },
+    agenda: { sel: '#loja', aba: 't-agenda' },
+    checkin: { sel: '#loja', aba: 't-checkin' },
+    brindes: { sel: '.brindes' },
+    automacoes: { sel: '#servicos' }
+  };
+  const catPeloAba = { 't-agenda': 'agenda', 't-atendente': 'atendente', 't-site': 'sites', 't-checkin': 'checkin' };
+  let catAtiva = null, catTrava = false, catTicket = 0;
+  const syncTopo = () => { const h = $('#topo').offsetHeight; if (h) document.documentElement.style.setProperty('--topo-alto', h + 'px'); };
+  syncTopo();
+  new ResizeObserver(syncTopo).observe($('#topo'));
+  const destacar = id => {
+    catAtiva = id || null;
+    $$('.cats .chip').forEach(c => {
+      const on = !!id && c.dataset.cat === id;
+      c.classList.toggle('ativa', on);
+      if (on) c.setAttribute('aria-current', 'location'); else c.removeAttribute('aria-current');
+    });
+    const chip = id && $(`.cats .chip[data-cat="${id}"]`), rail = $('.cats');
+    if (!chip || !rail) return;
+    const margem = 12, esq = chip.offsetLeft, dir = esq + chip.offsetWidth, visE = rail.scrollLeft, visD = visE + rail.clientWidth;
+    if (esq >= visE + margem && dir <= visD - margem) return;
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollTo({ left: Math.max(0, esq - (rail.clientWidth - chip.offsetWidth) / 2), behavior: reduz ? 'auto' : 'smooth' });
+  };
+  const marcarCats = () => {
+    if (catTrava) return;
+    const linha = ($('#topo').offsetHeight || 120) + 8;
+    let atual = null;
+    [{ id: 'loja', el: $('#loja') }, { id: 'automacoes', el: $('#servicos') }, { id: 'presentes', el: $('#produtos') }, { id: 'brindes', el: $('.brindes') }].forEach(it => {
+      if (!it.el) return;
+      const r = it.el.getBoundingClientRect();
+      if (r.top <= linha && r.bottom > linha) atual = it.id;
+    });
+    if (atual === 'loja') { const tab = abas.find(b => b.getAttribute('aria-selected') === 'true'); atual = tab ? catPeloAba[tab.id] : null; }
+    if (atual === catAtiva) return;
+    destacar(atual);
+  };
+  const irCat = (id, suave) => {
+    const c = CATS[id]; if (!c) return;
+    const ticket = ++catTicket;
+    catTrava = true;
+    if (c.aba) { const b = document.getElementById(c.aba); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); }
+    const el = document.querySelector(c.sel); if (!el) { if (ticket === catTicket) catTrava = false; return; }
+    syncTopo();
+    destacar(id);
+    const root = document.documentElement, prev = root.style.scrollBehavior;
+    if (!suave) root.style.scrollBehavior = 'auto';
+    el.scrollIntoView({ block: 'start', behavior: suave ? 'smooth' : 'auto' });
+    if (!suave) root.style.scrollBehavior = prev;
+    const solta = () => { if (ticket !== catTicket || !catTrava) return; catTrava = false; marcarCats(); };
+    if ('onscrollend' in window) addEventListener('scrollend', solta, { once: true });
+    setTimeout(solta, suave ? 1100 : 80);
+  };
+  const hashCat = () => { const id = decodeURIComponent(location.hash.replace(/^#/, '')).split(/[?&]/)[0].toLowerCase(); return CATS[id] ? id : ''; };
+  const suaveOk = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  abas.forEach(a => a.addEventListener('click', () => { abas.forEach(b => { const on = b === a; b.setAttribute('aria-selected', on); $('#' + b.getAttribute('aria-controls')).hidden = !on; }); if (!catTrava) marcarCats(); }));
+  addEventListener('hashchange', () => { const id = hashCat(); if (id) irCat(id, suaveOk()); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    let id = ''; try { id = decodeURIComponent(a.getAttribute('href').slice(1)).split(/[?&]/)[0].toLowerCase(); } catch (_) { return; }
+    if (!CATS[id]) return;
+    e.preventDefault();
+    if (location.hash.toLowerCase() !== '#' + id) history.pushState(null, '', '#' + id);
+    irCat(id, suaveOk());
+  });
+
+  // menu ativo
+  const links = $$('.menu a'), secs = links.map(a => $(a.getAttribute('href')));
+  addEventListener('scroll', () => { const linha = ($('#topo').offsetHeight || 120) + 16; let i = -1; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < linha) i = k; }); links.forEach((a, k) => a.classList.toggle('ativa', k === i)); marcarCats(); }, { passive: true });
+
+  // revelar
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ok'); rv.unobserve(e.target); } }), { threshold: .06 });
+  $$('.revela').forEach(el => rv.observe(el));
+
+  // pedido
+  const g = $('#gaveta'); let pacote = null, pacotes = {}, sinal = 490;
+  const GRUPOS = { atendente: ['atendente-essencial', 'atendente-profissional'], agenda: ['agenda-essencial', 'agenda-profissional'], sites: ['site-assinatura', 'site-institucional'], checkin: ['checkin-nfc'] };
+  const entradaDe = reais => { const n = Number(reais); if (!Number.isFinite(n) || n <= 0) return ''; const cheio = Math.abs(n - Math.round(n)) < 0.001; return 'R$ ' + (cheio ? Math.round(n).toLocaleString('pt-BR') : n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
+  const aplicarPrecos = mapa => { Object.entries(GRUPOS).forEach(([cat, ids]) => { const vals = ids.map(id => mapa[id] && mapa[id].aPartir).filter(v => typeof v === 'number' && v > 0); if (!vals.length) return; const txt = entradaDe(Math.min(...vals)); if (!txt) return; $$(`[data-chip-preco="${cat}"]`).forEach(el => { el.textContent = (el.getAttribute('data-prefix') || '') + txt; }); }); };
+  fetch('/api/pacotes').then(r => r.json()).then(d => { pacotes = d.pacotes; sinal = d.sinal; if (pacotes) aplicarPrecos(pacotes); }).catch(() => {});
+  requestAnimationFrame(() => { const id = hashCat(); if (id) irCat(id, false); else marcarCats(); });
+  addEventListener('load', () => { const id = hashCat(); if (id) setTimeout(() => irCat(id, false), 50); });
+  const abrir = id => {
+    pacote = id; const p = pacotes[id] || {}; const nome = p.nome || $(`[data-pacote="${id}"]`).closest('.pacote').querySelector('h3').textContent;
+    $('#gTitulo').textContent = nome;
+    $('#gResumo').textContent = p.aPartir ? `Implantação a partir de R$ ${p.aPartir.toLocaleString('pt-BR')}${p.mensal ? ` + R$ ${p.mensal} por mês` : ''}. Resposta em até 24 horas.` : 'Projeto sob medida. Resposta em até 24 horas.';
+    $('#gOpSinal').hidden = !p.aPartir && id === 'sob-medida'; $('#fSinal').checked = id !== 'sob-medida';
+    $('#gForm').hidden = false; $('#gPix').hidden = true; $('#gErro').textContent = '';
+    g.classList.add('aberta'); g.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#fNome').focus(), 250);
+  };
+  window.IVabrirPedido = abrir;
+  const fechar = () => { g.classList.remove('aberta'); g.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+  $$('[data-pacote]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.pacote)));
+  $('.fechar', g).addEventListener('click', fechar);
+  g.addEventListener('click', e => { if (e.target === g) fechar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && g.classList.contains('aberta')) fechar(); });
+  $('#pedido').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target, bt = $('#gEnviar'); $('#gErro').textContent = '';
+    const dados = { pacote, nome: f.nome.value, empresa: f.empresa.value, whatsapp: f.whatsapp.value, cidade: f.cidade.value, obs: f.obs.value, sinal: $('#fSinal').checked && pacote !== 'sob-medida' };
+    if (dados.nome.trim().length < 2) return $('#gErro').textContent = 'Informe seu nome.';
+    if (dados.whatsapp.replace(/\D/g, '').length < 10) return $('#gErro').textContent = 'Informe um WhatsApp com DDD.';
+    bt.disabled = true; bt.textContent = 'Gerando o pedido…';
+    try {
+      const r = await fetch('/api/pedido', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dados) });
+      const d = await r.json(); if (!r.ok) throw Error(d.erro || 'Não foi possível gerar o pedido.');
+      const area = $('#gPix');
+      if (d.pix) {
+        let qr = ''; try { const q = qrcode(0, 'M'); q.addData(d.pix); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (_) {}
+        area.innerHTML = `<h2>Pedido ${esc(d.codigo)}</h2><p class="resumo">${esc(d.pacote)}. Pague a reserva de R$ ${sinal},00 no Pix e envie o comprovante no WhatsApp. Em seguida confirmamos o pedido e iniciamos a implantação.</p><div class="qr">${qr}</div><label for="pixCC">Pix copia e cola</label><textarea id="pixCC" readonly>${esc(d.pix)}</textarea><button class="btn btn--claro" type="button" id="copiar">Copiar código Pix</button><a class="btn btn--tinta" href="${esc(d.whatsapp)}" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a><p class="cod">Recebedor: Imperial Volt, CNPJ 60.179.279/0001-44</p>`;
+        $('#copiar', area).addEventListener('click', async ev => { try { await navigator.clipboard.writeText(d.pix); } catch (_) { $('#pixCC').select(); document.execCommand('copy'); } ev.target.textContent = 'Código copiado'; });
+      } else {
+        area.innerHTML = `<h2>Pedido ${esc(d.codigo)}</h2><p class="resumo">${esc(d.pacote)}. Toque abaixo para mandar o pedido no nosso WhatsApp. Respondemos em até 24 horas.</p><a class="btn btn--tinta" href="${esc(d.whatsapp)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>`;
+      }
+      $('#gForm').hidden = true; area.hidden = false; $('.folha', g).scrollTop = 0;
+    } catch (err) { $('#gErro').textContent = err.message; }
+    finally { bt.disabled = false; bt.textContent = 'Continuar'; }
+  });
+})();
+</script>
+<link rel="stylesheet" href="/consultor.css">
+<script src="/consultor.js" defer></script>
+<script id="iv54-aviso-js">
+(() => {
+  const SITE = 'Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.';
+  const GERAL = 'Se o projeto tiver página ou sistema publicado, o endereço e as condições de domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.';
+  const TEXTOS = { 'site-assinatura': SITE, 'site-institucional': SITE, 'sob-medida': SITE };
+  const alvo = document.getElementById('gAvisoDominio');
+  const orig = window.IVabrirPedido;
+  if (typeof orig === 'function') {
+    window.IVabrirPedido = function (id) { alvo.textContent = TEXTOS[id] || GERAL; return orig.apply(this, arguments); };
+    document.querySelectorAll('[data-pacote]').forEach(b => b.addEventListener('click', () => { alvo.textContent = TEXTOS[b.dataset.pacote] || GERAL; }));
+  }
+  const fetchOrig = window.fetch;
+  window.fetch = function (u, o) {
+    const url = String(u);
+    if (url.includes('/api/pedido')) return Promise.resolve(new Response(JSON.stringify({ erro: 'Prévia: o envio de pedidos está desativado nesta cópia.' }), { status: 503, headers: { 'content-type': 'application/json' } }));
+    if (url.includes('/api/pacotes')) return fetchOrig.call(this, '/api/pacotes.json');
+    return fetchOrig.apply(this, arguments);
+  };
+  if (new URLSearchParams(location.search).get('ver') === 'presentes') addEventListener('load', () => setTimeout(() => { const el = document.getElementById('iv54AvisoPresentes'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 380, behavior: 'instant' }); }, 800));
+  const q = new URLSearchParams(location.search).get('previa');
+  if (q) addEventListener('load', () => setTimeout(() => {
+    const b = document.querySelector('[data-pacote="' + q + '"]');
+    if (!b) return;
+    const painel = b.closest('[role=tabpanel]');
+    if (painel && painel.hidden) { const tab = document.getElementById(painel.getAttribute('aria-labelledby')); if (tab) tab.click(); }
+    b.click();
+    setTimeout(() => { const f = document.querySelector('#gaveta .folha'); const a = document.getElementById('gAvisoDominio'); if (f && a) f.scrollTop = a.offsetTop - 120; }, 300);
+  }, 500));
+})();
+</script>
+</body>
+</html>

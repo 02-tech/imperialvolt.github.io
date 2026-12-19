@@ -1,0 +1,66 @@
+--- copia-original/index.html	2026-12-19 20:31:32.111092715 -0300
++++ copia-previa/index.html	2026-12-19 20:33:19.980295698 -0300
+@@ -236,6 +236,11 @@
+ .revela.ok { opacity: 1; transform: none; }
+ @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .revela { opacity: 1; transform: none; } }
+ </style>
++<style id="iv54-aviso-css">
++.iv54-aviso { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font-size: .92rem; line-height: 1.45; }
++.iv54-aviso b { display: block; margin-bottom: 2px; }
++.iv54-aviso--secao { margin-top: 18px; }
++</style>
+ </head>
+ <body>
+ <header class="topo" id="topo">
+@@ -367,6 +372,7 @@
+     <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/pix-balcao/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/pix-balcao-1-mini.webp" alt="Placa Pix magnética no balcão" loading="lazy"><b>Placa Pix magnética para balcão</b><span>R$ 65,00</span></a>
+     <a class="prod revela" href="https://loja.imperialvolt.com/loja/produto/dragao-hacker-ima/" target="_blank" rel="noopener"><img src="https://loja.imperialvolt.com/assets/loja/dragao-hacker-ima-1-mini.webp" alt="Dragão Hacker magnético" loading="lazy"><b>Dragão Hacker magnético</b><span>Ver na loja</span></a>
+   </div>
++  <p class="iv54-aviso iv54-aviso--secao" id="iv54AvisoPresentes"><b>Presentes com presente virtual</b>A página do presente fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.</p>
+   <div class="brindes revela"><div><h3>Brindes com a sua marca.</h3><p>Chaveiros com NFC que abrem o seu Instagram, plaquinhas de mesa para restaurante, placas de Pix e peças em lote. Mandamos a primeira peça para você aprovar antes de produzir.</p></div><a class="btn btn--tinta" href="https://wa.me/5524992144995?text=Quero%20brindes%20personalizados%20com%20a%20minha%20marca" target="_blank" rel="noopener">Pedir orçamento de lote</a></div>
+ </div></section>
+ 
+@@ -412,6 +418,7 @@
+         <label for="fCidade">Cidade</label><input id="fCidade" name="cidade" autocomplete="address-level2">
+         <label for="fObs">Conte rapidamente o que precisa</label><textarea id="fObs" name="obs" placeholder="Ex.: barbearia com 4 profissionais, quero acabar com as faltas"></textarea>
+         <label class="opcao" id="gOpSinal"><input type="checkbox" id="fSinal" checked><span><b>Reservar a implantação agora com R$ 490 no Pix.</b> Valor descontado do projeto. Sem a reserva, a gente só conversa primeiro.</span></label>
++        <p class="iv54-aviso" id="gAvisoDominio" role="note"></p>
+         <p class="erro" id="gErro" role="alert"></p>
+         <button class="btn btn--tinta" type="submit" id="gEnviar">Continuar</button>
+       </form>
+@@ -562,5 +569,35 @@
+ </script>
+ <link rel="stylesheet" href="/consultor.css">
+ <script src="/consultor.js" defer></script>
++<script id="iv54-aviso-js">
++(() => {
++  const SITE = 'Domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.';
++  const GERAL = 'Se o projeto tiver página ou sistema publicado, o endereço e as condições de domínio, hospedagem e manutenção seguem o que estiver na proposta. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.';
++  const TEXTOS = { 'site-assinatura': SITE, 'site-institucional': SITE, 'sob-medida': SITE };
++  const alvo = document.getElementById('gAvisoDominio');
++  const orig = window.IVabrirPedido;
++  if (typeof orig === 'function') {
++    window.IVabrirPedido = function (id) { alvo.textContent = TEXTOS[id] || GERAL; return orig.apply(this, arguments); };
++    document.querySelectorAll('[data-pacote]').forEach(b => b.addEventListener('click', () => { alvo.textContent = TEXTOS[b.dataset.pacote] || GERAL; }));
++  }
++  const fetchOrig = window.fetch;
++  window.fetch = function (u, o) {
++    const url = String(u);
++    if (url.includes('/api/pedido')) return Promise.resolve(new Response(JSON.stringify({ erro: 'Prévia: o envio de pedidos está desativado nesta cópia.' }), { status: 503, headers: { 'content-type': 'application/json' } }));
++    if (url.includes('/api/pacotes')) return fetchOrig.call(this, '/api/pacotes.json');
++    return fetchOrig.apply(this, arguments);
++  };
++  if (new URLSearchParams(location.search).get('ver') === 'presentes') addEventListener('load', () => setTimeout(() => { const el = document.getElementById('iv54AvisoPresentes'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 380, behavior: 'instant' }); }, 800));
++  const q = new URLSearchParams(location.search).get('previa');
++  if (q) addEventListener('load', () => setTimeout(() => {
++    const b = document.querySelector('[data-pacote="' + q + '"]');
++    if (!b) return;
++    const painel = b.closest('[role=tabpanel]');
++    if (painel && painel.hidden) { const tab = document.getElementById(painel.getAttribute('aria-labelledby')); if (tab) tab.click(); }
++    b.click();
++    setTimeout(() => { const f = document.querySelector('#gaveta .folha'); const a = document.getElementById('gAvisoDominio'); if (f && a) f.scrollTop = a.offsetTop - 120; }, 300);
++  }, 500));
++})();
++</script>
+ </body>
+ </html>
