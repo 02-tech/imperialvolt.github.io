@@ -4,10 +4,36 @@
 @media(max-width:900px){nav{display:none}.actions{gap:12px}.actions a{font-size:14px}.copy{width:62%}.card .row{padding:10px 13px}.body{padding:12px}.trust a{font-size:13px}}
 @media(max-width:700px){header{height:76px}.brand{width:115px}.bag{font-size:14px;padding:9px 13px}#hero{align-items:flex-start;min-height:0;border-radius:22px;padding-bottom:58%}#hero img{width:100%;height:48%;bottom:0;object-position:center}#hero:before{background:linear-gradient(#0b36b8 51%,transparent 65%)}.copy{padding:26px 20px 18px;width:100%}h1{font-size:clamp(35px,10.4vw,47px);margin:14px 0}.copy p{font-size:15px;margin-bottom:17px}.eyebrow{font-size:10px}.actions{gap:16px;flex-wrap:wrap}.actions .btn{padding:12px 15px}.heroCaption{right:12px;bottom:6px}.trust{gap:4px;padding:16px 0}.trust a{font-size:12px;text-align:center;flex-direction:column;gap:4px}.trust svg{width:21px}.head{align-items:stretch;flex-direction:column;margin:24px 0 12px;gap:14px}h2{font-size:27px}.head input{font-size:16px}#tabs{gap:5px;margin-bottom:15px}#tabs button{font-size:13px;padding:9px 10px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body b{font-size:16px}.body small{font-size:10px}.card{border-radius:16px}.card .row{font-size:13px;gap:3px;padding:4px 10px 12px}.plus{width:33px;height:33px}.split{grid-template-columns:1fr;gap:14px;margin-top:14px}.panel{padding:24px}.panel h2{font-size:25px}.note{font-size:13px}.order.row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 24/12: direção do titular — fácil, letra grande, preço visível, cores da E-Cell, animação leve */
+body{font-size:18px}button,a{font-size:17px}button,.btn{min-height:52px;padding:14px 22px}
+.yellow{background:#ffda24;color:#10131b;border:2px solid #10131b}
+.aviso{background:#10131b;color:#ffda24;text-align:center;font-weight:bold;font-size:15px;padding:10px 14px;line-height:1.35}
+.aviso b{color:#fff}
+.price{display:block;font-size:22px;font-weight:900;color:#c71c34;letter-spacing:-.3px;line-height:1.1}
+.price small{display:block;font-size:12px;color:#475577;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.card .row{flex-direction:column;align-items:stretch;gap:12px;padding:6px 20px 20px}
+.buy{width:100%;background:#1544c6;color:#fff;font-size:18px;border-radius:16px}
+.buy.ok{background:#14833b}
+.zap{background:#1fa855;color:#fff;font-size:18px}
+.card{border:2px solid #e6e9f1;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #10247a22;border-color:#ffda24}
+.brand .raios{animation:sol 2.6s ease-in-out infinite}
+@keyframes sol{50%{stroke:#f2b705;filter:drop-shadow(0 0 5px #ffd21f)}}
+.ent{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}.ent.vis{opacity:1;transform:none}
+#hero .copy>*{animation:sobe .7s ease both}#hero .copy>*:nth-child(2){animation-delay:.12s}#hero .copy>*:nth-child(3){animation-delay:.24s}#hero .copy>*:nth-child(4){animation-delay:.36s}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+.count.pulo{animation:pulo .45s ease}@keyframes pulo{40%{transform:scale(1.45)}}
+.faixa{height:6px;background:linear-gradient(90deg,#1544c6 0 33%,#ffda24 33% 66%,#c71c34 66%)}
+#tabs button{font-size:16px;min-height:46px}
+.head input{font-size:18px;padding:15px 20px;border:2px solid #cfd7ea}
+.dica{background:#fff8d6;border:2px dashed #e0b400;border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+@media(max-width:700px){body{font-size:17px}.body b{font-size:18px}.price{font-size:19px}.card .row{padding:4px 10px 12px;gap:9px}.buy{font-size:16px;padding:12px 8px;min-height:48px}#tabs button{font-size:15px;padding:9px 13px}.aviso{font-size:13px}.trust a{font-size:13px}.body small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.ent{opacity:1;transform:none}}
 </style>
-<body id="topo">
+<body id="topo"><div class="aviso">Prévia feita para a E-Cell · <b>mande suas fotos, preços e WhatsApp</b> para completar</div><div class="faixa"></div>
 <header><a href="#topo" aria-label="E-Cell Estação Celular"><svg viewBox="0 0 300 136" class="brand" role="img" aria-label="E-Cell Estação Celular">
-<g stroke="#10131b" stroke-width="6"><path d="M94 51l-13 -2m18 -13 -12 -7m23 -6 -8 -12m21 6 -2 -13m18 13 3 -13m11 20 9 -12m2 24 11 -7"/></g>
+<g class="raios" stroke="#10131b" stroke-width="6"><path d="M94 51l-13 -2m18 -13 -12 -7m23 -6 -8 -12m21 6 -2 -13m18 13 3 -13m11 20 9 -12m2 24 11 -7"/></g>
 <text x="150" y="87" text-anchor="middle" fill="#ffda1b" stroke="#10131b" stroke-width="10" stroke-linejoin="round" paint-order="stroke" font-family="Arial,sans-serif" font-weight="1000" font-size="96" textLength="277" lengthAdjust="spacingAndGlyphs">E-Cell</text>
 <text x="150" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-weight="1000" font-size="31" fill="#cf2030" textLength="263" lengthAdjust="spacingAndGlyphs">estação celular</text></svg></a>
 <nav><a href="#loja">Catálogo</a><a href="#avaliacoes">Avaliações</a><a href="#pix">Pix</a><a href="#contato">Contato</a></nav>
@@ -37,11 +63,12 @@ try{let salvo=JSON.parse(localStorage.ecell213||'{}');itens.forEach((_,i)=>{if(N
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const art=i=>'<span class="art" style="--x:'+i%3*50+'%;--y:'+[4.55,50,95.45][Math.floor(i/3)]+'%"></span>'
 const btn=(a,t,i,c='')=>'<button class="'+c+'" data-do="'+a+'" data-id="'+i+'">'+t+'</button>'
-function render(){
+function render(){render0();olhar()}
+function render0(){
  $('.count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)
  $('#tabs').innerHTML=['Todos','Serviços','Acessórios','Informática'].map(x=>'<button data-f="'+x+'" class="'+(filtro===x?'active':'')+'" aria-pressed="'+(filtro===x)+'">'+x+'</button>').join('')
  $('#cards').innerHTML=itens.map(([nome,tipo,desc],i)=>(filtro==='Todos'||tipo===filtro)&&norm(nome+' '+tipo+' '+desc).includes(norm($('input').value.trim()))?
- '<div class="card">'+btn('detalhe',art(i)+'<span class="body"><small>'+tipo+'</small><b>'+nome+'</b></span>',i)+'<div class="row">Sob consulta'+btn('mais','<span aria-label="Adicionar '+nome+'">+</span>',i,'blue plus')+'</div></div>':'').join('')||'<p>Nenhum resultado.</p>'+btn('reset','Limpar busca',0,'blue')
+ '<div class="card ent">'+btn('detalhe',art(i)+'<span class="body"><small>'+tipo+'</small><b>'+nome+'</b></span>',i)+'<div class="row"><span class="price"><small>Preço</small>Peça orçamento</span>'+btn('comprar','🛒 Comprar',i,'buy'+(cart[i]?' ok':''))+'</div></div>':'').join('')||'<p>Nenhum resultado.</p>'+btn('reset','Limpar busca',0,'blue')
 }
 function show(t,s){
  $('#titulo').textContent=t;$('#conteudo').innerHTML=s;$('#status').textContent=''
@@ -50,14 +77,14 @@ function show(t,s){
 function lista(){
  const ids=Object.keys(cart)
  if(!ids.length)return show('Meu orçamento','<p>Sua lista está vazia.</p>'+btn('voltar','Explorar catálogo',0,'blue wide'))
- show('Meu orçamento',ids.map(i=>'<div class="order"><b>'+itens[i][0]+'</b><div class="row"><div class="step">'+btn('menos','−',i)+cart[i]+btn('mais','+',i)+'</div>'+btn('tirar','Remover',i,'remove')+'</div></div>').join('')+'<p>Valores sob consulta. Apresente a lista na loja para pedir orçamento.</p>'+btn('copiar','Copiar lista',0,'blue wide')+'<a class="btn yellow wide" href="'+mapa+'" target="_blank" rel="noopener">Como chegar ↗</a>'+btn('voltar','Continuar escolhendo',0,'wide'))
+ show('Meu orçamento',ids.map(i=>'<div class="order"><b>'+itens[i][0]+'</b><div class="row"><div class="step">'+btn('menos','−',i)+cart[i]+btn('mais','+',i)+'</div>'+btn('tirar','Remover',i,'remove')+'</div></div>').join('')+'<p>A loja confirma o preço e o prazo de cada item.</p>'+btn('zap','Pedir pelo WhatsApp',0,'zap wide')+btn('copiar','Copiar lista',0,'blue wide')+'<a class="btn yellow wide" href="'+mapa+'" target="_blank" rel="noopener">Como chegar ↗</a>'+btn('voltar','Continuar escolhendo',0,'wide'))
 }
 document.onclick=async e=>{
  const el=e.target.closest('button,a');if(!el)return
  const {do:a,id:i,f}=el.dataset
  if(f||a==='reset'){filtro=f||'Todos';$('input').value='';render()}
  if(a==='close'||a==='voltar'){dialog.close();if(a==='voltar')location.hash='loja'}
- if(a==='detalhe')show(itens[i][0],art(i)+'<p>'+itens[i][2]+'</p><b>Sob consulta</b>'+btn('mais','Adicionar ao orçamento',i,'blue wide'))
+ if(a==='detalhe')show(itens[i][0],art(i)+'<p>'+itens[i][2]+'</p><span class="price"><small>Preço</small>Peça orçamento</span>'+btn('comprar','🛒 Comprar',i,'buy wide')+btn('zap','Pedir pelo WhatsApp',0,'zap wide'))
  if(['mais','menos','tirar'].includes(a)){
  cart[i]=a==='tirar'?0:Math.min(99,(cart[i]||0)+(a==='mais'?1:-1))
  if(!cart[i])delete cart[i]
@@ -65,10 +92,15 @@ document.onclick=async e=>{
  render();lista()
  }
  if(a==='cart')lista()
+ if(a==='comprar'){cart[i]=Math.min(99,(cart[i]||0)+1);try{localStorage.ecell213=JSON.stringify(cart)}catch{};render();const c=$('.count');c.classList.remove('pulo');void c.offsetWidth;c.classList.add('pulo');lista()}
+ if(a==='zap'){$('#status').innerHTML='<div class="dica"><b>Falta só o WhatsApp da loja.</b> Quando a E-Cell mandar o número oficial, este botão envia o pedido pronto direto para o WhatsApp da loja.</div>'}
  if(a==='copiar'){
  const s='E-Cell • Gostaria de um orçamento para:\n'+Object.keys(cart).map(i=>cart[i]+' × '+itens[i][0]).join('\n')
  try{await navigator.clipboard.writeText(s);$('#status').textContent='Lista copiada.'}catch{let box=document.createElement('textarea');box.readOnly=true;box.value=s;$('#status').replaceChildren(box);box.select()}
  }
 }
+const vis='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');vis.unobserve(x.target)}}),{threshold:.12}):null
+function olhar(){document.querySelectorAll('.ent:not(.vis)').forEach(el=>vis?vis.observe(el):el.classList.add('vis'))}
+document.querySelectorAll('.panel,.trust').forEach(el=>el.classList.add('ent'))
 $('input').oninput=render;render()
 </script></body></html>
