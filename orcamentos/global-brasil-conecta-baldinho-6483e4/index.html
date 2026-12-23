@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proposta | Mini Baldinho Global Brasil Conecta</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef3f8;color:#1b2433}
+  body{display:flex;flex-direction:column}
+  header{padding:12px 14px 10px;background:#fff;box-shadow:0 1px 0 #dfe6ee;position:relative;z-index:1}
+  .marca{font-size:13px;color:#5b6b80;margin:0 0 8px}
+  .marca b{color:#1b2433}
+  .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3f8;border-radius:14px;padding:4px;max-width:560px}
+  .opcoes button{border:0;border-radius:11px;padding:10px 8px;font:inherit;font-size:14px;font-weight:600;color:#4a5a70;background:transparent;cursor:pointer;line-height:1.2}
+  .opcoes button small{display:block;font-weight:500;font-size:12px;opacity:.8;margin-top:2px}
+  .opcoes button[aria-selected="true"]{background:#1b2433;color:#fff;box-shadow:0 2px 6px rgba(27,36,51,.25)}
+  .opcoes button:focus-visible{outline:2px solid #1550b8;outline-offset:2px}
+  main{flex:1;position:relative}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  iframe[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <p class="marca"><b>Imperial Volt</b> · Proposta para Global Brasil Conecta</p>
+  <div class="opcoes" role="tablist" aria-label="Escolha a opção">
+    <button role="tab" id="t-tradicional" aria-controls="f-tradicional" aria-selected="true" data-op="tradicional">Tradicional<small>a partir de R$ 525</small></button>
+    <button role="tab" id="t-nfc" aria-controls="f-nfc" aria-selected="false" data-op="nfc">NFC + portfólio<small>a partir de R$ 750</small></button>
+  </div>
+</header>
+<main>
+  <iframe id="f-tradicional" title="Opção tradicional" role="tabpanel" aria-labelledby="t-tradicional"></iframe>
+  <iframe id="f-nfc" title="Opção NFC + portfólio" role="tabpanel" aria-labelledby="t-nfc" hidden></iframe>
+</main>
+<script>
+  // Os dois orçamentos originais ficam intactos nas suas pastas; esta página só os reúne.
+  const editar = new URLSearchParams(location.search).get('editar') === '1' ? '?editar=1' : '';
+  const carregado = {};
+  function mostrar(op, salvar) {
+    document.querySelectorAll('.opcoes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.op === op)));
+    ['tradicional', 'nfc'].forEach(o => {
+      const f = document.getElementById('f-' + o);
+      if (o === op && !carregado[o]) { f.src = o + '/' + editar; carregado[o] = true; }
+      f.hidden = o !== op;
+    });
+    if (salvar) history.replaceState(null, '', location.pathname + location.search + '#' + op);
+  }
+  document.querySelectorAll('.opcoes button').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.op, true)));
+  mostrar(location.hash === '#nfc' ? 'nfc' : 'tradicional', false);
+</script>
+</body>
+</html>
