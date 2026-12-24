@@ -1,23 +1,39 @@
-/* Identidade E-Cell por cima do motor da loja #177: preto do contorno do logo, amarelo do sol e vermelho do "estação celular". */
-:root{--marinho:#16181c;--azul:#16181c;--azul2:#2a2d33;--amarelo:#ffd21f;--fundo:#f6f5f1;--borda:#e2dfd6;--suave:#c8342b}
-aside{background:#16181c;color:#ffd21f;border-bottom:3px solid #c8342b;font-weight:600}
-footer{background:#16181c;color:#d8d5cc;border-top:3px solid #ffd21f}
+/* Identidade E-Cell, azul claro e limpo (energia), por cima do motor da loja #177. Amarelo do logo só como destaque. */
+:root{--marinho:#0b2545;--azul:#1673e6;--azul2:#4aa3ff;--amarelo:#ffd21f;--fundo:#f4f8fd;--borda:#d9e6f5;--suave:#1673e6}
+body{background:var(--fundo);color:#0b2545}
+aside{background:#e3f0ff;color:#0b4fa8;border-bottom:1px solid #cfe2fa;font-weight:600}
+header{background:transparent}
 header strong .marca{width:150px;height:auto}
-#hero{background:#16181c}
-#hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#1d4fd1 0 33%,#ffd21f 33% 66%,#c8342b 66%)}
-#hero small{color:#ffd21f}
-.azul,nav .ativo{background:#16181c;color:#fff}
-.card .azul{background:#ffd21f;color:#16181c}
-button:hover,a:hover{box-shadow:0 0 0 2px #ffd21f}
-.foto small{color:#c8342b}
-.faixa{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--borda);font-size:15px;color:#3b3d42}
-.faixa b{color:#16181c}
-.loja{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;background:#fff;border-radius:22px;overflow:hidden;margin:10px 0 50px}
+#hero{background:linear-gradient(115deg,#ffffff 0%,#eaf4ff 45%,#d6e9ff 100%);color:#0b2545;border:1px solid #d9e6f5}
+#hero h1{color:#0b2545}#hero em{color:#1673e6}
+#hero small{color:#1673e6}
+#hero p{color:#3a5678}
+#hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#1673e6,#4aa3ff 60%,#ffd21f)}
+#hero .amarelo,#hero a.amarelo,#hero button.amarelo{background:#1673e6;color:#fff}
+.acoes{background:#ffffffd9;border:1px solid #d9e6f5}.acoes button{color:#0b2545}
+.azul,nav .ativo{background:#1673e6;color:#fff;border-color:#1673e6}
+b#conta{background:#ffd21f;color:#0b2545}
+.card{border:1px solid #e3ecf7}
+.card .azul{background:#1673e6;color:#fff}
+button:hover,a:hover{box-shadow:0 0 0 2px #9cc8ff}
+.foto small{color:#1673e6}
+.faixa{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--borda);font-size:15px;color:#3a5678}
+.faixa b{color:#0b2545}
+.cidade{position:relative;border-radius:22px;overflow:hidden;margin:16px 0 30px;min-height:220px;display:flex;align-items:flex-end}
+.cidade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cidade div{position:relative;margin:18px;background:#ffffffeb;border-radius:16px;padding:14px 18px;max-width:520px}
+.cidade b{color:#0b2545;font-size:20px;display:block}.cidade span{color:#3a5678;font-size:14px}
+.loja{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;background:#fff;border:1px solid #e3ecf7;border-radius:22px;overflow:hidden;margin:10px 0 40px}
 .loja img{width:100%;height:100%;max-height:420px;object-fit:cover;display:block}
-.loja>div{padding:28px 28px 28px 0}.loja h2{margin:8px 0 10px}.loja small{color:#c8342b}
+.loja>div{padding:28px 28px 28px 0}.loja h2{margin:8px 0 10px}.loja small{color:#1673e6}
 .loja .azul{display:inline-block;margin-top:8px}
-.tel{padding:0;color:#16181c;text-decoration:underline}
-#chat>.linha{background:#16181c;border-bottom-color:#ffd21f}
-.msg.eu{background:#16181c}
-#chat-abrir{box-shadow:0 8px 22px #16181c55}
-@media(max-width:850px){header strong .marca{width:118px}.loja{grid-template-columns:1fr;gap:0}.loja>div{padding:20px}.loja img{max-height:300px}.faixa{font-size:13px;gap:6px 14px}}
+.tel{padding:0;color:#1673e6;text-decoration:underline}
+footer{background:#e3f0ff;color:#3a5678;border-top:1px solid #cfe2fa}
+footer button{color:#1673e6;font-size:13px;padding:4px 8px;text-decoration:underline}
+#chat>.linha{background:#1673e6;border-bottom:0}
+.msg.eu{background:#1673e6}
+#chat-abrir{background:#1673e6;color:#fff;box-shadow:0 8px 22px #1673e655}
+@keyframes pulso{50%{box-shadow:0 8px 22px #1673e655,0 0 0 8px #4aa3ff33}}
+dialog::backdrop{background:#0b254580}
+.creditos{font-size:13px;line-height:1.45}.creditos li{margin-bottom:8px}.creditos a{padding:0;font-weight:normal;color:#1673e6;text-decoration:underline;font-size:13px}
+@media(max-width:850px){header strong .marca{width:118px}.loja{grid-template-columns:1fr;gap:0}.loja>div{padding:20px}.loja img{max-height:300px}.faixa{font-size:13px;gap:6px 14px}.cidade{min-height:200px}.cidade b{font-size:17px}}

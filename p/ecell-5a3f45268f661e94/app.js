@@ -87,6 +87,7 @@ function render(){
  if(order.selectedIndex)list.sort((a,b)=>a[3]==null?1:b[3]==null?-1:(a[3]-b[3])*(order.selectedIndex===1?1:-1))
  $('article').innerHTML=list.map(p=>`<div class="card">${btn('ver',photo(p)+'<small>'+p[2]+'</small><h3>'+p[1]+'</h3>','foto',p[0])}<div class="linha"><b>${valor(p)+(p[7]?' · '+p[7].length+' modelos':'')}</b>${btn(p[7]?'ver':'mais','<span aria-label="'+(p[7]?'Escolher modelo de ':'Adicionar ')+p[1]+'">+</span>','azul',p[0],!available(p[0]))}</div></div>`).join('')||'<p>Nenhum produto encontrado.</p>'
 }
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 function show(title,html){
  $('#titulo').textContent=title
  $('#painel').innerHTML=html
@@ -135,6 +136,7 @@ document.onclick=async e=>{
  busy=true
  try{
  if(a==='sair')dialog.close()
+ if(a==='creditos')show('Créditos das fotos','<ul class="creditos">'+CREDITOS.map(c=>'<li><b>'+esc(c.autor)+'</b> · '+esc(c.licenca)+' · <a target="_blank" rel="noopener" href="'+esc(c.pagina)+'">ver no Wikimedia Commons</a></li>').join('')+'</ul><p>Fotos reais de uso livre, publicadas com a licença indicada.</p>')
  if(a==='prox'||a==='ant'){slide=(slide+(a==='prox'?1:SLIDES.length-1))%SLIDES.length;hero();girar()}
  if(a==='chat'){$('#chat').hidden=false;$('#chat-abrir').hidden=true;if(!$('#msgs').children.length)await conversar('oi',false);$('#chat-texto').focus()}
  if(a==='chat-fechar'){$('#chat').hidden=true;$('#chat-abrir').hidden=false}
