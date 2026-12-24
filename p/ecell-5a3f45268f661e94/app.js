@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), money=v=>v==null?'Sob consulta':(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), valor=p=>p[3]==null&&p[8]?'A partir de '+money(p[8]):money(p[3])
 const dialog=$('dialog'), search=$('#busca'), order=$('#ordem')
-const SLIDES=[['conserto-celular','Celular com defeito?','A gente conserta.','Pedir orçamento'],['boletos','Mande o boleto,','retire impresso.','Ver impressão'],['capas','Capa nova,','celular protegido.','Ver capas'],['fones','Fone novo,','som o dia todo.','Ver fones']]
+const SLIDES=LOJA.slides
 let timer
 function girar(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(!dialog.open){slide=(slide+1)%SLIDES.length;hero()}},7000)}
 // Assistente de compras: o texto vem do servidor (VPS) e entra sempre como texto, nunca como HTML.
@@ -23,7 +23,7 @@ async function conversar(texto,mostrar=true){
  catch{falar('bot','Não consegui responder agora. Tente de novo ou chame a equipe no WhatsApp.')}
 }
 document.addEventListener('submit',async e=>{if(e.target.id!=='chat-form')return;e.preventDefault();const i=$('#chat-texto'),t=i.value.trim();if(!t||busy)return;i.value='';busy=true;try{await conversar(t)}finally{busy=false}})
-let data,category='Todos',slide=0,cart=JSON.parse(localStorage.ecell213||'{}'),busy=false
+let data,category='Todos',slide=0,cart=JSON.parse(localStorage[LOJA.chave]||'{}'),busy=false
 const escolha={}
 // Chave do carrinho: "sku" ou "sku|modelo" (placa: carro, balcão, parede, metal).
 const sk=k=>String(k).split('|')[0]
@@ -33,48 +33,39 @@ const preco=k=>{const m=modelo(k);return m?m[2]:product(k)[3]}
 const nome=k=>product(k)[1]+(modelo(k)?' · modelo '+modelo(k)[1]:'')
 const producao=()=>data.modo==='producao'
 const btn=(a,t,c='',k='',off=false)=>`<button data-a="${a}" data-k="${k}" class="${c}" ${off?'disabled':''}>${t}</button>`
-const photo=p=>`<img src="assets/${p[4]}?v=202612241031" alt="${p[1]}">`
+const photo=p=>`<img src="assets/${p[4]}?v=202612240943" alt="${p[1]}">`
 const available=k=>producao()?99:data.saldos[sk(k)]??8
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const erro=()=>producao()?'Não foi possível registrar. Tente de novo ou chame no WhatsApp.':'Não foi possível concluir. Confira o estoque ou o pagamento de teste.'
 // Carrinho antigo: chaves que não existem mais no catálogo (ex.: placas antes da junção) são descartadas.
-function limparCarrinho(){for(const k of Object.keys(cart))if(!product(k)||(product(k)[7]&&!modelo(k)))delete cart[k];localStorage.ecell213=JSON.stringify(cart)}
+function limparCarrinho(){for(const k of Object.keys(cart))if(!product(k)||(product(k)[7]&&!modelo(k)))delete cart[k];localStorage[LOJA.chave]=JSON.stringify(cart)}
 // Prévia estática (GitHub Pages): o que no motor #177 vinha do servidor roda aqui no navegador.
-// Pedido vira orçamento e é fechado pelo WhatsApp da E-Cell; nada é cobrado no site.
+// Pedido vira orçamento e é fechado pelo WhatsApp da loja; nada é cobrado no site.
 const brl=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 function mensagemWhatsapp(p){
  const linhas=p.itens.map(i=>i.q+' × '+i.nome+(i.valor==null?'':' · '+brl(i.valor*i.q)))
- return ['Olá, E-Cell! Vi a loja no site e quero fazer este pedido.','Pedido #'+p.id.slice(0,8),...linhas,'Total: '+(p.total==null?'a combinar':brl(p.total)),'Podem confirmar o valor e quando fica pronto?'].join('\n')
+ return ['Olá, '+LOJA.curto+'! Vi a loja no site e quero fazer este pedido.','Pedido #'+p.id.slice(0,8),...linhas,'Total: '+(p.total==null?'a combinar':brl(p.total)),'Podem confirmar o valor e quando fica pronto?'].join('\n')
 }
 async function api(url,d){
  if(url==='/api')return {produtos:CATALOGO,saldos:{},pedidos:[],modo:'producao'}
  if(url==='/pedido'){
   const itens=d.itens.map(({sku,q})=>{const x=CATALOGO.find(p=>p[0]===sku);if(!x||!Number.isInteger(q)||q<1||q>99)throw Error();return {sku,q,nome:x[1],valor:x[3]}})
   const orc=itens.some(i=>i.valor==null),p={id:d.id,itens,em:Date.now(),modo:'whatsapp',total:orc?null:itens.reduce((a,i)=>a+i.valor*i.q,0),estado:'Orçamento'}
-  return {...p,whatsapp:'https://wa.me/'+ECELL.whatsapp+'?text='+encodeURIComponent(mensagemWhatsapp(p))}
+  return {...p,whatsapp:'https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent(mensagemWhatsapp(p))}
  }
- if(url==='/assistente')return {...responder(d.texto),wa:'https://wa.me/'+ECELL.whatsapp+'?text='+encodeURIComponent('Olá, E-Cell! Vim pelo site e queria uma ajuda.')}
+ if(url==='/assistente')return {...responder(d.texto),wa:'https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent('Olá, '+LOJA.curto+'! Vim pelo site e queria uma ajuda.')}
  throw Error()
 }
-// Assistente da E-Cell: entende a necessidade pelas palavras e sugere itens do catálogo. Sem IA paga, sem enviar dados.
+// Assistente da loja: entende a necessidade pelas palavras e sugere itens do catálogo. Sem IA paga, sem enviar dados.
 const normA=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
-const NECESSIDADES=[
- [['tela','trincou','quebrou','quebrada','display','touch'],['troca-de-tela','peliculas','capas'],'Para tela quebrada:'],
- [['bateria','descarrega','desliga sozinho','dura pouco'],['troca-de-bateria','carregadores'],'Bateria fraca tem solução:'],
- [['nao carrega','carregar','carregador','cabo','entrada','conector','tomada'],['conector-de-carga','carregadores'],'Se o celular não carrega:'],
- [['conserto','consertar','defeito','nao liga','molhou','agua','caiu','assistencia'],['conserto-celular','troca-de-tela','troca-de-bateria'],'A assistência da E-Cell resolve:'],
- [['boleto','imprimir','impressao','copia','xerox','documento','curriculo','trabalho','pdf','foto'],['boletos','copias','impressao-documentos'],'Impressão e cópias, é só mandar o arquivo:'],
- [['capa','capinha','pelicula','proteger','vidro'],['capas','peliculas'],'Para proteger o celular:'],
- [['fone','musica','bluetooth','ouvido'],['fones'],'Fones com e sem fio:'],
- [['computador','notebook','pc','lento','formatar','teclado','mouse'],['conserto-computador','teclado-mouse'],'Para computador e notebook:'],
- [['controle','tv','televisao'],['controle-remoto'],'Controle remoto para TV:']]
+const NECESSIDADES=LOJA.necessidades
 function responder(t){
  const n=normA(t)
- if(!n||/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(n))return {texto:'Oi! Sou o assistente da E-Cell. Me diga o que você precisa: conserto, impressão, capa, carregador…',produtos:[],opcoes:['Meu celular quebrou','Quero imprimir um boleto','Preciso de capa e película','Falar com a equipe']}
+ if(!n||/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(n))return {texto:LOJA.assistente.oi,produtos:[],opcoes:LOJA.assistente.opcoes}
  if(/preco|valor|quanto|custa/.test(n))return {texto:'Os preços são confirmados pela loja no WhatsApp, de acordo com o modelo e a quantidade. Coloque os itens no carrinho e envie o pedido.',produtos:[],opcoes:['Falar com a equipe'],whatsapp:true}
- if(/endereco|onde|fica|loja|horario|abre/.test(n))return {texto:'A E-Cell fica no Shopping Mercado Estação, loja 39, R. Paulo Barbosa, 310, Centro de Petrópolis. Telefone (24) 2245-7382.',produtos:[],opcoes:['Falar com a equipe'],whatsapp:true}
+ if(/endereco|onde|fica|loja|horario|abre/.test(n))return {texto:LOJA.assistente.onde,produtos:[],opcoes:['Falar com a equipe'],whatsapp:true}
  for(const [ch,itens,texto] of NECESSIDADES)if(ch.some(c=>n.includes(c)))return {texto,produtos:itens,opcoes:['Falar com a equipe']}
- return {texto:'Não entendi bem. Você pode escolher abaixo ou falar direto com a loja.',produtos:[],opcoes:['Meu celular quebrou','Quero imprimir um boleto','Falar com a equipe'],whatsapp:true}
+ return {texto:'Não entendi bem. Você pode escolher abaixo ou falar direto com a loja.',produtos:[],opcoes:LOJA.assistente.opcoes.slice(0,2).concat('Falar com a equipe'),whatsapp:true}
 }
 function hero(){
  const [id,a,b,cta]=SLIDES[slide],p=product(id)
@@ -114,12 +105,12 @@ function basket(review=false){
  const final=producao()?'Enviar pedido pelo WhatsApp':(quote?'Registrar orçamento':'Confirmar pedido de teste')
  show(review?'Revisar pedido':'Carrinho',rows.map(([k,q])=>`<div class="item"><b>${nome(k)}</b><div class="linha"><span>${review?'':btn('menos','−','',k)} ${q} un. ${review?'':btn('mais','+','',k,q>=available(k))}</span>${money(preco(k)!=null?preco(k)*q:null)}</div>${review?'':btn('remover','Remover','',k)}</div>`).join('')+
  aviso+(invalid?'<p>Estoque insuficiente. Reduza a quantidade.</p>':'')+
- (review?(producao()?'<p>Você envia o pedido pelo WhatsApp da E-Cell. A loja confirma valor e prazo, e você retira no balcão da loja 39. Nada é cobrado no site.</p>':'<p>Retirada simulada · Sem frete ou cobrança real.</p>')+btn('cesta','Editar carrinho'):'')+
+ (review?(producao()?'<p>Você envia o pedido pelo WhatsApp da '+LOJA.curto+'. A loja confirma valor e prazo, e você '+LOJA.retirada+'. Nada é cobrado no site.</p>':'<p>Retirada simulada · Sem frete ou cobrança real.</p>')+btn('cesta','Editar carrinho'):'')+
  btn(review?'criar':'revisar',review?final:'Revisar pedido','azul','',invalid))
 }
 function detail(p){
  if(producao()){
-  show('Pedido #'+p.id.slice(0,8),'<p>Pedido registrado. Falta só enviar pelo WhatsApp.</p>'+p.itens.map(i=>'<p>'+i.q+' × '+i.nome+'</p>').join('')+'<h3>'+money(p.total)+'</h3><p>A E-Cell responde com o valor e avisa quando estiver pronto.</p><div id="wa"></div>')
+  show('Pedido #'+p.id.slice(0,8),'<p>Pedido registrado. Falta só enviar pelo WhatsApp.</p>'+p.itens.map(i=>'<p>'+i.q+' × '+i.nome+'</p>').join('')+'<h3>'+money(p.total)+'</h3><p>'+LOJA.curto+' responde com o valor e avisa quando estiver pronto.</p><div id="wa"></div>')
   const link=document.createElement('a');link.href=p.whatsapp;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Enviar no WhatsApp ↗';link.className='azul';$('#wa').replaceChildren(link)
   return
  }
@@ -141,20 +132,20 @@ document.onclick=async e=>{
  if(a==='chat'){$('#chat').hidden=false;$('#chat-abrir').hidden=true;if(!$('#msgs').children.length)await conversar('oi',false);$('#chat-texto').focus()}
  if(a==='chat-fechar'){$('#chat').hidden=true;$('#chat-abrir').hidden=false}
  if(a==='chat-op')await conversar(k)
- if(a==='chat-add'){cart[k]=Math.min(available(k),(cart[k]||0)+1);localStorage.ecell213=JSON.stringify(cart);delete localStorage.ecellPedido;render();falar('bot','Adicionei '+nome(k)+' ao carrinho. Quando quiser, toque em Carrinho para enviar o pedido.')}
+ if(a==='chat-add'){cart[k]=Math.min(available(k),(cart[k]||0)+1);localStorage[LOJA.chave]=JSON.stringify(cart);delete localStorage[LOJA.chave+'p'];render();falar('bot','Adicionei '+nome(k)+' ao carrinho. Quando quiser, toque em Carrinho para enviar o pedido.')}
  if(a==='categoria'){category=k;render()}
  if(a==='ver')ver(p)
  if(a==='modelo'){escolha[sk(k)]=k.split('|')[1];ver(p)}
  if(['mais','menos','remover'].includes(a)){
  cart[k]=a==='remover'?0:a==='mais'?Math.min(available(k),(cart[k]||0)+1):cart[k]-1
  if(!cart[k])delete cart[k]
- localStorage.ecell213=JSON.stringify(cart);delete localStorage.ecellPedido;render();basket()
+ localStorage[LOJA.chave]=JSON.stringify(cart);delete localStorage[LOJA.chave+'p'];render();basket()
  }
  if(a==='cesta'||a==='revisar')basket(a==='revisar')
  if(a==='criar'){
- const id=localStorage.ecellPedido ||= crypto.randomUUID()
+ const id=localStorage[LOJA.chave+'p'] ||= crypto.randomUUID()
  const result=await api('/pedido',{id,itens:Object.entries(cart).map(([c,q])=>modelo(c)?{sku:sk(c),modelo:modelo(c)[0],q}:{sku:sk(c),q})})
- cart={};delete localStorage.ecell213;delete localStorage.ecellPedido;detail(result);await refresh()
+ cart={};delete localStorage[LOJA.chave];delete localStorage[LOJA.chave+'p'];detail(result);await refresh()
  }
  if(a==='pedidos'&&!producao()){
  await refresh()
