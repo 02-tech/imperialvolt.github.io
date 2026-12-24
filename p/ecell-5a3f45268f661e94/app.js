@@ -33,7 +33,7 @@ const preco=k=>{const m=modelo(k);return m?m[2]:product(k)[3]}
 const nome=k=>product(k)[1]+(modelo(k)?' · modelo '+modelo(k)[1]:'')
 const producao=()=>data.modo==='producao'
 const btn=(a,t,c='',k='',off=false)=>`<button data-a="${a}" data-k="${k}" class="${c}" ${off?'disabled':''}>${t}</button>`
-const photo=p=>`<img src="assets/${p[4]}?v=202612240317" alt="${p[1]}">`
+const photo=p=>`<img src="assets/${p[4]}?v=202612240838" alt="${p[1]}">`
 const available=k=>producao()?99:data.saldos[sk(k)]??8
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const erro=()=>producao()?'Não foi possível registrar. Tente de novo ou chame no WhatsApp.':'Não foi possível concluir. Confira o estoque ou o pagamento de teste.'
