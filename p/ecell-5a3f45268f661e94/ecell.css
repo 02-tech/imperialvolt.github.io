@@ -82,3 +82,14 @@ header input{font-size:17px}
 /* v7: botão flutuante nunca cobre o rodapé */
 footer{padding:16px 16px 96px;line-height:1.6;font-size:15px}
 @media (max-width:600px){#chat-abrir{right:12px;bottom:12px;padding:11px 16px;font-size:15px}}
+/* v8: leitura para quem tem mais idade (achados do revisor da Central) */
+small,.foto small,dialog small{font-size:14px;letter-spacing:.6px}
+aside{font-size:15px}
+footer button{color:#0b5bc0;min-height:44px}
+nav button,header button,#hero button,.card .azul,.linha button{min-height:44px;font-size:15px}
+.card .azul{min-width:44px}
+#hero button{min-width:44px}
+header b,header span,.acoes,.acoes *{font-size:15px}
+@media (prefers-color-scheme:dark){footer button{color:#8cc8ff}}
+.faixa,.faixa *{font-size:15px}
+footer button{font-size:15px}
