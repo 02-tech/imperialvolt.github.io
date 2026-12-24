@@ -37,3 +37,45 @@ footer button{color:#1673e6;font-size:13px;padding:4px 8px;text-decoration:under
 dialog::backdrop{background:#0b254580}
 .creditos{font-size:13px;line-height:1.45}.creditos li{margin-bottom:8px}.creditos a{padding:0;font-weight:normal;color:#1673e6;text-decoration:underline;font-size:13px}
 @media(max-width:850px){header strong .marca{width:118px}.loja{grid-template-columns:1fr;gap:0}.loja>div{padding:20px}.loja img{max-height:300px}.faixa{font-size:13px;gap:6px 14px}.cidade{min-height:200px}.cidade b{font-size:17px}}
+/* 24/12 v6: leitura fácil (letra maior), movimento e modo escuro próprio (o navegador não escurece sozinho). */
+body{font-size:18px}
+.foto h3{font-size:19px}.card .linha{font-size:18px}.foto small{font-size:11px}
+header input{font-size:17px}
+.foto img,.mini img,.cidade img,#hero img,.loja img{filter:saturate(1.18) contrast(1.05) brightness(1.03)}
+.letreiro{overflow:hidden;margin:16px 0 0;background:#e3f0ff;border-radius:40px;padding:10px 0;white-space:nowrap}
+.letreiro div{display:inline-flex;gap:38px;padding-left:100%;animation:corre 38s linear infinite;font-weight:700;color:#0b4fa8;font-size:17px}
+.letreiro span:before{content:"⚡ ";color:#1673e6}
+@keyframes corre{to{transform:translateX(-100%)}}
+.tit-destaque{margin:30px 0 14px}
+.esteira{overflow:hidden;margin:0 -4px 10px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#esteira{display:flex;gap:14px;width:max-content;padding:4px;animation:esteira 45s linear infinite}
+.esteira:hover #esteira,.esteira:active #esteira{animation-play-state:paused}
+#esteira.parada{animation:none;flex-wrap:wrap;width:auto}
+@keyframes esteira{to{transform:translateX(-50%)}}
+.mini{display:flex;flex-direction:column;width:190px;padding:0;background:#fff;border:1px solid #d9e6f5;border-radius:18px;overflow:hidden;text-align:left;color:#0b2545}
+.mini img{width:100%;height:130px;object-fit:cover;display:block}.mini span{padding:10px 12px;font-size:16px}
+.cidade img{opacity:0;transition:opacity 1.2s ease}.cidade img.on{opacity:1}
+.card.obs{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.card.obs.visto{opacity:1;transform:none}
+@media(max-width:850px){body{font-size:17px}.foto h3,.card .linha{font-size:16px}.mini{width:150px}.mini img{height:105px}.mini span{font-size:15px}.letreiro div{font-size:15px}}
+@media(prefers-color-scheme:dark){
+ :root{--fundo:#0e1c2f;--borda:#27405f}
+ body{background:#0e1c2f;color:#eef6ff}
+ aside{background:#132a47;color:#9fd0ff;border-color:#27405f}
+ header input,select,nav button{background:#152a45;color:#eef6ff;border-color:#2f4d73}
+ #hero{background:linear-gradient(115deg,#132a47,#173a63);border-color:#27405f;color:#eef6ff}
+ #hero h1{color:#fff}#hero em,#hero small{color:#8cc8ff}#hero p{color:#cfe3fa}
+ #hero .amarelo,.azul,nav .ativo,.card .azul,#chat-abrir,.loja .azul{background:#5cb0ff;color:#06182c;border-color:#5cb0ff}
+ .acoes{background:#132a47e6;border-color:#2f4d73}.acoes button{color:#eef6ff}
+ .card,.mini,.loja{background:#152a45;border-color:#27405f;color:#eef6ff}
+ .foto h3,.card .linha b,.loja h2,h2,.mini span{color:#f4f9ff}
+ .foto small,.loja small{color:#8cc8ff}
+ .faixa{color:#cfe3fa;border-color:#27405f}.faixa b{color:#fff}
+ .letreiro{background:#132a47}.letreiro div{color:#bfe0ff}
+ .cidade div{background:#0e1c2fe6}.cidade b{color:#fff}.cidade span{color:#cfe3fa}
+ .loja p,.tel{color:#cfe3fa}
+ footer{background:#132a47;color:#cfe3fa;border-color:#27405f}footer button{color:#8cc8ff}
+ dialog{background:#152a45;color:#eef6ff}dialog .item{border-color:#27405f}
+ #chat{background:#152a45}#msgs{background:#0e1c2f}.msg.bot{background:#152a45;border-color:#27405f;color:#eef6ff}.msg.eu{background:#5cb0ff;color:#06182c}
+ #chat>.linha{background:#173a63}.sugestao{background:#0e1c2f}
+ .ops button{color:#eef6ff;border-color:#2f4d73}
+}

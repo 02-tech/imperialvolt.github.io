@@ -89,5 +89,23 @@ const CREDITOS=[
 "autor": "Сергей Михель",
 "licenca": "CC BY-SA 3.0",
 "pagina": "https://commons.wikimedia.org/wiki/File:2_TV_remote_controls.jpg"
+},
+{
+"sku": "pet-museu",
+"autor": "Ribeiro.dc",
+"licenca": "CC BY-SA 4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Museu_Imperial_de_Petr%C3%B3polis,_Rio_de_Janeiro,_em_dia_de_visita%C3%A7%C3%A3o.jpg"
+},
+{
+"sku": "pet-cristal",
+"autor": "Marcelo Gall",
+"licenca": "CC BY-SA 4.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_de_Cristal_de_Petr%C3%B3polis_-_vista_lateral.jpg"
+},
+{
+"sku": "pet-quitandinha",
+"autor": "Rodrigo Soldon",
+"licenca": "CC BY 2.0",
+"pagina": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Quitandinha_Petr%C3%B3polis.jpg"
 }
 ];
