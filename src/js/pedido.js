@@ -276,6 +276,16 @@ function oferecerUpsell(item) {
 }
 
 // ---------- interface: painel do pedido ----------
+// #54: dizer antes da compra onde o item fica publicado e o que é orçado à parte (domínio, hospedagem).
+const SITES = new Set(["pagina-links-cartao-digital", "site-institucional-estatico", "site-dinamico-cms", "ecommerce-loja-virtual", "projeto-web-personalizado"]);
+const HOSPEDADO = "A página fica em um endereço da Imperial Volt. Domínio próprio, configuração de DNS e migração são orçados à parte, salvo se constarem na proposta.";
+function condicaoDominio(id) {
+  if (id === "homenagem-digital") return HOSPEDADO;
+  if (id === "experiencia-aproximacao") return "Se a aproximação abrir uma página criada por nós, ela fica em um endereço da Imperial Volt. Domínio próprio é orçado à parte, salvo se constar na proposta.";
+  if (SITES.has(id)) return "Domínio, hospedagem e manutenção seguem o que estiver na proposta.";
+  return "";
+}
+
 function renderPainel() {
   const contador = $("#pedidoContador");
   const t = calcularTotais();
@@ -353,6 +363,8 @@ function renderPainel() {
       if (l.unitarioPix) preco.appendChild(criar("small", "", `ou ${l.produto.aPartirDe ? "a partir de " : ""}${moeda(l.totalPix)} no Pix`));
     }
     li.appendChild(preco);
+    const dominio = condicaoDominio(l.produto.id);
+    if (dominio) li.appendChild(criar("p", "pedido-item__dominio", dominio));
     lista.appendChild(li);
   });
 
@@ -448,6 +460,8 @@ function cartao(p) {
   atualizarPreco();
   card.appendChild(preco);
   if (p.descricao) card.appendChild(criar("p", "oferta-card__desc", p.descricao));
+  const dominio = condicaoDominio(p.id);
+  if (dominio) card.appendChild(criar("p", "oferta-card__dominio", dominio));
   // o que inclui e os detalhes ficam recolhidos: a vitrine mostra de cara só nome, frase e preço
   if (p.inclui?.length || p.detalhes?.length) {
     const det = criar("details", "oferta-card__detalhes");
