@@ -27,7 +27,7 @@
   <p class="marca"><b>Imperial Volt</b> · Proposta para Global Brasil Conecta</p>
   <div class="opcoes" role="tablist" aria-label="Escolha a opção">
     <button role="tab" id="t-tradicional" aria-controls="f-tradicional" aria-selected="true" data-op="tradicional">Tradicional<small>a partir de R$ 175</small></button>
-    <button role="tab" id="t-nfc" aria-controls="f-nfc" aria-selected="false" data-op="nfc">NFC + portfólio<small>a partir de R$ 750</small></button>
+    <button role="tab" id="t-nfc" aria-controls="f-nfc" aria-selected="false" data-op="nfc">NFC + portfólio<small>a partir de R$ 250</small></button>
   </div>
 </header>
 <main>
@@ -42,7 +42,7 @@
     document.querySelectorAll('.opcoes button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.op === op)));
     ['tradicional', 'nfc'].forEach(o => {
       const f = document.getElementById('f-' + o);
-      if (o === op && !carregado[o]) { f.src = o + '/' + (o === 'tradicional' ? (editar || '?') + (editar ? '&' : '') + 'v=261226' : editar); carregado[o] = true; }
+      if (o === op && !carregado[o]) { f.src = o + '/' + (editar ? editar + '&' : '?') + 'v=261226b'; carregado[o] = true; }
       f.hidden = o !== op;
     });
     if (salvar) history.replaceState(null, '', location.pathname + location.search + '#' + (op === 'nfc' ? 'nfc-portfolio' : op));
